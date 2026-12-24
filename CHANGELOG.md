@@ -41,6 +41,9 @@ file only carries what a consumer needs to act on.
 - The importer now handles discounted (non-zero) promotions and notes announced future
   promotions without guessing their rate. Extended-retention cache writes on GPT-6.2/6.3 Astra and
   6.2 Sol are named in `price_comments` but not priced (no field for them yet).
+- Ended promotions are kept on each refresh, so usage dated inside a past window (Gradium,
+  Rime Coda and Mist v3 in September 2026) is still priced at the promotional rate. Promotions are
+  now classified by the exact start and end instant, not the calendar date.
 
 ### Direct vs LiveKit comparison
 

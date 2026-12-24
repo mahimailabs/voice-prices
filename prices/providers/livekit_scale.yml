@@ -357,9 +357,20 @@ models:
     price_comments: >-
       Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000
       characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until
-      2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.
+      2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion
+      from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its
+      promotional rate.
     prices:
-      input_kchars: 0.036
+      - prices:
+          input_kchars: 0.036
+      - constraint:
+          start_timestamp: '2026-09-09T07:00:00+00:00'
+        prices:
+          input_kchars: 0
+      - constraint:
+          start_timestamp: '2026-10-08T07:00:00+00:00'
+        prices:
+          input_kchars: 0.036
   - id: gradium/gradium-tts-beta
     name: Gradium TTS Beta
     match:
@@ -428,9 +439,19 @@ models:
       api_backed: true
     price_comments: >-
       Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000
-      characters.
+      characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in
+      that window is priced at its promotional rate.
     prices:
-      input_kchars: 0.02
+      - prices:
+          input_kchars: 0.02
+      - constraint:
+          start_timestamp: '2026-09-01T07:00:00+00:00'
+        prices:
+          input_kchars: 0
+      - constraint:
+          start_timestamp: '2026-10-01T07:00:00+00:00'
+        prices:
+          input_kchars: 0.02
   - id: sip-thirdparty
     name: Third-party SIP minutes
     description: >-

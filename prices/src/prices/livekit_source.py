@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import UTC, date, datetime, time
 from decimal import Decimal
 from typing import Any
 from urllib.request import Request, urlopen
@@ -45,8 +45,53 @@ def _rates(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ]
 
 
-def normalize(data: dict[str, Any], previous: dict[str, Any], checked: date) -> dict[str, Any]:
-    """Keep every visible serving-provider row and preserve reviewed lookup aliases."""
+def _instant(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+
+def past_promotions(previous_row: dict[str, Any] | None, now: datetime) -> list[dict[str, Any]]:
+    """Promotion windows that have ended, carried forward from the previous snapshot.
+
+    LiveKit drops a promotion from its page once it ends, but usage dated inside the window was
+    billed at the promotional rate, so the window must survive refreshes for historical pricing.
+    """
+    if not previous_row:
+        return []
+    windows = list(previous_row.get('past_promotions', []))
+    promo = previous_row.get('promotion')
+    if promo and _instant(promo['ends_at']) <= now:
+        windows.append({'starts_at': promo['starts_at'], 'ends_at': promo['ends_at'], 'rates': previous_row['rates']})
+    unique = {(w['starts_at'], w['ends_at']): w for w in windows}
+    return [unique[key] for key in sorted(unique)]
+
+
+def _keep_past_promotions(
+    row: dict[str, Any],
+    comments: list[str],
+    previous_row: dict[str, Any] | None,
+    live: list[dict[str, Any]],
+    now: datetime,
+) -> None:
+    current = (live[0]['starts_at'], live[0]['ends_at']) if live else None
+    for window in past_promotions(previous_row, now):
+        if (window['starts_at'], window['ends_at']) == current:
+            continue
+        row.setdefault('past_promotions', []).append(window)
+        comments.append(
+            f'Past promotion from {window["starts_at"]} until {window["ends_at"]}; usage in that '
+            'window is priced at its promotional rate.'
+        )
+
+
+def normalize(
+    data: dict[str, Any], previous: dict[str, Any], checked: date, now: datetime | None = None
+) -> dict[str, Any]:
+    """Keep every visible serving-provider row and preserve reviewed lookup aliases.
+
+    ``now`` is the refresh instant used to classify promotions; it defaults to the start of
+    ``checked`` in UTC.
+    """
+    now = now or datetime.combine(checked, time(), tzinfo=UTC)
     previous_rows = {e['model_id']: e for rows in previous.get('inference', {}).values() for e in rows}
     inference: dict[str, list[dict[str, Any]]] = {}
     for kind in ('stt', 'tts', 'llm', 'decision'):
@@ -104,15 +149,11 @@ def normalize(data: dict[str, Any], previous: dict[str, Any], checked: date) -> 
                     'not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; '
                     'pass a qualified selector for provider-specific billing.'
                 )
-            # Only a promotion running on the checked date changes what is billed. LiveKit publishes a
-            # future promotion's regular rates but not its promotional ones, so a future window is
+            # Only a promotion running at the refresh instant changes what is billed. LiveKit publishes
+            # a future promotion's regular rates but not its promotional ones, so a future window is
             # noted and otherwise ignored: the current (regular) rate stays in force until it starts.
-            live = [
-                p
-                for p in entry.get('promotions', [])
-                if p['starts_at'][:10] <= checked.isoformat() <= p['ends_at'][:10]
-            ]
-            upcoming = [p for p in entry.get('promotions', []) if p['starts_at'][:10] > checked.isoformat()]
+            live = [p for p in entry.get('promotions', []) if _instant(p['starts_at']) <= now < _instant(p['ends_at'])]
+            upcoming = [p for p in entry.get('promotions', []) if _instant(p['starts_at']) > now]
             if len(live) > 1:
                 raise ValueError(f'Multiple LiveKit promotions require review: {model_id}')
             if live:
@@ -138,6 +179,7 @@ def normalize(data: dict[str, Any], previous: dict[str, Any], checked: date) -> 
                     f'LiveKit announces a promotion from {promo["starts_at"]} until {promo["ends_at"]} without '
                     'publishing its rate; the regular rate is kept.'
                 )
+            _keep_past_promotions(row, comments, previous_rows.get(catalog_id), live, now)
             row['price_comments'] = ' '.join(comments)
             inference[kind].append(row)
     return {
@@ -152,4 +194,4 @@ def refresh(previous: dict[str, Any], checked: date) -> dict[str, Any]:
     """Fetch the official page; ordinary generation remains offline and reproducible."""
     request = Request(PRICING_URL, headers={'User-Agent': 'voice-prices LiveKit pricing importer'})
     with urlopen(request, timeout=30) as response:
-        return normalize(page_data(response.read().decode()), previous, checked)
+        return normalize(page_data(response.read().decode()), previous, checked, datetime.now(UTC))

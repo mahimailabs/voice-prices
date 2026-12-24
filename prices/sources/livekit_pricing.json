@@ -1081,7 +1081,26 @@
             "scale": "36"
           }
         ],
-        "price_comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept."
+        "price_comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate.",
+        "past_promotions": [
+          {
+            "starts_at": "2026-09-09T07:00:00Z",
+            "ends_at": "2026-10-08T07:00:00Z",
+            "rates": [
+              {
+                "metric": "character_usage",
+                "unit": {
+                  "currency": "usd",
+                  "measure": "characters",
+                  "per": 1000000
+                },
+                "build": "0",
+                "ship": "0",
+                "scale": "0"
+              }
+            ]
+          }
+        ]
       },
       {
         "model_id": "gradium/gradium-tts-beta",
@@ -1235,7 +1254,26 @@
             "scale": "50"
           }
         ],
-        "price_comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters."
+        "price_comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.",
+        "past_promotions": [
+          {
+            "starts_at": "2026-09-01T07:00:00Z",
+            "ends_at": "2026-10-01T07:00:00Z",
+            "rates": [
+              {
+                "metric": "character_usage",
+                "unit": {
+                  "currency": "usd",
+                  "measure": "characters",
+                  "per": 1000000
+                },
+                "build": "0",
+                "ship": "0",
+                "scale": "0"
+              }
+            ]
+          }
+        ]
       },
       {
         "model_id": "rime/mistv3",
@@ -1257,7 +1295,26 @@
             "scale": "20"
           }
         ],
-        "price_comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters."
+        "price_comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.",
+        "past_promotions": [
+          {
+            "starts_at": "2026-09-01T07:00:00Z",
+            "ends_at": "2026-10-01T07:00:00Z",
+            "rates": [
+              {
+                "metric": "character_usage",
+                "unit": {
+                  "currency": "usd",
+                  "measure": "characters",
+                  "per": 1000000
+                },
+                "build": "0",
+                "ship": "0",
+                "scale": "0"
+              }
+            ]
+          }
+        ]
       },
       {
         "model_id": "xai/tts-1",

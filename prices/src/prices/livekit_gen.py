@@ -95,7 +95,13 @@ def scale_differs(entry: dict[str, Any]) -> bool:
     rates = cast('list[dict[str, Any]]', entry['rates'])
     if entry.get('promotion'):
         rates = [*rates, *entry['promotion']['regular_rates']]
+    for window in cast('list[dict[str, Any]]', entry.get('past_promotions', [])):
+        rates = [*rates, *window['rates']]
     return any(Decimal(str(r['build'])) != Decimal(str(r['scale'])) for r in rates)
+
+
+def _timestamp(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace('Z', '+00:00'))
 
 
 def _model_prices(entry: dict[str, Any], modality: str, tier: str) -> dict[str, Decimal]:
@@ -177,30 +183,36 @@ def _build_models(
                 models[-1]['price_comments'] = (
                     models[-1].get('price_comments', '') + ' Not priced here: ' + ', '.join(unmodelled) + '.'
                 ).strip()
-            if entry.get('promotion'):
-                promotion = entry['promotion']
-                regular = _model_prices({**entry, 'rates': promotion['regular_rates']}, modality, tier)
-                models[-1]['prices'] = [
-                    {'prices': regular},
-                    {
-                        'constraint': {
-                            'start_timestamp': datetime.fromisoformat(promotion['starts_at'].replace('Z', '+00:00'))
-                        },
-                        'prices': prices,
-                    },
-                    {
-                        'constraint': {
-                            'start_timestamp': datetime.fromisoformat(promotion['ends_at'].replace('Z', '+00:00'))
-                        },
-                        'prices': regular,
-                    },
-                ]
+            promotion = entry.get('promotion')
+            # Each promotion window, past or live, prices usage inside it at its promotional rate;
+            # outside every window the regular rate applies.
+            windows = [
+                (
+                    window['starts_at'],
+                    window['ends_at'],
+                    _model_prices({**entry, 'rates': window['rates']}, modality, tier),
+                )
+                for window in cast('list[dict[str, Any]]', entry.get('past_promotions', []))
+            ]
+            if promotion:
+                windows.append((promotion['starts_at'], promotion['ends_at'], prices))
+            if windows:
+                regular = (
+                    _model_prices({**entry, 'rates': promotion['regular_rates']}, modality, tier)
+                    if promotion
+                    else prices
+                )
+                schedule: list[dict[str, Any]] = [{'prices': regular}]
+                for starts_at, ends_at, promo_prices in sorted(windows, key=lambda w: w[0]):
+                    schedule.append({'constraint': {'start_timestamp': _timestamp(starts_at)}, 'prices': promo_prices})
+                    schedule.append({'constraint': {'start_timestamp': _timestamp(ends_at)}, 'prices': regular})
+                models[-1]['prices'] = schedule
             elif prices and all(rate == 0 for rate in prices.values()):
                 models[-1]['free'] = True
             if entry.get('is_deprecated'):
                 models[-1]['deprecated'] = True
                 models[-1]['price_comments'] = (
-                    (entry.get('price_comments', '') + ' ' if entry.get('price_comments') else '')
+                    (models[-1]['price_comments'] + ' ' if models[-1].get('price_comments') else '')
                     + f'LiveKit schedules retirement for {retirement_date}. '
                     'Source: https://docs.livekit.io/agents/models/inference/#models'
                 )

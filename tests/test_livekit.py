@@ -485,6 +485,87 @@ def test_promotion_exact_boundaries(provider_id: str, moment: str, promo: bool):
     assert result.model.free is False  # A temporary promotion must remain in the slim catalog.
 
 
+@pytest.mark.parametrize(
+    'provider_id,moment,expected',
+    [
+        ('livekit', '2026-09-08T23:59:59+00:00', '0.048'),
+        ('livekit', '2026-09-23T00:00:00+00:00', '0'),
+        ('livekit', '2026-10-08T07:00:00+00:00', '0.048'),
+        ('livekit-scale', '2026-09-23T00:00:00+00:00', '0'),
+        ('livekit-scale', '2026-12-24T00:00:00+00:00', '0.036'),
+    ],
+)
+def test_ended_promotion_still_prices_usage_inside_its_window(provider_id: str, moment: str, expected: str):
+    # Gradium's zero-price window (2026-09-09 to 2026-10-08) is gone from LiveKit's page but usage
+    # dated inside it was billed at $0, so historical pricing keeps it.
+    from datetime import datetime
+
+    result = calc_price(
+        Usage(characters=1000),
+        model_ref='gradium/default',
+        provider_id=provider_id,
+        genai_request_timestamp=datetime.fromisoformat(moment),
+    )
+    assert result.total_price == Decimal(expected)
+
+
+def _feed_entry(promotions: list[dict[str, Any]], amount: str = '1') -> dict[str, Any]:
+    rate = {
+        'metric': 'character_usage',
+        'unit': {'currency': 'usd', 'measure': 'characters', 'per': 1_000_000},
+        'unit_price': {tier: {'amount': amount} for tier in ('build', 'ship', 'scale')},
+    }
+    return {
+        'model_id': 'acme/tts',
+        'model_label': 'Acme TTS',
+        'model_creator_label': 'Acme',
+        'provider_id': 'acme',
+        'provider_label': 'Acme',
+        'pricing_current': {'rates': [rate]},
+        'promotions': [
+            {**p, 'regular_rates': [{**rate, 'unit_price': {t: {'amount': '2'} for t in ('build', 'ship', 'scale')}}]}
+            for p in promotions
+        ],
+    }
+
+
+def test_promotions_are_classified_by_instant_and_carried_forward_once_ended():
+    from datetime import UTC, datetime
+
+    from prices.livekit_source import normalize
+
+    window = {'starts_at': '2026-06-04T12:00:00Z', 'ends_at': '2026-06-05T12:00:00Z'}
+    data = {'sttModels': [], 'llmModels': [], 'ttsModels': [_feed_entry([window])]}
+    before = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 11, tzinfo=UTC))['inference']['tts'][0]
+    assert 'promotion' not in before  # Starts later that day: not live yet.
+    during = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 12, tzinfo=UTC))
+    assert during['inference']['tts'][0]['promotion']['ends_at'] == window['ends_at']
+    # The page drops the window once it ends; the next refresh keeps it as a past promotion.
+    ended = {'sttModels': [], 'llmModels': [], 'ttsModels': [_feed_entry([], '2')]}
+    after = normalize(ended, during, date(2026, 6, 6))['inference']['tts'][0]
+    assert 'promotion' not in after
+    assert after['past_promotions'] == [{**window, 'rates': during['inference']['tts'][0]['rates']}]
+    again = normalize(ended, {'inference': {'tts': [after]}}, date(2026, 6, 7))['inference']['tts'][0]
+    assert again['past_promotions'] == after['past_promotions']
+
+
+def test_retirement_note_keeps_unpriced_metric_warning():
+    rate = {'unit': {'currency': 'usd', 'measure': 'tokens', 'per': 1_000_000}, 'build': '1', 'ship': '1', 'scale': '1'}
+    entry = {
+        'model_id': 'acme/llm',
+        'model_label': 'Acme',
+        'aliases': [],
+        'rates': [{**rate, 'metric': 'input_tokens'}, {**rate, 'metric': 'cache_write_extended_tokens'}],
+        'price_comments': 'Base note.',
+        'is_deprecated': True,
+        'retirement_date': '2099-01-01',
+    }
+    provider = build_provider({'llm': [entry]}, scale=False, checked_date=CHECKED)
+    comment = provider['models'][0]['price_comments']
+    assert 'Not priced here: extended-retention cache writes' in comment
+    assert 'LiveKit schedules retirement for 2099-01-01' in comment
+
+
 def test_source_parser_and_normalizer_keep_routes_and_filter_retired():
     from prices.livekit_source import normalize, page_data
 

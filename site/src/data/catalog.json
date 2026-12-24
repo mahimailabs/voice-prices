@@ -13544,12 +13544,13 @@
         "per_mchars": 48.0
        },
        "markers": [
-        "api"
+        "api",
+        "scheduled"
        ],
        "status": "verified",
        "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept."
+       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
        "id": "gradium/gradium-tts-beta",
@@ -13614,12 +13615,13 @@
         "per_mchars": 50.0
        },
        "markers": [
-        "api"
+        "api",
+        "scheduled"
        ],
        "status": "verified",
        "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters."
+       "comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
        "id": "rime/mistv3",
@@ -13628,12 +13630,13 @@
         "per_mchars": 30.0
        },
        "markers": [
-        "api"
+        "api",
+        "scheduled"
        ],
        "status": "verified",
        "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters."
+       "comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
        "id": "xai/tts-1",
@@ -13825,12 +13828,13 @@
         "per_mchars": 36.0
        },
        "markers": [
-        "api"
+        "api",
+        "scheduled"
        ],
        "status": "verified",
        "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept."
+       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
        "id": "gradium/gradium-tts-beta",
@@ -13881,12 +13885,13 @@
         "per_mchars": 20.0
        },
        "markers": [
-        "api"
+        "api",
+        "scheduled"
        ],
        "status": "verified",
        "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters."
+       "comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate."
       }
      ]
     },

@@ -30,7 +30,7 @@ const comparison = catalogOf(category).comparison;
 const groups = (['direct', 'gateway', 'huggingface'] as const)
   .map((g) => ({ g, providers: providersOf(category).filter((p) => p.group === g) }))
   .filter((x) => x.providers.length);
-const compareUnit = category === 'llm' ? '$ per 1M input tokens' : category === 'tts' ? '$ per 1M characters' : '$ per minute';
+const compareUnit = category === 'llm' || category === 'decision' ? '$ per 1M input tokens' : category === 'tts' ? '$ per 1M characters' : '$ per minute';
 ---
 
 <Layout

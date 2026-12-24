@@ -6783,11 +6783,25 @@ providers: list[Provider] = [
                 id='gradium/default',
                 match=ClauseEquals(equals='gradium/default'),
                 name='Gradium TTS',
-                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.',
+                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
                 provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
-                prices=ModelPrice(input_kchars=Decimal('0.048')),
+                prices=[
+                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.048'))),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 9, 9, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 10, 8, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0.048')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='gradium/gradium-tts-beta',
@@ -7624,21 +7638,49 @@ providers: list[Provider] = [
                 id='rime/coda',
                 match=ClauseEquals(equals='rime/coda'),
                 name='Coda',
-                price_comments='Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters.',
+                price_comments='Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
                 provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
-                prices=ModelPrice(input_kchars=Decimal('0.05')),
+                prices=[
+                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.05'))),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0.05')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='rime/mistv3',
                 match=ClauseEquals(equals='rime/mistv3'),
                 name='Mist v3',
-                price_comments='Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters.',
+                price_comments='Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
                 provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
-                prices=ModelPrice(input_kchars=Decimal('0.03')),
+                prices=[
+                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.03'))),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0.03')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='sip-thirdparty',
@@ -8087,11 +8129,25 @@ providers: list[Provider] = [
                 id='gradium/default',
                 match=ClauseEquals(equals='gradium/default'),
                 name='Gradium TTS',
-                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.',
+                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
                 provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
-                prices=ModelPrice(input_kchars=Decimal('0.036')),
+                prices=[
+                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.036'))),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 9, 9, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 10, 8, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0.036')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='gradium/gradium-tts-beta',
@@ -8137,11 +8193,25 @@ providers: list[Provider] = [
                 id='rime/mistv3',
                 match=ClauseEquals(equals='rime/mistv3'),
                 name='Mist v3',
-                price_comments='Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters.',
+                price_comments='Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
                 provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
-                prices=ModelPrice(input_kchars=Decimal('0.02')),
+                prices=[
+                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.02'))),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_kchars=Decimal('0.02')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='sip-thirdparty',
