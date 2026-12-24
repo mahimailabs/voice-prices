@@ -1,11 +1,11 @@
 {
  "repo": "https://github.com/mahimailabs/voice-prices",
  "gatewaySummary": {
-  "compared": 52,
-  "atOrBelow": 44,
-  "scaleBelow": 22,
-  "llmCompared": 23,
-  "llmIdentical": 18
+  "compared": 41,
+  "atOrBelow": 40,
+  "scaleBelow": 16,
+  "llmCompared": 19,
+  "llmIdentical": 19
  },
  "removalForm": "https://forms.gle/f2QwXAFkwdzmSgy7A",
  "addProvider": "https://github.com/mahimailabs/voice-prices/issues/new?template=add-provider.yml",
@@ -518,6 +518,20 @@
      "stalenessDays": 60,
      "models": [
       {
+       "id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
+       "name": "STT 3.7 Realtime Agent",
+       "values": {
+        "per_min": 0.0075
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
        "id": "assemblyai/universal-3-5-pro",
        "name": "Universal-3.5 Pro Streaming",
        "values": {
@@ -527,9 +541,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+       "comments": "Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "assemblyai/universal-3-6-pro",
@@ -541,7 +555,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -555,9 +569,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+       "comments": "Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "assemblyai/universal-streaming-multilingual",
@@ -569,9 +583,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+       "comments": "Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "cartesia/ink-2",
@@ -583,7 +597,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.009/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -597,7 +611,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.003/minute and Scale $0.0023/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -611,7 +625,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0065/minute and Scale $0.0057/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -625,7 +639,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0078/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -639,7 +653,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -653,7 +667,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -667,7 +681,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -681,7 +695,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -695,7 +709,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -709,7 +723,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0077/minute and Scale $0.0065/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -723,7 +737,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -737,9 +751,24 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "fishaudio/transcribe-stream-2",
+       "name": "Fish Audio Transcribe Stream 2",
+       "values": {
+        "per_min": 0.00433332
+       },
+       "markers": [
+        "api",
+        "scheduled"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.002/minute and Scale $0.002/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. Discounted promotion from 2026-12-14T00:00:00Z until 2027-01-01T08:00:00Z, then regular rates resume."
       },
       {
        "id": "google/gemini-3.5-transcribe-live",
@@ -751,23 +780,93 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0095/minute and Scale $0.0095/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
-       "id": "speechmatics/enhanced",
-       "name": "Speechmatics Enhanced",
+       "id": "google/gemini-transcribe-live-1",
+       "name": "Gemini Transcribe Live 1",
        "values": {
-        "per_min": 0.0117
+        "per_min": 0.006400019999999999
        },
        "markers": [
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0.0117/minute and Scale $0.0117/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2026-10-05. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "Published Build/Ship $0.0064/minute and Scale $0.0064/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "inworld/inworld-stt-1",
+       "name": "Inworld STT 1",
+       "values": {
+        "per_min": 0.00250002
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "meta/muse-voice-transcribe-1.0",
+       "name": "Muse Voice Transcribe 1.0",
+       "values": {
+        "per_min": 0.003
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.003/minute and Scale $0.003/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "microsoft/mai-transcribe-2-streaming",
+       "name": "MAI-Transcribe-2",
+       "values": {
+        "per_min": 0.009
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.009/minute and Scale $0.009/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "openai/gpt-live-transcribe",
+       "name": "GPT-Live Transcribe",
+       "values": {
+        "per_min": 0.01699998
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.017/minute and Scale $0.017/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "soniox/stt-rt-v6",
+       "name": "Soniox Real-Time STT v6",
+       "values": {
+        "per_min": 0.0026999999999999997
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.0027/minute and Scale $0.0027/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
        "id": "speechmatics/linden-1",
@@ -779,23 +878,23 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.005/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
-       "id": "speechmatics/standard",
-       "name": "Speechmatics Standard",
+       "id": "speechmatics/oak-1",
+       "name": "Speechmatics Oak-1",
        "values": {
-        "per_min": 0.00499998
+        "per_min": 0.00383334
        },
        "markers": [
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0.005/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2026-10-05. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "Published Build/Ship $0.003833333333/minute and Scale $0.003833333333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
        "id": "xai/stt-1",
@@ -807,7 +906,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.003333/minute and Scale $0.003333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -821,7 +920,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.003333/minute and Scale $0.003333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       }
@@ -850,7 +949,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.009/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -864,7 +963,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.003/minute and Scale $0.0023/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -878,7 +977,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0065/minute and Scale $0.0057/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -892,7 +991,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0078/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -906,7 +1005,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -920,7 +1019,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -934,7 +1033,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -948,7 +1047,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -962,7 +1061,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -976,7 +1075,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0077/minute and Scale $0.0065/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -990,7 +1089,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0058/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
@@ -1004,9 +1103,23 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+       "id": "inworld/inworld-stt-1",
+       "name": "Inworld STT 1",
+       "values": {
+        "per_min": 0.00166698
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       }
      ]
     },
@@ -1298,6 +1411,15 @@
    ],
    "comparison": [
     {
+     "id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
+     "name": "STT 3.7 Realtime Agent",
+     "direct": null,
+     "livekit": 0.0075,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
      "id": "assemblyai/universal-3-5-pro",
      "name": "Universal-3.5 Pro Streaming",
      "direct": 0.0075,
@@ -1442,6 +1564,15 @@
      "direct_ref": null
     },
     {
+     "id": "fishaudio/transcribe-stream-2",
+     "name": "Fish Audio Transcribe Stream 2",
+     "direct": null,
+     "livekit": 0.004333,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
      "id": "google/gemini-3.5-transcribe-live",
      "name": "Gemini 3.5 Transcribe Live",
      "direct": null,
@@ -1451,13 +1582,58 @@
      "direct_ref": null
     },
     {
-     "id": "speechmatics/enhanced",
-     "name": "Speechmatics Enhanced",
-     "direct": 0.007167,
-     "livekit": 0.0117,
+     "id": "google/gemini-transcribe-live-1",
+     "name": "Gemini Transcribe Live 1",
+     "direct": null,
+     "livekit": 0.0064,
      "scale": null,
-     "delta": 63.3,
-     "direct_ref": "speechmatics/enhanced"
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "inworld/inworld-stt-1",
+     "name": "Inworld STT 1",
+     "direct": null,
+     "livekit": 0.0025,
+     "scale": 0.001667,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "meta/muse-voice-transcribe-1.0",
+     "name": "Muse Voice Transcribe 1.0",
+     "direct": null,
+     "livekit": 0.003,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "microsoft/mai-transcribe-2-streaming",
+     "name": "MAI-Transcribe-2",
+     "direct": null,
+     "livekit": 0.009,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-live-transcribe",
+     "name": "GPT-Live Transcribe",
+     "direct": 0.017,
+     "livekit": 0.017,
+     "scale": null,
+     "delta": 0.0,
+     "direct_ref": "openai/gpt-live-transcribe"
+    },
+    {
+     "id": "soniox/stt-rt-v6",
+     "name": "Soniox Real-Time STT v6",
+     "direct": null,
+     "livekit": 0.0027,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
     },
     {
      "id": "speechmatics/linden-1",
@@ -1469,13 +1645,13 @@
      "direct_ref": null
     },
     {
-     "id": "speechmatics/standard",
-     "name": "Speechmatics Standard",
-     "direct": 0.004,
-     "livekit": 0.005,
+     "id": "speechmatics/oak-1",
+     "name": "Speechmatics Oak-1",
+     "direct": null,
+     "livekit": 0.003833,
      "scale": null,
-     "delta": 25.0,
-     "direct_ref": "speechmatics/standard"
+     "delta": null,
+     "direct_ref": null
     },
     {
      "id": "xai/stt-1",
@@ -5219,74 +5395,18 @@
      "stalenessDays": 60,
      "models": [
       {
-       "id": "deepseek-ai/deepseek-v4-pro",
-       "name": "DeepSeek-V4 Pro (Baseten)",
-       "values": {
-        "input_mtok": 1.74,
-        "output_mtok": 3.48,
-        "cache_read_mtok": 0.15
-       },
-       "markers": [
-        "api"
-       ],
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-09-26. Source: https://docs.livekit.io/agents/models/inference/#models"
-      },
-      {
-       "id": "deepseek-ai/deepseek-v4.1-flash",
-       "name": "DeepSeek-V4.1 Flash (Baseten)",
+       "id": "deepseek-ai/deepseek-v4.1-flash-1017",
+       "name": "DeepSeek-V4.1 Flash 1017 (Baseten)",
        "values": {
         "input_mtok": 0.3,
         "output_mtok": 1.2,
-        "cache_read_mtok": 0.03
+        "cache_read_mtok": 0.007
        },
        "markers": [
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
        "comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-       "id": "google/gemini-2.5-flash",
-       "name": "Gemini 2.5 Flash (Google)",
-       "values": {
-        "input_mtok": 0.3,
-        "output_mtok": 2.5,
-        "cache_read_mtok": 0.03
-       },
-       "markers": [
-        "api"
-       ],
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
-      },
-      {
-       "id": "google/gemini-2.5-flash-lite",
-       "name": "Gemini 2.5 Flash-Lite (Google)",
-       "values": {
-        "input_mtok": 0.1,
-        "output_mtok": 0.4,
-        "cache_read_mtok": 0.01
-       },
-       "markers": [
-        "api"
-       ],
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
-      },
-      {
-       "id": "google/gemini-2.5-pro",
-       "name": "Gemini 2.5 Pro (Google)",
-       "values": {
-        "input_mtok": 2.5,
-        "output_mtok": 15.0,
-        "cache_read_mtok": 0.25
-       },
-       "markers": [
-        "api"
-       ],
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-10. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "google/gemini-3-flash-preview",
@@ -5320,9 +5440,9 @@
        "id": "google/gemini-3.1-pro-preview",
        "name": "Gemini 3.1 Pro (Google)",
        "values": {
-        "input_mtok": 4.0,
-        "output_mtok": 18.0,
-        "cache_read_mtok": 0.4
+        "input_mtok": 2.0,
+        "output_mtok": 12.0,
+        "cache_read_mtok": 0.2
        },
        "markers": [
         "api"
@@ -5359,22 +5479,22 @@
        "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-       "id": "google/gemini-3.6-flash",
-       "name": "Gemini 3.6 Flash (Google)",
+       "id": "google/gemini-3.7-flash",
+       "name": "Gemini 3.7 Flash (Google)",
        "values": {
-        "input_mtok": 1.5,
-        "output_mtok": 7.5,
-        "cache_read_mtok": 0.15
+        "input_mtok": 0.75,
+        "output_mtok": 3.75,
+        "cache_read_mtok": 0.075
        },
        "markers": [
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-28. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
-       "id": "google/gemini-3.7-flash",
-       "name": "Gemini 3.7 Flash (Google)",
+       "id": "google/gemini-3.8-flash",
+       "name": "Gemini 3.8 Flash (Google)",
        "values": {
         "input_mtok": 0.75,
         "output_mtok": 3.75,
@@ -5387,11 +5507,53 @@
        "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-       "id": "google/gemini-3.8-flash",
-       "name": "Gemini 3.8 Flash (Google)",
+       "id": "google/gemini-4-carbon",
+       "name": "Gemini 4 Carbon (Google)",
        "values": {
-        "input_mtok": 0.75,
-        "output_mtok": 3.75,
+        "input_mtok": 4.0,
+        "output_mtok": 20.0,
+        "cache_read_mtok": 0.2
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "google/gemini-4-hydrogen",
+       "name": "Gemini 4 Hydrogen (Google)",
+       "values": {
+        "input_mtok": 1.5,
+        "output_mtok": 7.5,
+        "cache_read_mtok": 0.075
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "google/gemini-4-neon",
+       "name": "Gemini 4 Neon (Google)",
+       "values": {
+        "input_mtok": 3.0,
+        "output_mtok": 15.0,
+        "cache_read_mtok": 0.15
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "google/gemini-helium",
+       "name": "Gemini Helium (Google)",
+       "values": {
+        "input_mtok": 1.5,
+        "output_mtok": 7.5,
         "cache_read_mtok": 0.075
        },
        "markers": [
@@ -5415,8 +5577,50 @@
        "comments": "LiveKit serving provider: livekit. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
+       "id": "meta/muse-ember-1.1",
+       "name": "Muse Ember 1.1 (Meta)",
+       "values": {
+        "input_mtok": 0.07,
+        "output_mtok": 0.35,
+        "cache_read_mtok": 0.002
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "meta/muse-spark-1.3",
+       "name": "Muse Spark 1.3 (Meta)",
+       "values": {
+        "input_mtok": 1.25,
+        "output_mtok": 4.25,
+        "cache_read_mtok": 0.15
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "meta/muse-wonder-1.0",
+       "name": "Muse Wonder 1.0 (Meta)",
+       "values": {
+        "input_mtok": 4.0,
+        "output_mtok": 20.0,
+        "cache_read_mtok": 0.2
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
        "id": "moonshotai/kimi-k2.6",
-       "name": "Kimi K2.6 (Baseten)",
+       "name": "Kimi K2.6 (Vercel)",
        "values": {
         "input_mtok": 0.95,
         "output_mtok": 4.0
@@ -5425,7 +5629,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-09-26. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "LiveKit serving provider: vercel. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
        "id": "openai/chat-latest",
@@ -5467,7 +5671,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4.1-mini",
@@ -5481,7 +5685,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4.1-mini@openai",
@@ -5495,7 +5699,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4.1-nano",
@@ -5509,7 +5713,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4.1-nano@openai",
@@ -5523,7 +5727,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-23. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4.1@openai",
@@ -5537,7 +5741,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4o",
@@ -5551,7 +5755,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4o-mini",
@@ -5565,7 +5769,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4o-mini@openai",
@@ -5579,7 +5783,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-4o@openai",
@@ -5593,7 +5797,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5",
@@ -5607,7 +5811,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-02-09. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5-mini",
@@ -5621,21 +5825,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-       "id": "openai/gpt-5-mini@openai",
-       "name": "GPT-5 mini (OpenAI)",
-       "values": {
-        "input_mtok": 0.25,
-        "output_mtok": 2.0,
-        "cache_read_mtok": 0.025
-       },
-       "markers": [
-        "api"
-       ],
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-07-13. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5-nano",
@@ -5649,21 +5839,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-       "id": "openai/gpt-5-nano@openai",
-       "name": "GPT-5 nano (OpenAI)",
-       "values": {
-        "input_mtok": 0.05,
-        "output_mtok": 0.4,
-        "cache_read_mtok": 0.005
-       },
-       "markers": [
-        "api"
-       ],
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-02-09. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5.1",
@@ -5677,7 +5853,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5.1@openai",
@@ -5691,7 +5867,7 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5.2",
@@ -5725,9 +5901,9 @@
        "id": "openai/gpt-5.4",
        "name": "GPT-5.4 (Azure)",
        "values": {
-        "input_mtok": 5.0,
-        "output_mtok": 22.5,
-        "cache_read_mtok": 0.5
+        "input_mtok": 2.5,
+        "output_mtok": 15.0,
+        "cache_read_mtok": 0.25
        },
        "markers": [
         "api"
@@ -5737,6 +5913,20 @@
       },
       {
        "id": "openai/gpt-5.4-mini",
+       "name": "GPT-5.4 mini (Azure)",
+       "values": {
+        "input_mtok": 0.75,
+        "output_mtok": 4.5,
+        "cache_read_mtok": 0.075
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-5.4-mini@openai",
        "name": "GPT-5.4 mini (OpenAI)",
        "values": {
         "input_mtok": 0.75,
@@ -5751,6 +5941,20 @@
       },
       {
        "id": "openai/gpt-5.4-nano",
+       "name": "GPT-5.4 nano (Azure)",
+       "values": {
+        "input_mtok": 0.2,
+        "output_mtok": 1.25,
+        "cache_read_mtok": 0.02
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models"
+      },
+      {
+       "id": "openai/gpt-5.4-nano@openai",
        "name": "GPT-5.4 nano (OpenAI)",
        "values": {
         "input_mtok": 0.2,
@@ -5761,15 +5965,15 @@
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "openai/gpt-5.4@openai",
        "name": "GPT-5.4 (OpenAI)",
        "values": {
-        "input_mtok": 5.0,
-        "output_mtok": 22.5,
-        "cache_read_mtok": 0.5
+        "input_mtok": 2.5,
+        "output_mtok": 15.0,
+        "cache_read_mtok": 0.25
        },
        "markers": [
         "api"
@@ -5781,9 +5985,9 @@
        "id": "openai/gpt-5.5",
        "name": "GPT-5.5 (Azure)",
        "values": {
-        "input_mtok": 10.0,
-        "output_mtok": 45.0,
-        "cache_read_mtok": 1.0
+        "input_mtok": 5.0,
+        "output_mtok": 30.0,
+        "cache_read_mtok": 0.5
        },
        "markers": [
         "api"
@@ -5795,9 +5999,9 @@
        "id": "openai/gpt-5.5@openai",
        "name": "GPT-5.5 (OpenAI)",
        "values": {
-        "input_mtok": 10.0,
-        "output_mtok": 45.0,
-        "cache_read_mtok": 1.0
+        "input_mtok": 5.0,
+        "output_mtok": 30.0,
+        "cache_read_mtok": 0.5
        },
        "markers": [
         "api"
@@ -5837,9 +6041,9 @@
        "id": "openai/gpt-5.6-sol",
        "name": "GPT-5.6 Sol (Azure)",
        "values": {
-        "input_mtok": 4.0,
-        "output_mtok": 20.0,
-        "cache_read_mtok": 0.4
+        "input_mtok": 5.0,
+        "output_mtok": 30.0,
+        "cache_read_mtok": 0.5
        },
        "markers": [
         "api"
@@ -5851,9 +6055,9 @@
        "id": "openai/gpt-5.6-sol@openai",
        "name": "GPT-5.6 Sol (OpenAI)",
        "values": {
-        "input_mtok": 4.0,
-        "output_mtok": 20.0,
-        "cache_read_mtok": 0.4
+        "input_mtok": 5.0,
+        "output_mtok": 30.0,
+        "cache_read_mtok": 0.5
        },
        "markers": [
         "api"
@@ -5890,12 +6094,26 @@
        "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-       "id": "openai/gpt-5@openai",
-       "name": "GPT-5 (OpenAI)",
+       "id": "openai/gpt-6-luna",
+       "name": "GPT-6 Luna (Azure)",
        "values": {
-        "input_mtok": 1.25,
-        "output_mtok": 10.0,
-        "cache_read_mtok": 0.125
+        "input_mtok": 0.1,
+        "output_mtok": 0.5,
+        "cache_read_mtok": 0.01
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-6-luna@openai",
+       "name": "GPT-6 Luna (OpenAI)",
+       "values": {
+        "input_mtok": 0.1,
+        "output_mtok": 0.5,
+        "cache_read_mtok": 0.01
        },
        "markers": [
         "api"
@@ -5904,38 +6122,166 @@
        "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-       "id": "openai/gpt-oss-120b",
-       "name": "GPT OSS 120B (Baseten)",
+       "id": "openai/gpt-6-sol",
+       "name": "GPT-6 Sol (Azure)",
        "values": {
-        "input_mtok": 0.1,
-        "output_mtok": 0.5
+        "input_mtok": 2.0,
+        "output_mtok": 10.0,
+        "cache_read_mtok": 0.2
        },
        "markers": [
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-       "id": "openai/gpt-oss-120b@groq",
-       "name": "GPT OSS 120B (Groq)",
+       "id": "openai/gpt-6-sol@openai",
+       "name": "GPT-6 Sol (OpenAI)",
        "values": {
-        "input_mtok": 0.15,
-        "output_mtok": 0.6,
-        "cache_read_mtok": 0.075
+        "input_mtok": 2.0,
+        "output_mtok": 10.0,
+        "cache_read_mtok": 0.2
        },
        "markers": [
         "api"
        ],
        "source": "https://livekit.com/pricing/inference",
-       "comments": "LiveKit serving provider: groq. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-6.1-sol",
+       "name": "GPT-6.1 Sol (Azure)",
+       "values": {
+        "input_mtok": 2.0,
+        "output_mtok": 10.0,
+        "cache_read_mtok": 0.1
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-6.1-sol@openai",
+       "name": "GPT-6.1 Sol (OpenAI)",
+       "values": {
+        "input_mtok": 2.0,
+        "output_mtok": 10.0,
+        "cache_read_mtok": 0.1
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-6.1-terra",
+       "name": "GPT-6.1 Terra (Azure)",
+       "values": {
+        "input_mtok": 1.0,
+        "output_mtok": 5.0,
+        "cache_read_mtok": 0.05
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-6.1-terra@openai",
+       "name": "GPT-6.1 Terra (OpenAI)",
+       "values": {
+        "input_mtok": 1.0,
+        "output_mtok": 5.0,
+        "cache_read_mtok": 0.05
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+       "id": "openai/gpt-6.2-astra",
+       "name": "GPT-6.2 Astra (Azure)",
+       "values": {
+        "input_mtok": 8.0,
+        "output_mtok": 40.0,
+        "cache_read_mtok": 0.4
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($20.00/1M tokens)."
+      },
+      {
+       "id": "openai/gpt-6.2-astra@openai",
+       "name": "GPT-6.2 Astra (OpenAI)",
+       "values": {
+        "input_mtok": 8.0,
+        "output_mtok": 40.0,
+        "cache_read_mtok": 0.4
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($20.00/1M tokens)."
+      },
+      {
+       "id": "openai/gpt-6.2-sol",
+       "name": "GPT-6.2 Sol (Azure)",
+       "values": {
+        "input_mtok": 2.0,
+        "output_mtok": 10.0,
+        "cache_read_mtok": 0.1
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($5.00/1M tokens)."
+      },
+      {
+       "id": "openai/gpt-6.2-sol@openai",
+       "name": "GPT-6.2 Sol (OpenAI)",
+       "values": {
+        "input_mtok": 2.0,
+        "output_mtok": 10.0,
+        "cache_read_mtok": 0.1
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($5.00/1M tokens)."
+      },
+      {
+       "id": "openai/gpt-6.3-astra",
+       "name": "GPT-6.3 Astra (OpenAI)",
+       "values": {
+        "input_mtok": 8.0,
+        "output_mtok": 40.0,
+        "cache_read_mtok": 0.4
+       },
+       "markers": [
+        "api"
+       ],
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($20.00/1M tokens)."
       },
       {
        "id": "xai/grok-4.20-0309-non-reasoning",
        "name": "Grok 4.20 (xAI)",
        "values": {
-        "input_mtok": 2.0,
-        "output_mtok": 6.0
+        "input_mtok": 1.25,
+        "output_mtok": 2.5,
+        "cache_read_mtok": 0.2
        },
        "markers": [
         "api"
@@ -5947,8 +6293,9 @@
        "id": "xai/grok-4.20-0309-reasoning",
        "name": "Grok 4.20 Reasoning (xAI)",
        "values": {
-        "input_mtok": 2.0,
-        "output_mtok": 6.0
+        "input_mtok": 1.25,
+        "output_mtok": 2.5,
+        "cache_read_mtok": 0.2
        },
        "markers": [
         "api"
@@ -5960,8 +6307,9 @@
        "id": "xai/grok-4.20-multi-agent-0309",
        "name": "Grok 4.20 Multi-Agent (xAI)",
        "values": {
-        "input_mtok": 2.0,
-        "output_mtok": 6.0
+        "input_mtok": 1.25,
+        "output_mtok": 2.5,
+        "cache_read_mtok": 0.2
        },
        "markers": [
         "api"
@@ -5989,7 +6337,7 @@
        "values": {
         "input_mtok": 2.0,
         "output_mtok": 6.0,
-        "cache_read_mtok": 0.5
+        "cache_read_mtok": 0.3
        },
        "markers": [
         "api"
@@ -12047,49 +12395,13 @@
    ],
    "comparison": [
     {
-     "id": "deepseek-ai/deepseek-v4-pro",
-     "name": "DeepSeek-V4 Pro (Baseten)",
-     "direct": 0.435,
-     "livekit": 1.74,
-     "scale": null,
-     "delta": 300.0,
-     "direct_ref": "deepseek/deepseek-v4-pro"
-    },
-    {
-     "id": "deepseek-ai/deepseek-v4.1-flash",
-     "name": "DeepSeek-V4.1 Flash (Baseten)",
+     "id": "deepseek-ai/deepseek-v4.1-flash-1017",
+     "name": "DeepSeek-V4.1 Flash 1017 (Baseten)",
      "direct": null,
      "livekit": 0.3,
      "scale": null,
      "delta": null,
      "direct_ref": null
-    },
-    {
-     "id": "google/gemini-2.5-flash",
-     "name": "Gemini 2.5 Flash (Google)",
-     "direct": 0.3,
-     "livekit": 0.3,
-     "scale": null,
-     "delta": 0.0,
-     "direct_ref": "google/gemini-2.5-flash"
-    },
-    {
-     "id": "google/gemini-2.5-flash-lite",
-     "name": "Gemini 2.5 Flash-Lite (Google)",
-     "direct": 0.1,
-     "livekit": 0.1,
-     "scale": null,
-     "delta": 0.0,
-     "direct_ref": "google/gemini-2.5-flash-lite"
-    },
-    {
-     "id": "google/gemini-2.5-pro",
-     "name": "Gemini 2.5 Pro (Google)",
-     "direct": 1.25,
-     "livekit": 2.5,
-     "scale": null,
-     "delta": 100.0,
-     "direct_ref": "google/gemini-2.5-pro"
     },
     {
      "id": "google/gemini-3-flash-preview",
@@ -12113,9 +12425,9 @@
      "id": "google/gemini-3.1-pro-preview",
      "name": "Gemini 3.1 Pro (Google)",
      "direct": 2.0,
-     "livekit": 4.0,
+     "livekit": 2.0,
      "scale": null,
-     "delta": 100.0,
+     "delta": 0.0,
      "direct_ref": "google/gemini-3.1-pro-preview"
     },
     {
@@ -12132,15 +12444,6 @@
      "name": "Gemini 3.5 Flash Lite (Google)",
      "direct": null,
      "livekit": 0.3,
-     "scale": null,
-     "delta": null,
-     "direct_ref": null
-    },
-    {
-     "id": "google/gemini-3.6-flash",
-     "name": "Gemini 3.6 Flash (Google)",
-     "direct": null,
-     "livekit": 1.5,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -12164,6 +12467,42 @@
      "direct_ref": null
     },
     {
+     "id": "google/gemini-4-carbon",
+     "name": "Gemini 4 Carbon (Google)",
+     "direct": null,
+     "livekit": 4.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "google/gemini-4-hydrogen",
+     "name": "Gemini 4 Hydrogen (Google)",
+     "direct": null,
+     "livekit": 1.5,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "google/gemini-4-neon",
+     "name": "Gemini 4 Neon (Google)",
+     "direct": null,
+     "livekit": 3.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "google/gemini-helium",
+     "name": "Gemini Helium (Google)",
+     "direct": null,
+     "livekit": 1.5,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
      "id": "google/gemma-4-31b-it",
      "name": "Gemma 4 31B (LiveKit)",
      "direct": null,
@@ -12173,8 +12512,35 @@
      "direct_ref": null
     },
     {
+     "id": "meta/muse-ember-1.1",
+     "name": "Muse Ember 1.1 (Meta)",
+     "direct": null,
+     "livekit": 0.07,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "meta/muse-spark-1.3",
+     "name": "Muse Spark 1.3 (Meta)",
+     "direct": null,
+     "livekit": 1.25,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "meta/muse-wonder-1.0",
+     "name": "Muse Wonder 1.0 (Meta)",
+     "direct": null,
+     "livekit": 4.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
      "id": "moonshotai/kimi-k2.6",
-     "name": "Kimi K2.6 (Baseten)",
+     "name": "Kimi K2.6 (Vercel)",
      "direct": null,
      "livekit": 0.95,
      "scale": null,
@@ -12284,14 +12650,14 @@
      "id": "openai/gpt-5.4",
      "name": "GPT-5.4 (Azure)",
      "direct": 2.5,
-     "livekit": 5.0,
+     "livekit": 2.5,
      "scale": null,
-     "delta": 100.0,
+     "delta": 0.0,
      "direct_ref": "openai/gpt-5.4"
     },
     {
      "id": "openai/gpt-5.4-mini",
-     "name": "GPT-5.4 mini (OpenAI)",
+     "name": "GPT-5.4 mini (Azure)",
      "direct": 0.75,
      "livekit": 0.75,
      "scale": null,
@@ -12300,7 +12666,7 @@
     },
     {
      "id": "openai/gpt-5.4-nano",
-     "name": "GPT-5.4 nano (OpenAI)",
+     "name": "GPT-5.4 nano (Azure)",
      "direct": 0.2,
      "livekit": 0.2,
      "scale": null,
@@ -12311,9 +12677,9 @@
      "id": "openai/gpt-5.5",
      "name": "GPT-5.5 (Azure)",
      "direct": 5.0,
-     "livekit": 10.0,
+     "livekit": 5.0,
      "scale": null,
-     "delta": 100.0,
+     "delta": 0.0,
      "direct_ref": "openai/gpt-5.5"
     },
     {
@@ -12329,7 +12695,7 @@
      "id": "openai/gpt-5.6-sol",
      "name": "GPT-5.6 Sol (Azure)",
      "direct": null,
-     "livekit": 4.0,
+     "livekit": 5.0,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -12344,10 +12710,64 @@
      "direct_ref": null
     },
     {
-     "id": "openai/gpt-oss-120b",
-     "name": "GPT OSS 120B (Baseten)",
+     "id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna (Azure)",
      "direct": null,
      "livekit": 0.1,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6-sol",
+     "name": "GPT-6 Sol (Azure)",
+     "direct": null,
+     "livekit": 2.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6.1-sol",
+     "name": "GPT-6.1 Sol (Azure)",
+     "direct": null,
+     "livekit": 2.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6.1-terra",
+     "name": "GPT-6.1 Terra (Azure)",
+     "direct": null,
+     "livekit": 1.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6.2-astra",
+     "name": "GPT-6.2 Astra (Azure)",
+     "direct": null,
+     "livekit": 8.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6.2-sol",
+     "name": "GPT-6.2 Sol (Azure)",
+     "direct": null,
+     "livekit": 2.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6.3-astra",
+     "name": "GPT-6.3 Astra (OpenAI)",
+     "direct": null,
+     "livekit": 8.0,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -12356,7 +12776,7 @@
      "id": "xai/grok-4.20-0309-non-reasoning",
      "name": "Grok 4.20 (xAI)",
      "direct": null,
-     "livekit": 2.0,
+     "livekit": 1.25,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -12365,7 +12785,7 @@
      "id": "xai/grok-4.20-0309-reasoning",
      "name": "Grok 4.20 Reasoning (xAI)",
      "direct": null,
-     "livekit": 2.0,
+     "livekit": 1.25,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -12374,7 +12794,7 @@
      "id": "xai/grok-4.20-multi-agent-0309",
      "name": "Grok 4.20 Multi-Agent (xAI)",
      "direct": null,
-     "livekit": 2.0,
+     "livekit": 1.25,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -12852,18 +13272,32 @@
      "stalenessDays": 60,
      "models": [
       {
-       "id": "cartesia/sonic-2",
-       "name": "Sonic 2",
+       "id": "assemblyai/assemblyai-tts-1",
+       "name": "AssemblyAI TTS 1",
        "values": {
-        "per_mchars": 50.0
+        "per_mchars": 15.0
        },
        "markers": [
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+       "id": "assemblyai/assemblyai-tts-1-1",
+       "name": "AssemblyAI TTS 1.1",
+       "values": {
+        "per_mchars": 15.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
        "id": "cartesia/sonic-3",
@@ -12875,23 +13309,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "cartesia/sonic-3-2025-10-27",
-       "name": "Sonic 3 (2025-10-27)",
-       "values": {
-        "per_mchars": 50.0
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "cartesia/sonic-3-2026-01-12",
@@ -12903,7 +13323,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -12917,7 +13337,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -12931,7 +13351,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -12945,7 +13365,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -12959,7 +13379,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -12973,7 +13393,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -12987,7 +13407,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13001,23 +13421,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "cartesia/sonic-turbo",
-       "name": "Sonic Turbo",
-       "values": {
-        "per_mchars": 50.0
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "deepgram/aura-2",
@@ -13029,7 +13435,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $30 and Scale $27 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13043,9 +13449,23 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $45 and Scale $40.50 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+       "id": "fishaudio/drama-3",
+       "name": "Drama 3",
+       "values": {
+        "per_mchars": 50.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
        "id": "fishaudio/s2-pro",
@@ -13057,7 +13477,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13071,23 +13491,51 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
-       "id": "fishaudio/s2.1-pro-free",
-       "name": "S2.1 Pro Free",
+       "id": "fishaudio/s3-pro",
+       "name": "S3 Pro",
        "values": {
-        "per_mchars": 0.0
+        "per_mchars": 15.0
        },
        "markers": [
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-09-25. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+       "id": "google/gemini-3.8-flash-lite-tts",
+       "name": "Gemini 3.8 Flash-Lite TTS",
+       "values": {
+        "per_mchars": 16.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $16 and Scale $16 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+       "id": "google/gemini-3.8-flash-tts",
+       "name": "Gemini 3.8 Flash TTS",
+       "values": {
+        "per_mchars": 24.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $24 and Scale $24 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
        "id": "gradium/default",
@@ -13100,37 +13548,23 @@
         "scheduled"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then regular rates resume."
+       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
-       "id": "inworld/inworld-tts-1.5-max",
-       "name": "Realtime TTS 1.5 Max",
+       "id": "gradium/gradium-tts-beta",
+       "name": "Gradium TTS Beta",
        "values": {
-        "per_mchars": 35.0
+        "per_mchars": 48.0
        },
        "markers": [
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "inworld/inworld-tts-1.5-mini",
-       "name": "Realtime TTS 1.5 Mini",
-       "values": {
-        "per_mchars": 15.0
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000 characters."
+       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept."
       },
       {
        "id": "inworld/inworld-tts-2",
@@ -13142,7 +13576,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $25 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13156,9 +13590,23 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $15 and Scale $9 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+       "id": "microsoft/mai-voice-2",
+       "name": "MAI-Voice-2",
+       "values": {
+        "per_mchars": 22.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "Published Build/Ship $22 and Scale $22 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
        "id": "rime/coda",
@@ -13171,39 +13619,9 @@
         "scheduled"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
-      },
-      {
-       "id": "rime/mist",
-       "name": "Mist",
-       "values": {
-        "per_mchars": 30.0
-       },
-       "markers": [
-        "api",
-        "scheduled"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models"
-      },
-      {
-       "id": "rime/mistv2",
-       "name": "Mist v2",
-       "values": {
-        "per_mchars": 30.0
-       },
-       "markers": [
-        "api",
-        "scheduled"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models"
+       "comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
        "id": "rime/mistv3",
@@ -13216,9 +13634,9 @@
         "scheduled"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
+       "comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
        "id": "xai/tts-1",
@@ -13230,7 +13648,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       }
@@ -13250,20 +13668,6 @@
      "stalenessDays": 60,
      "models": [
       {
-       "id": "cartesia/sonic-2",
-       "name": "Sonic 2",
-       "values": {
-        "per_mchars": 37.5
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
-      },
-      {
        "id": "cartesia/sonic-3",
        "name": "Sonic 3",
        "values": {
@@ -13273,23 +13677,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "cartesia/sonic-3-2025-10-27",
-       "name": "Sonic 3 (2025-10-27)",
-       "values": {
-        "per_mchars": 37.5
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "cartesia/sonic-3-2026-01-12",
@@ -13301,7 +13691,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13315,7 +13705,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13329,7 +13719,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13343,7 +13733,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13357,7 +13747,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13371,7 +13761,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13385,7 +13775,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13399,23 +13789,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "cartesia/sonic-turbo",
-       "name": "Sonic Turbo",
-       "values": {
-        "per_mchars": 37.5
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "deepgram/aura-2",
@@ -13427,7 +13803,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $30 and Scale $27 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13441,7 +13817,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $45 and Scale $40.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13456,37 +13832,23 @@
         "scheduled"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then regular rates resume."
+       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate."
       },
       {
-       "id": "inworld/inworld-tts-1.5-max",
-       "name": "Realtime TTS 1.5 Max",
+       "id": "gradium/gradium-tts-beta",
+       "name": "Gradium TTS Beta",
        "values": {
-        "per_mchars": 20.0
+        "per_mchars": 36.0
        },
        "markers": [
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "inworld/inworld-tts-1.5-mini",
-       "name": "Realtime TTS 1.5 Mini",
-       "values": {
-        "per_mchars": 8.0
-       },
-       "markers": [
-        "api"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000 characters."
+       "comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept."
       },
       {
        "id": "inworld/inworld-tts-2",
@@ -13498,7 +13860,7 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $25 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
@@ -13512,39 +13874,9 @@
         "api"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
        "comments": "Published Build/Ship $15 and Scale $9 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-       "id": "rime/mist",
-       "name": "Mist",
-       "values": {
-        "per_mchars": 20.0
-       },
-       "markers": [
-        "api",
-        "scheduled"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models"
-      },
-      {
-       "id": "rime/mistv2",
-       "name": "Mist v2",
-       "values": {
-        "per_mchars": 20.0
-       },
-       "markers": [
-        "api",
-        "scheduled"
-       ],
-       "status": "verified",
-       "verified": "2026-09-23",
-       "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models"
       },
       {
        "id": "rime/mistv3",
@@ -13557,9 +13889,9 @@
         "scheduled"
        ],
        "status": "verified",
-       "verified": "2026-09-23",
+       "verified": "2026-12-24",
        "source": "https://livekit.com/pricing/inference",
-       "comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
+       "comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate."
       }
      ]
     },
@@ -13870,26 +14202,26 @@
    ],
    "comparison": [
     {
-     "id": "cartesia/sonic-2",
-     "name": "Sonic 2",
-     "direct": 50.0,
-     "livekit": 50.0,
-     "scale": 37.5,
-     "delta": 0.0,
-     "direct_ref": "cartesia/sonic-3"
+     "id": "assemblyai/assemblyai-tts-1",
+     "name": "AssemblyAI TTS 1",
+     "direct": null,
+     "livekit": 15.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "assemblyai/assemblyai-tts-1-1",
+     "name": "AssemblyAI TTS 1.1",
+     "direct": null,
+     "livekit": 15.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
     },
     {
      "id": "cartesia/sonic-3",
      "name": "Sonic 3",
-     "direct": 50.0,
-     "livekit": 50.0,
-     "scale": 37.5,
-     "delta": 0.0,
-     "direct_ref": "cartesia/sonic-3"
-    },
-    {
-     "id": "cartesia/sonic-3-2025-10-27",
-     "name": "Sonic 3 (2025-10-27)",
      "direct": 50.0,
      "livekit": 50.0,
      "scale": 37.5,
@@ -13969,15 +14301,6 @@
      "direct_ref": null
     },
     {
-     "id": "cartesia/sonic-turbo",
-     "name": "Sonic Turbo",
-     "direct": 50.0,
-     "livekit": 50.0,
-     "scale": 37.5,
-     "delta": 0.0,
-     "direct_ref": "cartesia/sonic-3"
-    },
-    {
      "id": "deepgram/aura-2",
      "name": "Aura-2",
      "direct": 30.0,
@@ -13992,6 +14315,15 @@
      "direct": null,
      "livekit": 45.0,
      "scale": 40.5,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "fishaudio/drama-3",
+     "name": "Drama 3",
+     "direct": null,
+     "livekit": 50.0,
+     "scale": null,
      "delta": null,
      "direct_ref": null
     },
@@ -14014,10 +14346,28 @@
      "direct_ref": null
     },
     {
-     "id": "fishaudio/s2.1-pro-free",
-     "name": "S2.1 Pro Free",
+     "id": "fishaudio/s3-pro",
+     "name": "S3 Pro",
      "direct": null,
-     "livekit": 0.0,
+     "livekit": 15.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "google/gemini-3.8-flash-lite-tts",
+     "name": "Gemini 3.8 Flash-Lite TTS",
+     "direct": null,
+     "livekit": 16.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "google/gemini-3.8-flash-tts",
+     "name": "Gemini 3.8 Flash TTS",
+     "direct": null,
+     "livekit": 24.0,
      "scale": null,
      "delta": null,
      "direct_ref": null
@@ -14032,22 +14382,13 @@
      "direct_ref": null
     },
     {
-     "id": "inworld/inworld-tts-1.5-max",
-     "name": "Realtime TTS 1.5 Max",
-     "direct": 35.0,
-     "livekit": 35.0,
-     "scale": 20.0,
-     "delta": 0.0,
-     "direct_ref": "inworld/inworld-tts-1.5-max"
-    },
-    {
-     "id": "inworld/inworld-tts-1.5-mini",
-     "name": "Realtime TTS 1.5 Mini",
-     "direct": 15.0,
-     "livekit": 15.0,
-     "scale": 8.0,
-     "delta": 0.0,
-     "direct_ref": "inworld/inworld-tts-1.5-mini"
+     "id": "gradium/gradium-tts-beta",
+     "name": "Gradium TTS Beta",
+     "direct": null,
+     "livekit": 48.0,
+     "scale": 36.0,
+     "delta": null,
+     "direct_ref": null
     },
     {
      "id": "inworld/inworld-tts-2",
@@ -14068,6 +14409,15 @@
      "direct_ref": null
     },
     {
+     "id": "microsoft/mai-voice-2",
+     "name": "MAI-Voice-2",
+     "direct": null,
+     "livekit": 22.0,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
      "id": "rime/coda",
      "name": "Coda",
      "direct": 50.0,
@@ -14075,24 +14425,6 @@
      "scale": null,
      "delta": 0.0,
      "direct_ref": "rime/coda"
-    },
-    {
-     "id": "rime/mist",
-     "name": "Mist",
-     "direct": 30.0,
-     "livekit": 30.0,
-     "scale": 20.0,
-     "delta": 0.0,
-     "direct_ref": "rime/mist"
-    },
-    {
-     "id": "rime/mistv2",
-     "name": "Mist v2",
-     "direct": null,
-     "livekit": 30.0,
-     "scale": 20.0,
-     "delta": null,
-     "direct_ref": null
     },
     {
      "id": "rime/mistv3",
@@ -14715,6 +15047,118 @@
     }
    ],
    "comparison": []
+  },
+  "decision": {
+   "columns": [
+    {
+     "header": "Input $ / Mtok",
+     "key": "input_mtok",
+     "kind": "usd"
+    },
+    {
+     "header": "Output $ / Mtok",
+     "key": "output_mtok",
+     "kind": "usd"
+    },
+    {
+     "header": "Cached input $ / Mtok",
+     "key": "cache_read_mtok",
+     "kind": "usd"
+    }
+   ],
+   "tokenColumns": [],
+   "providers": [
+    {
+     "id": "livekit",
+     "slug": "livekit",
+     "name": "LiveKit Inference",
+     "group": "gateway",
+     "pricingTier": "Build/Ship",
+     "pricingUrls": [
+      "https://livekit.io/pricing",
+      "https://livekit.com/pricing/inference"
+     ],
+     "yaml": "livekit.yml",
+     "stalenessDays": 60,
+     "models": [
+      {
+       "id": "google/gemini-decision-2",
+       "name": "Gemini Decision 2",
+       "values": {
+        "input_mtok": 0.1,
+        "output_mtok": 0.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit decision model, served by google as gemini-decision-2. Billed by input tokens; LiveKit publishes a zero output rate."
+      },
+      {
+       "id": "microsoft/decision-1",
+       "name": "Microsoft Decision 1.1",
+       "values": {
+        "input_mtok": 0.042,
+        "output_mtok": 0.0
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit decision model, served by azure as decision-1-datazone. Billed by input tokens; LiveKit publishes a zero output rate."
+      },
+      {
+       "id": "openai/gpt-6-luna-decisions",
+       "name": "GPT-6 Luna (Decisions)",
+       "values": {
+        "input_mtok": 0.1,
+        "output_mtok": 0.0,
+        "cache_read_mtok": 0.01
+       },
+       "markers": [
+        "api"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://livekit.com/pricing/inference",
+       "comments": "LiveKit decision model, served by openai as gpt-6-luna. Billed by input tokens; LiveKit publishes a zero output rate."
+      }
+     ]
+    }
+   ],
+   "comparison": [
+    {
+     "id": "google/gemini-decision-2",
+     "name": "Gemini Decision 2",
+     "direct": null,
+     "livekit": 0.1,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "microsoft/decision-1",
+     "name": "Microsoft Decision 1.1",
+     "direct": null,
+     "livekit": 0.042,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    },
+    {
+     "id": "openai/gpt-6-luna-decisions",
+     "name": "GPT-6 Luna (Decisions)",
+     "direct": null,
+     "livekit": 0.1,
+     "scale": null,
+     "delta": null,
+     "direct_ref": null
+    }
+   ]
   }
  }
 }

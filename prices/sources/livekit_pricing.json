@@ -1,57 +1,9 @@
 {
   "source_url": "https://livekit.com/pricing/inference",
-  "checked_date": "2026-09-23",
+  "checked_date": "2026-12-24",
   "source_format": "Structured pricing data embedded in the official page; excludes sunset and unlisted rows.",
   "inference": {
     "stt": [
-      {
-        "model_id": "speechmatics/enhanced",
-        "model_label": "Speechmatics Enhanced",
-        "creator": "Speechmatics",
-        "provider": "Speechmatics",
-        "source_model_id": "speechmatics/enhanced",
-        "serving_provider": "speechmatics",
-        "rates": [
-          {
-            "metric": "minute_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "minute",
-              "per": 1
-            },
-            "build": "0.0117",
-            "ship": "0.0117",
-            "scale": "0.0117"
-          }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-05",
-        "price_comments": "Published Build/Ship $0.0117/minute and Scale $0.0117/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
-      },
-      {
-        "model_id": "speechmatics/standard",
-        "model_label": "Speechmatics Standard",
-        "creator": "Speechmatics",
-        "provider": "Speechmatics",
-        "source_model_id": "speechmatics/standard",
-        "serving_provider": "speechmatics",
-        "rates": [
-          {
-            "metric": "minute_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "minute",
-              "per": 1
-            },
-            "build": "0.005",
-            "ship": "0.005",
-            "scale": "0.005"
-          }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-05",
-        "price_comments": "Published Build/Ship $0.005/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
-      },
       {
         "model_id": "speechmatics/linden-1",
         "model_label": "Speechmatics Linden-1",
@@ -97,6 +49,8 @@
         "aliases": [
           "universal-3-5-pro"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-02-01",
         "price_comments": "Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
@@ -105,6 +59,28 @@
         "creator": "AssemblyAI",
         "provider": "AssemblyAI",
         "source_model_id": "assemblyai/universal-3-6-pro",
+        "serving_provider": "assemblyai",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.0075",
+            "ship": "0.0075",
+            "scale": "0.0075"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
+        "model_label": "STT 3.7 Realtime Agent",
+        "creator": "AssemblyAI",
+        "provider": "AssemblyAI",
+        "source_model_id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
         "serving_provider": "assemblyai",
         "rates": [
           {
@@ -141,6 +117,8 @@
             "scale": "0.0025"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-02-01",
         "price_comments": "Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
@@ -163,6 +141,8 @@
             "scale": "0.0025"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-02-01",
         "price_comments": "Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
@@ -463,6 +443,177 @@
         "price_comments": "Published Build/Ship $0.0095/minute and Scale $0.0095/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       },
       {
+        "model_id": "google/gemini-transcribe-live-1",
+        "model_label": "Gemini Transcribe Live 1",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-transcribe-live-1",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.0064",
+            "ship": "0.0064",
+            "scale": "0.0064"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.0064/minute and Scale $0.0064/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "openai/gpt-live-transcribe",
+        "model_label": "GPT-Live Transcribe",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-live-transcribe",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.017",
+            "ship": "0.017",
+            "scale": "0.017"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.017/minute and Scale $0.017/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "inworld/inworld-stt-1",
+        "model_label": "Inworld STT 1",
+        "creator": "Inworld",
+        "provider": "Inworld",
+        "source_model_id": "inworld/inworld-stt-1",
+        "serving_provider": "inworld",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.0025",
+            "ship": "0.0025",
+            "scale": "0.001667"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "meta/muse-voice-transcribe-1.0",
+        "model_label": "Muse Voice Transcribe 1.0",
+        "creator": "Meta",
+        "provider": "Meta",
+        "source_model_id": "meta/muse-voice-transcribe-1.0",
+        "serving_provider": "meta",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.003",
+            "ship": "0.003",
+            "scale": "0.003"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.003/minute and Scale $0.003/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "microsoft/mai-transcribe-2-streaming",
+        "model_label": "MAI-Transcribe-2",
+        "creator": "Microsoft",
+        "provider": "Microsoft AI",
+        "source_model_id": "microsoft/mai-transcribe-2-streaming",
+        "serving_provider": "microsoft",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.009",
+            "ship": "0.009",
+            "scale": "0.009"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.009/minute and Scale $0.009/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "soniox/stt-rt-v6",
+        "model_label": "Soniox Real-Time STT v6",
+        "creator": "Soniox",
+        "provider": "Soniox",
+        "source_model_id": "soniox/stt-rt-v6",
+        "serving_provider": "soniox",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.0027",
+            "ship": "0.0027",
+            "scale": "0.0027"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.0027/minute and Scale $0.0027/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "fishaudio/transcribe-stream-2",
+        "model_label": "Fish Audio Transcribe Stream 2",
+        "creator": "Fish Audio",
+        "provider": "Fish Audio",
+        "source_model_id": "fishaudio/transcribe-stream-2",
+        "serving_provider": "fishaudio",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.002",
+            "ship": "0.002",
+            "scale": "0.002"
+          }
+        ],
+        "promotion": {
+          "starts_at": "2026-12-14T00:00:00Z",
+          "ends_at": "2027-01-01T08:00:00Z",
+          "regular_rates": [
+            {
+              "metric": "minute_usage",
+              "unit": {
+                "currency": "usd",
+                "measure": "minute",
+                "per": 1
+              },
+              "build": "0.004333333333",
+              "ship": "0.004333333333",
+              "scale": "0.004333333333"
+            }
+          ]
+        },
+        "price_comments": "Published Build/Ship $0.002/minute and Scale $0.002/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. Discounted promotion from 2026-12-14T00:00:00Z until 2027-01-01T08:00:00Z, then regular rates resume."
+      },
+      {
         "model_id": "xai/stt-1",
         "model_label": "Speech to Text",
         "creator": "xAI",
@@ -505,33 +656,31 @@
           }
         ],
         "price_comments": "Published Build/Ship $0.003333/minute and Scale $0.003333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
+      },
+      {
+        "model_id": "speechmatics/oak-1",
+        "model_label": "Speechmatics Oak-1",
+        "creator": "Speechmatics",
+        "provider": "Speechmatics",
+        "source_model_id": "speechmatics/oak-1",
+        "serving_provider": "speechmatics",
+        "rates": [
+          {
+            "metric": "minute_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "minute",
+              "per": 1
+            },
+            "build": "0.003833333333",
+            "ship": "0.003833333333",
+            "scale": "0.003833333333"
+          }
+        ],
+        "price_comments": "Published Build/Ship $0.003833333333/minute and Scale $0.003833333333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds."
       }
     ],
     "tts": [
-      {
-        "model_id": "cartesia/sonic-2",
-        "model_label": "Sonic 2",
-        "creator": "Cartesia",
-        "provider": "Cartesia",
-        "source_model_id": "cartesia/sonic-2",
-        "serving_provider": "cartesia",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "50",
-            "ship": "50",
-            "scale": "37.50"
-          }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-20",
-        "price_comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
       {
         "model_id": "cartesia/sonic-3",
         "model_label": "Sonic 3",
@@ -709,30 +858,6 @@
         "price_comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
-        "model_id": "cartesia/sonic-3-2025-10-27",
-        "model_label": "Sonic 3 (2025-10-27)",
-        "creator": "Cartesia",
-        "provider": "Cartesia",
-        "source_model_id": "cartesia/sonic-3-2025-10-27",
-        "serving_provider": "cartesia",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "50",
-            "ship": "50",
-            "scale": "37.50"
-          }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-20",
-        "price_comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
         "model_id": "cartesia/sonic-3-2026-01-12",
         "model_label": "Sonic 3 (2026-01-12)",
         "creator": "Cartesia",
@@ -752,30 +877,6 @@
             "scale": "37.50"
           }
         ],
-        "price_comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-        "model_id": "cartesia/sonic-turbo",
-        "model_label": "Sonic Turbo",
-        "creator": "Cartesia",
-        "provider": "Cartesia",
-        "source_model_id": "cartesia/sonic-turbo",
-        "serving_provider": "cartesia",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "50",
-            "ship": "50",
-            "scale": "37.50"
-          }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-20",
         "price_comments": "Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
@@ -848,33 +949,6 @@
         "price_comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
-        "model_id": "fishaudio/s2.1-pro-free",
-        "model_label": "S2.1 Pro Free",
-        "creator": "Fish Audio",
-        "provider": "Fish Audio",
-        "source_model_id": "fishaudio/s2.1-pro-free",
-        "serving_provider": "fishaudio",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "0",
-            "ship": "0",
-            "scale": "0"
-          }
-        ],
-        "aliases": [
-          "s2.1-pro-free"
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-09-25",
-        "price_comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
         "model_id": "fishaudio/s2-pro",
         "model_label": "S2 Pro",
         "creator": "Fish Audio",
@@ -900,6 +974,94 @@
         "price_comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
+        "model_id": "fishaudio/drama-3",
+        "model_label": "Drama 3",
+        "creator": "Fish Audio",
+        "provider": "Fish Audio",
+        "source_model_id": "fishaudio/drama-3",
+        "serving_provider": "fishaudio",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "50",
+            "ship": "50",
+            "scale": "50"
+          }
+        ],
+        "price_comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+        "model_id": "fishaudio/s3-pro",
+        "model_label": "S3 Pro",
+        "creator": "Fish Audio",
+        "provider": "Fish Audio",
+        "source_model_id": "fishaudio/s3-pro",
+        "serving_provider": "fishaudio",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "15",
+            "ship": "15",
+            "scale": "15"
+          }
+        ],
+        "price_comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+        "model_id": "google/gemini-3.8-flash-lite-tts",
+        "model_label": "Gemini 3.8 Flash-Lite TTS",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-3.8-flash-lite-tts",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "16",
+            "ship": "16",
+            "scale": "16"
+          }
+        ],
+        "price_comments": "Published Build/Ship $16 and Scale $16 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+        "model_id": "google/gemini-3.8-flash-tts",
+        "model_label": "Gemini 3.8 Flash TTS",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-3.8-flash-tts",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "24",
+            "ship": "24",
+            "scale": "24"
+          }
+        ],
+        "price_comments": "Published Build/Ship $24 and Scale $24 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
         "model_id": "gradium/default",
         "model_label": "Gradium TTS",
         "creator": "Gradium",
@@ -914,29 +1076,119 @@
               "measure": "characters",
               "per": 1000000
             },
-            "build": "0",
-            "ship": "0",
-            "scale": "0"
+            "build": "48",
+            "ship": "48",
+            "scale": "36"
           }
         ],
-        "promotion": {
-          "starts_at": "2026-09-09T07:00:00Z",
-          "ends_at": "2026-10-08T07:00:00Z",
-          "regular_rates": [
-            {
-              "metric": "character_usage",
-              "unit": {
-                "currency": "usd",
-                "measure": "characters",
-                "per": 1000000
-              },
-              "build": "48",
-              "ship": "48",
-              "scale": "36"
-            }
-          ]
-        },
-        "price_comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then regular rates resume."
+        "price_comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate.",
+        "past_promotions": [
+          {
+            "starts_at": "2026-09-09T07:00:00Z",
+            "ends_at": "2026-10-08T07:00:00Z",
+            "rates": [
+              {
+                "metric": "character_usage",
+                "unit": {
+                  "currency": "usd",
+                  "measure": "characters",
+                  "per": 1000000
+                },
+                "build": "0",
+                "ship": "0",
+                "scale": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "model_id": "gradium/gradium-tts-beta",
+        "model_label": "Gradium TTS Beta",
+        "creator": "Gradium",
+        "provider": "Gradium",
+        "source_model_id": "gradium/gradium-tts-beta",
+        "serving_provider": "gradium",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "48",
+            "ship": "48",
+            "scale": "36"
+          }
+        ],
+        "price_comments": "Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept."
+      },
+      {
+        "model_id": "assemblyai/assemblyai-tts-1-1",
+        "model_label": "AssemblyAI TTS 1.1",
+        "creator": "AssemblyAI",
+        "provider": "AssemblyAI",
+        "source_model_id": "assemblyai/assemblyai-tts-1-1",
+        "serving_provider": "assemblyai",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "15",
+            "ship": "15",
+            "scale": "15"
+          }
+        ],
+        "price_comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+        "model_id": "assemblyai/assemblyai-tts-1",
+        "model_label": "AssemblyAI TTS 1",
+        "creator": "AssemblyAI",
+        "provider": "AssemblyAI",
+        "source_model_id": "assemblyai/assemblyai-tts-1",
+        "serving_provider": "assemblyai",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "15",
+            "ship": "15",
+            "scale": "15"
+          }
+        ],
+        "price_comments": "Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters."
+      },
+      {
+        "model_id": "microsoft/mai-voice-2",
+        "model_label": "MAI-Voice-2",
+        "creator": "Microsoft",
+        "provider": "Microsoft AI",
+        "source_model_id": "microsoft/mai-voice-2",
+        "serving_provider": "microsoft",
+        "rates": [
+          {
+            "metric": "character_usage",
+            "unit": {
+              "currency": "usd",
+              "measure": "characters",
+              "per": 1000000
+            },
+            "build": "22",
+            "ship": "22",
+            "scale": "22"
+          }
+        ],
+        "price_comments": "Published Build/Ship $22 and Scale $22 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
         "model_id": "inworld/inworld-tts-2",
@@ -983,50 +1235,6 @@
         "price_comments": "Published Build/Ship $15 and Scale $9 per million characters. Divide by 1000 for USD/1000 characters."
       },
       {
-        "model_id": "inworld/inworld-tts-1.5-max",
-        "model_label": "Realtime TTS 1.5 Max",
-        "creator": "Inworld",
-        "provider": "Inworld",
-        "source_model_id": "inworld/inworld-tts-1.5-max",
-        "serving_provider": "inworld",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "35",
-            "ship": "35",
-            "scale": "20"
-          }
-        ],
-        "price_comments": "Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
-        "model_id": "inworld/inworld-tts-1.5-mini",
-        "model_label": "Realtime TTS 1.5 Mini",
-        "creator": "Inworld",
-        "provider": "Inworld",
-        "source_model_id": "inworld/inworld-tts-1.5-mini",
-        "serving_provider": "inworld",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "15",
-            "ship": "15",
-            "scale": "8"
-          }
-        ],
-        "price_comments": "Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000 characters."
-      },
-      {
         "model_id": "rime/coda",
         "model_label": "Coda",
         "creator": "Rime",
@@ -1041,111 +1249,31 @@
               "measure": "characters",
               "per": 1000000
             },
-            "build": "0",
-            "ship": "0",
-            "scale": "0"
+            "build": "50",
+            "ship": "50",
+            "scale": "50"
           }
         ],
-        "promotion": {
-          "starts_at": "2026-09-01T07:00:00Z",
-          "ends_at": "2026-10-01T07:00:00Z",
-          "regular_rates": [
-            {
-              "metric": "character_usage",
-              "unit": {
-                "currency": "usd",
-                "measure": "characters",
-                "per": 1000000
-              },
-              "build": "50",
-              "ship": "50",
-              "scale": "50"
-            }
-          ]
-        },
-        "price_comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
-      },
-      {
-        "model_id": "rime/mist",
-        "model_label": "Mist",
-        "creator": "Rime",
-        "provider": "Rime",
-        "source_model_id": "rime/mist",
-        "serving_provider": "rime",
-        "rates": [
+        "price_comments": "Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.",
+        "past_promotions": [
           {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "0",
-            "ship": "0",
-            "scale": "0"
+            "starts_at": "2026-09-01T07:00:00Z",
+            "ends_at": "2026-10-01T07:00:00Z",
+            "rates": [
+              {
+                "metric": "character_usage",
+                "unit": {
+                  "currency": "usd",
+                  "measure": "characters",
+                  "per": 1000000
+                },
+                "build": "0",
+                "ship": "0",
+                "scale": "0"
+              }
+            ]
           }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-01",
-        "promotion": {
-          "starts_at": "2026-09-01T07:00:00Z",
-          "ends_at": "2026-10-01T07:00:00Z",
-          "regular_rates": [
-            {
-              "metric": "character_usage",
-              "unit": {
-                "currency": "usd",
-                "measure": "characters",
-                "per": 1000000
-              },
-              "build": "30",
-              "ship": "30",
-              "scale": "20"
-            }
-          ]
-        },
-        "price_comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
-      },
-      {
-        "model_id": "rime/mistv2",
-        "model_label": "Mist v2",
-        "creator": "Rime",
-        "provider": "Rime",
-        "source_model_id": "rime/mistv2",
-        "serving_provider": "rime",
-        "rates": [
-          {
-            "metric": "character_usage",
-            "unit": {
-              "currency": "usd",
-              "measure": "characters",
-              "per": 1000000
-            },
-            "build": "0",
-            "ship": "0",
-            "scale": "0"
-          }
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-01",
-        "promotion": {
-          "starts_at": "2026-09-01T07:00:00Z",
-          "ends_at": "2026-10-01T07:00:00Z",
-          "regular_rates": [
-            {
-              "metric": "character_usage",
-              "unit": {
-                "currency": "usd",
-                "measure": "characters",
-                "per": 1000000
-              },
-              "build": "30",
-              "ship": "30",
-              "scale": "20"
-            }
-          ]
-        },
-        "price_comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
+        ]
       },
       {
         "model_id": "rime/mistv3",
@@ -1162,29 +1290,31 @@
               "measure": "characters",
               "per": 1000000
             },
-            "build": "0",
-            "ship": "0",
-            "scale": "0"
+            "build": "30",
+            "ship": "30",
+            "scale": "20"
           }
         ],
-        "promotion": {
-          "starts_at": "2026-09-01T07:00:00Z",
-          "ends_at": "2026-10-01T07:00:00Z",
-          "regular_rates": [
-            {
-              "metric": "character_usage",
-              "unit": {
-                "currency": "usd",
-                "measure": "characters",
-                "per": 1000000
-              },
-              "build": "30",
-              "ship": "30",
-              "scale": "20"
-            }
-          ]
-        },
-        "price_comments": "Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume."
+        "price_comments": "Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.",
+        "past_promotions": [
+          {
+            "starts_at": "2026-09-01T07:00:00Z",
+            "ends_at": "2026-10-01T07:00:00Z",
+            "rates": [
+              {
+                "metric": "character_usage",
+                "unit": {
+                  "currency": "usd",
+                  "measure": "characters",
+                  "per": 1000000
+                },
+                "build": "0",
+                "ship": "0",
+                "scale": "0"
+              }
+            ]
+          }
+        ]
       },
       {
         "model_id": "xai/tts-1",
@@ -1211,12 +1341,12 @@
     ],
     "llm": [
       {
-        "model_id": "deepseek-ai/deepseek-v4-pro",
-        "model_label": "DeepSeek-V4 Pro (Baseten)",
-        "creator": "DeepSeek",
-        "provider": "Baseten",
-        "source_model_id": "deepseek-ai/deepseek-v4-pro",
-        "serving_provider": "baseten",
+        "model_id": "meta/muse-spark-1.3",
+        "model_label": "Muse Spark 1.3 (Meta)",
+        "creator": "Meta",
+        "provider": "Meta",
+        "source_model_id": "meta/muse-spark-1.3",
+        "serving_provider": "meta",
         "rates": [
           {
             "metric": "cached_input_tokens",
@@ -1236,9 +1366,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "1.74",
-            "ship": "1.74",
-            "scale": "1.74"
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
           },
           {
             "metric": "output_tokens",
@@ -1247,24 +1377,116 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "3.48",
-            "ship": "3.48",
-            "scale": "3.48"
+            "build": "4.25",
+            "ship": "4.25",
+            "scale": "4.25"
           }
         ],
         "aliases": [
-          "deepseek-ai/deepseek-v4-pro@baseten"
+          "meta/muse-spark-1.3@meta"
         ],
-        "is_deprecated": true,
-        "retirement_date": "2026-09-26",
-        "price_comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+        "price_comments": "LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-        "model_id": "deepseek-ai/deepseek-v4.1-flash",
-        "model_label": "DeepSeek-V4.1 Flash (Baseten)",
+        "model_id": "meta/muse-ember-1.1",
+        "model_label": "Muse Ember 1.1 (Meta)",
+        "creator": "Meta",
+        "provider": "Meta",
+        "source_model_id": "meta/muse-ember-1.1",
+        "serving_provider": "meta",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.002",
+            "ship": "0.002",
+            "scale": "0.002"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.07",
+            "ship": "0.07",
+            "scale": "0.07"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.35",
+            "ship": "0.35",
+            "scale": "0.35"
+          }
+        ],
+        "aliases": [
+          "meta/muse-ember-1.1@meta"
+        ],
+        "price_comments": "LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "meta/muse-wonder-1.0",
+        "model_label": "Muse Wonder 1.0 (Meta)",
+        "creator": "Meta",
+        "provider": "Meta",
+        "source_model_id": "meta/muse-wonder-1.0",
+        "serving_provider": "meta",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "4.00",
+            "ship": "4.00",
+            "scale": "4.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "20.00",
+            "ship": "20.00",
+            "scale": "20.00"
+          }
+        ],
+        "aliases": [
+          "meta/muse-wonder-1.0@meta"
+        ],
+        "price_comments": "LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "deepseek-ai/deepseek-v4.1-flash-1017",
+        "model_label": "DeepSeek-V4.1 Flash 1017 (Baseten)",
         "creator": "DeepSeek",
         "provider": "Baseten",
-        "source_model_id": "deepseek-ai/deepseek-v4.1-flash",
+        "source_model_id": "deepseek-ai/deepseek-v4.1-flash-1017",
         "serving_provider": "baseten",
         "rates": [
           {
@@ -1274,9 +1496,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.03",
-            "ship": "0.03",
-            "scale": "0.03"
+            "build": "0.007",
+            "ship": "0.007",
+            "scale": "0.007"
           },
           {
             "metric": "input_tokens",
@@ -1302,156 +1524,9 @@
           }
         ],
         "aliases": [
-          "deepseek-ai/deepseek-v4.1-flash@baseten"
+          "deepseek-ai/deepseek-v4.1-flash-1017@baseten"
         ],
         "price_comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "google/gemini-2.5-flash",
-        "model_label": "Gemini 2.5 Flash (Google)",
-        "creator": "Google",
-        "provider": "Google",
-        "source_model_id": "google/gemini-2.5-flash",
-        "serving_provider": "google",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.03",
-            "ship": "0.03",
-            "scale": "0.03"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.30",
-            "ship": "0.30",
-            "scale": "0.30"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "2.50",
-            "ship": "2.50",
-            "scale": "2.50"
-          }
-        ],
-        "aliases": [
-          "google/gemini-2.5-flash@google"
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-20",
-        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "google/gemini-2.5-flash-lite",
-        "model_label": "Gemini 2.5 Flash-Lite (Google)",
-        "creator": "Google",
-        "provider": "Google",
-        "source_model_id": "google/gemini-2.5-flash-lite",
-        "serving_provider": "google",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.01",
-            "ship": "0.01",
-            "scale": "0.01"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.10",
-            "ship": "0.10",
-            "scale": "0.10"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.40",
-            "ship": "0.40",
-            "scale": "0.40"
-          }
-        ],
-        "aliases": [
-          "google/gemini-2.5-flash-lite@google"
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-20",
-        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "google/gemini-2.5-pro",
-        "model_label": "Gemini 2.5 Pro (Google)",
-        "creator": "Google",
-        "provider": "Google",
-        "source_model_id": "google/gemini-2.5-pro",
-        "serving_provider": "google",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.25",
-            "ship": "0.25",
-            "scale": "0.25"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "2.50",
-            "ship": "2.50",
-            "scale": "2.50"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "15.00",
-            "ship": "15.00",
-            "scale": "15.00"
-          }
-        ],
-        "aliases": [
-          "google/gemini-2.5-pro@google"
-        ],
-        "is_deprecated": true,
-        "retirement_date": "2026-10-10",
-        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "google/gemini-3-flash-preview",
@@ -1645,53 +1720,6 @@
         "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-        "model_id": "google/gemini-3.6-flash",
-        "model_label": "Gemini 3.6 Flash (Google)",
-        "creator": "Google",
-        "provider": "Google",
-        "source_model_id": "google/gemini-3.6-flash",
-        "serving_provider": "google",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.15",
-            "ship": "0.15",
-            "scale": "0.15"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "1.50",
-            "ship": "1.50",
-            "scale": "1.50"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "7.50",
-            "ship": "7.50",
-            "scale": "7.50"
-          }
-        ],
-        "aliases": [
-          "google/gemini-3.6-flash@google"
-        ],
-        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
         "model_id": "google/gemini-3.7-flash",
         "model_label": "Gemini 3.7 Flash (Google)",
         "creator": "Google",
@@ -1736,6 +1764,8 @@
         "aliases": [
           "google/gemini-3.7-flash@google"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-01-28",
         "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -1800,9 +1830,59 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.40",
-            "ship": "0.40",
-            "scale": "0.40"
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "12.00",
+            "ship": "12.00",
+            "scale": "12.00"
+          }
+        ],
+        "aliases": [
+          "google/gemini-3.1-pro",
+          "gemini-3.1-pro",
+          "gemini-3.1-pro-preview",
+          "google/gemini-3.1-pro-preview@google"
+        ],
+        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "google/gemini-4-carbon",
+        "model_label": "Gemini 4 Carbon (Google)",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-4-carbon",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
           },
           {
             "metric": "input_tokens",
@@ -1822,26 +1902,164 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "18.00",
-            "ship": "18.00",
-            "scale": "18.00"
+            "build": "20.00",
+            "ship": "20.00",
+            "scale": "20.00"
           }
         ],
         "aliases": [
-          "google/gemini-3.1-pro",
-          "gemini-3.1-pro",
-          "gemini-3.1-pro-preview",
-          "google/gemini-3.1-pro-preview@google"
+          "google/gemini-4-carbon@google"
+        ],
+        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "google/gemini-4-hydrogen",
+        "model_label": "Gemini 4 Hydrogen (Google)",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-4-hydrogen",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.075",
+            "ship": "0.075",
+            "scale": "0.075"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.50",
+            "ship": "1.50",
+            "scale": "1.50"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "7.50",
+            "ship": "7.50",
+            "scale": "7.50"
+          }
+        ],
+        "aliases": [
+          "google/gemini-4-hydrogen@google"
+        ],
+        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "google/gemini-4-neon",
+        "model_label": "Gemini 4 Neon (Google)",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-4-neon",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.15",
+            "ship": "0.15",
+            "scale": "0.15"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "3.00",
+            "ship": "3.00",
+            "scale": "3.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "15.00",
+            "ship": "15.00",
+            "scale": "15.00"
+          }
+        ],
+        "aliases": [
+          "google/gemini-4-neon@google"
+        ],
+        "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "google/gemini-helium",
+        "model_label": "Gemini Helium (Google)",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-helium",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.075",
+            "ship": "0.075",
+            "scale": "0.075"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.50",
+            "ship": "1.50",
+            "scale": "1.50"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "7.50",
+            "ship": "7.50",
+            "scale": "7.50"
+          }
+        ],
+        "aliases": [
+          "google/gemini-helium@google"
         ],
         "price_comments": "LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "moonshotai/kimi-k2.6",
-        "model_label": "Kimi K2.6 (Baseten)",
+        "model_label": "Kimi K2.6 (Vercel)",
         "creator": "Moonshot AI",
-        "provider": "Baseten",
+        "provider": "Vercel",
         "source_model_id": "moonshotai/kimi-k2.6",
-        "serving_provider": "baseten",
+        "serving_provider": "vercel",
         "rates": [
           {
             "metric": "input_tokens",
@@ -1868,11 +2086,9 @@
         ],
         "aliases": [
           "kimi-k2.6",
-          "moonshotai/kimi-k2.6@baseten"
+          "moonshotai/kimi-k2.6@vercel"
         ],
-        "is_deprecated": true,
-        "retirement_date": "2026-09-26",
-        "price_comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+        "price_comments": "LiveKit serving provider: vercel. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "openai/gpt-4.1",
@@ -1919,6 +2135,8 @@
         "aliases": [
           "openai/gpt-4.1@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-14",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -1963,6 +2181,8 @@
             "scale": "8.00"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-01-14",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2010,6 +2230,8 @@
         "aliases": [
           "openai/gpt-4.1-mini@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-14",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2054,6 +2276,8 @@
             "scale": "1.60"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-01-14",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2101,6 +2325,8 @@
         "aliases": [
           "openai/gpt-4.1-nano@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-14",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2146,7 +2372,7 @@
           }
         ],
         "is_deprecated": true,
-        "retirement_date": "2026-10-23",
+        "retirement_date": "2027-01-14",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2194,6 +2420,8 @@
         "aliases": [
           "openai/gpt-4o@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-14",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2238,6 +2466,8 @@
             "scale": "10.00"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-01-14",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2285,6 +2515,8 @@
         "aliases": [
           "openai/gpt-4o-mini@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-14",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2329,6 +2561,8 @@
             "scale": "0.60"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-01-14",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2376,51 +2610,9 @@
         "aliases": [
           "openai/gpt-5@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-02-09",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "openai/gpt-5@openai",
-        "model_label": "GPT-5 (OpenAI)",
-        "creator": "OpenAI",
-        "provider": "OpenAI",
-        "source_model_id": "openai/gpt-5",
-        "serving_provider": "openai",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.125",
-            "ship": "0.125",
-            "scale": "0.125"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "1.25",
-            "ship": "1.25",
-            "scale": "1.25"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "10.00",
-            "ship": "10.00",
-            "scale": "10.00"
-          }
-        ],
-        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "openai/gpt-5-mini",
@@ -2467,51 +2659,9 @@
         "aliases": [
           "openai/gpt-5-mini@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-07-13",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "openai/gpt-5-mini@openai",
-        "model_label": "GPT-5 mini (OpenAI)",
-        "creator": "OpenAI",
-        "provider": "OpenAI",
-        "source_model_id": "openai/gpt-5-mini",
-        "serving_provider": "openai",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.025",
-            "ship": "0.025",
-            "scale": "0.025"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.25",
-            "ship": "0.25",
-            "scale": "0.25"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "2.00",
-            "ship": "2.00",
-            "scale": "2.00"
-          }
-        ],
-        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "openai/gpt-5-nano",
@@ -2558,51 +2708,9 @@
         "aliases": [
           "openai/gpt-5-nano@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-02-09",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "openai/gpt-5-nano@openai",
-        "model_label": "GPT-5 nano (OpenAI)",
-        "creator": "OpenAI",
-        "provider": "OpenAI",
-        "source_model_id": "openai/gpt-5-nano",
-        "serving_provider": "openai",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.005",
-            "ship": "0.005",
-            "scale": "0.005"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.05",
-            "ship": "0.05",
-            "scale": "0.05"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.40",
-            "ship": "0.40",
-            "scale": "0.40"
-          }
-        ],
-        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "openai/gpt-5.1",
@@ -2649,6 +2757,8 @@
         "aliases": [
           "openai/gpt-5.1@azure"
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-01",
         "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2693,6 +2803,8 @@
             "scale": "10.00"
           }
         ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-01",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2801,9 +2913,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.50",
-            "ship": "0.50",
-            "scale": "0.50"
+            "build": "0.25",
+            "ship": "0.25",
+            "scale": "0.25"
           },
           {
             "metric": "input_tokens",
@@ -2812,9 +2924,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "5.00",
-            "ship": "5.00",
-            "scale": "5.00"
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
           },
           {
             "metric": "output_tokens",
@@ -2823,9 +2935,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "22.50",
-            "ship": "22.50",
-            "scale": "22.50"
+            "build": "15.00",
+            "ship": "15.00",
+            "scale": "15.00"
           }
         ],
         "aliases": [
@@ -2848,9 +2960,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.50",
-            "ship": "0.50",
-            "scale": "0.50"
+            "build": "0.25",
+            "ship": "0.25",
+            "scale": "0.25"
           },
           {
             "metric": "input_tokens",
@@ -2859,9 +2971,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "5.00",
-            "ship": "5.00",
-            "scale": "5.00"
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
           },
           {
             "metric": "output_tokens",
@@ -2870,15 +2982,62 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "22.50",
-            "ship": "22.50",
-            "scale": "22.50"
+            "build": "15.00",
+            "ship": "15.00",
+            "scale": "15.00"
           }
         ],
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "openai/gpt-5.4-mini",
+        "model_label": "GPT-5.4 mini (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-5.4-mini",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.075",
+            "ship": "0.075",
+            "scale": "0.075"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.75",
+            "ship": "0.75",
+            "scale": "0.75"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "4.50",
+            "ship": "4.50",
+            "scale": "4.50"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-5.4-mini@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-5.4-mini@openai",
         "model_label": "GPT-5.4 mini (OpenAI)",
         "creator": "OpenAI",
         "provider": "OpenAI",
@@ -2919,13 +3078,59 @@
             "scale": "4.50"
           }
         ],
-        "aliases": [
-          "openai/gpt-5.4-mini@openai"
-        ],
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
         "model_id": "openai/gpt-5.4-nano",
+        "model_label": "GPT-5.4 nano (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-5.4-nano",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.02",
+            "ship": "0.02",
+            "scale": "0.02"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-5.4-nano@azure"
+        ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-01",
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-5.4-nano@openai",
         "model_label": "GPT-5.4 nano (OpenAI)",
         "creator": "OpenAI",
         "provider": "OpenAI",
@@ -2966,9 +3171,8 @@
             "scale": "1.25"
           }
         ],
-        "aliases": [
-          "openai/gpt-5.4-nano@openai"
-        ],
+        "is_deprecated": true,
+        "retirement_date": "2027-04-01",
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
@@ -2986,9 +3190,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "1.00",
-            "ship": "1.00",
-            "scale": "1.00"
+            "build": "0.50",
+            "ship": "0.50",
+            "scale": "0.50"
           },
           {
             "metric": "input_tokens",
@@ -2997,9 +3201,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "10.00",
-            "ship": "10.00",
-            "scale": "10.00"
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
           },
           {
             "metric": "output_tokens",
@@ -3008,9 +3212,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "45.00",
-            "ship": "45.00",
-            "scale": "45.00"
+            "build": "30.00",
+            "ship": "30.00",
+            "scale": "30.00"
           }
         ],
         "aliases": [
@@ -3033,9 +3237,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "1.00",
-            "ship": "1.00",
-            "scale": "1.00"
+            "build": "0.50",
+            "ship": "0.50",
+            "scale": "0.50"
           },
           {
             "metric": "input_tokens",
@@ -3044,9 +3248,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "10.00",
-            "ship": "10.00",
-            "scale": "10.00"
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
           },
           {
             "metric": "output_tokens",
@@ -3055,9 +3259,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "45.00",
-            "ship": "45.00",
-            "scale": "45.00"
+            "build": "30.00",
+            "ship": "30.00",
+            "scale": "30.00"
           }
         ],
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
@@ -3077,9 +3281,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "5.00",
-            "ship": "5.00",
-            "scale": "5.00"
+            "build": "6.25",
+            "ship": "6.25",
+            "scale": "6.25"
           },
           {
             "metric": "cached_input_tokens",
@@ -3088,9 +3292,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.40",
-            "ship": "0.40",
-            "scale": "0.40"
+            "build": "0.50",
+            "ship": "0.50",
+            "scale": "0.50"
           },
           {
             "metric": "input_tokens",
@@ -3099,9 +3303,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "4.00",
-            "ship": "4.00",
-            "scale": "4.00"
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
           },
           {
             "metric": "output_tokens",
@@ -3110,9 +3314,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "20.00",
-            "ship": "20.00",
-            "scale": "20.00"
+            "build": "30.00",
+            "ship": "30.00",
+            "scale": "30.00"
           }
         ],
         "aliases": [
@@ -3135,9 +3339,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "5.00",
-            "ship": "5.00",
-            "scale": "5.00"
+            "build": "6.25",
+            "ship": "6.25",
+            "scale": "6.25"
           },
           {
             "metric": "cached_input_tokens",
@@ -3146,9 +3350,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.40",
-            "ship": "0.40",
-            "scale": "0.40"
+            "build": "0.50",
+            "ship": "0.50",
+            "scale": "0.50"
           },
           {
             "metric": "input_tokens",
@@ -3157,9 +3361,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "4.00",
-            "ship": "4.00",
-            "scale": "4.00"
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
           },
           {
             "metric": "output_tokens",
@@ -3168,9 +3372,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "20.00",
-            "ship": "20.00",
-            "scale": "20.00"
+            "build": "30.00",
+            "ship": "30.00",
+            "scale": "30.00"
           }
         ],
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
@@ -3402,6 +3606,797 @@
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
+        "model_id": "openai/gpt-6-sol",
+        "model_label": "GPT-6 Sol (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-6-sol",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6-sol@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6-sol@openai",
+        "model_label": "GPT-6 Sol (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6-sol",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          }
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6-luna",
+        "model_label": "GPT-6 Luna (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-6-luna",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.125",
+            "ship": "0.125",
+            "scale": "0.125"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.01",
+            "ship": "0.01",
+            "scale": "0.01"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.50",
+            "ship": "0.50",
+            "scale": "0.50"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6-luna@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6-luna@openai",
+        "model_label": "GPT-6 Luna (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6-luna",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.125",
+            "ship": "0.125",
+            "scale": "0.125"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.01",
+            "ship": "0.01",
+            "scale": "0.01"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.50",
+            "ship": "0.50",
+            "scale": "0.50"
+          }
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.1-sol",
+        "model_label": "GPT-6.1 Sol (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-6.1-sol",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6.1-sol@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.1-sol@openai",
+        "model_label": "GPT-6.1 Sol (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6.1-sol",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          }
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.1-terra",
+        "model_label": "GPT-6.1 Terra (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-6.1-terra",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.05",
+            "ship": "0.05",
+            "scale": "0.05"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.00",
+            "ship": "1.00",
+            "scale": "1.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6.1-terra@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.1-terra@openai",
+        "model_label": "GPT-6.1 Terra (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6.1-terra",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.05",
+            "ship": "0.05",
+            "scale": "0.05"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "1.00",
+            "ship": "1.00",
+            "scale": "1.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
+          }
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.2-astra",
+        "model_label": "GPT-6.2 Astra (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-6.2-astra",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cache_write_extended_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "20.00",
+            "ship": "20.00",
+            "scale": "20.00"
+          },
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.40",
+            "ship": "0.40",
+            "scale": "0.40"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "8.00",
+            "ship": "8.00",
+            "scale": "8.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "40.00",
+            "ship": "40.00",
+            "scale": "40.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6.2-astra@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.3-astra",
+        "model_label": "GPT-6.3 Astra (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6.3-astra",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_extended_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "20.00",
+            "ship": "20.00",
+            "scale": "20.00"
+          },
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.40",
+            "ship": "0.40",
+            "scale": "0.40"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "8.00",
+            "ship": "8.00",
+            "scale": "8.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "40.00",
+            "ship": "40.00",
+            "scale": "40.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6.3-astra@openai"
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.2-astra@openai",
+        "model_label": "GPT-6.2 Astra (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6.2-astra",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_extended_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "20.00",
+            "ship": "20.00",
+            "scale": "20.00"
+          },
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.40",
+            "ship": "0.40",
+            "scale": "0.40"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "8.00",
+            "ship": "8.00",
+            "scale": "8.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "40.00",
+            "ship": "40.00",
+            "scale": "40.00"
+          }
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.2-sol",
+        "model_label": "GPT-6.2 Sol (Azure)",
+        "creator": "OpenAI",
+        "provider": "Azure",
+        "source_model_id": "openai/gpt-6.2-sol",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "cache_write_extended_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
+          },
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6.2-sol@azure"
+        ],
+        "price_comments": "LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
+        "model_id": "openai/gpt-6.2-sol@openai",
+        "model_label": "GPT-6.2 Sol (OpenAI)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6.2-sol",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_extended_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "5.00",
+            "ship": "5.00",
+            "scale": "5.00"
+          },
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "2.00",
+            "ship": "2.00",
+            "scale": "2.00"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "10.00",
+            "ship": "10.00",
+            "scale": "10.00"
+          }
+        ],
+        "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      },
+      {
         "model_id": "openai/chat-latest",
         "model_label": "ChatGPT Latest (Azure)",
         "creator": "OpenAI",
@@ -3493,86 +4488,6 @@
         "price_comments": "LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
       },
       {
-        "model_id": "openai/gpt-oss-120b",
-        "model_label": "GPT OSS 120B (Baseten)",
-        "creator": "OpenAI",
-        "provider": "Baseten",
-        "source_model_id": "openai/gpt-oss-120b",
-        "serving_provider": "baseten",
-        "rates": [
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.10",
-            "ship": "0.10",
-            "scale": "0.10"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.50",
-            "ship": "0.50",
-            "scale": "0.50"
-          }
-        ],
-        "aliases": [
-          "openai/gpt-oss-120b@baseten"
-        ],
-        "price_comments": "LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
-        "model_id": "openai/gpt-oss-120b@groq",
-        "model_label": "GPT OSS 120B (Groq)",
-        "creator": "OpenAI",
-        "provider": "Groq",
-        "source_model_id": "openai/gpt-oss-120b",
-        "serving_provider": "groq",
-        "rates": [
-          {
-            "metric": "cached_input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.075",
-            "ship": "0.075",
-            "scale": "0.075"
-          },
-          {
-            "metric": "input_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.15",
-            "ship": "0.15",
-            "scale": "0.15"
-          },
-          {
-            "metric": "output_tokens",
-            "unit": {
-              "currency": "usd",
-              "measure": "tokens",
-              "per": 1000000
-            },
-            "build": "0.60",
-            "ship": "0.60",
-            "scale": "0.60"
-          }
-        ],
-        "price_comments": "LiveKit serving provider: groq. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
-      },
-      {
         "model_id": "xai/grok-4.20-0309-non-reasoning",
         "model_label": "Grok 4.20 (xAI)",
         "creator": "xAI",
@@ -3581,15 +4496,26 @@
         "serving_provider": "xai",
         "rates": [
           {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
             "metric": "input_tokens",
             "unit": {
               "currency": "usd",
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "2.00",
-            "ship": "2.00",
-            "scale": "2.00"
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
           },
           {
             "metric": "output_tokens",
@@ -3598,9 +4524,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "6.00",
-            "ship": "6.00",
-            "scale": "6.00"
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
           }
         ],
         "aliases": [
@@ -3617,15 +4543,26 @@
         "serving_provider": "xai",
         "rates": [
           {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
             "metric": "input_tokens",
             "unit": {
               "currency": "usd",
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "2.00",
-            "ship": "2.00",
-            "scale": "2.00"
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
           },
           {
             "metric": "output_tokens",
@@ -3634,9 +4571,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "6.00",
-            "ship": "6.00",
-            "scale": "6.00"
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
           }
         ],
         "aliases": [
@@ -3653,15 +4590,26 @@
         "serving_provider": "xai",
         "rates": [
           {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.20",
+            "ship": "0.20",
+            "scale": "0.20"
+          },
+          {
             "metric": "input_tokens",
             "unit": {
               "currency": "usd",
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "2.00",
-            "ship": "2.00",
-            "scale": "2.00"
+            "build": "1.25",
+            "ship": "1.25",
+            "scale": "1.25"
           },
           {
             "metric": "output_tokens",
@@ -3670,9 +4618,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "6.00",
-            "ship": "6.00",
-            "scale": "6.00"
+            "build": "2.50",
+            "ship": "2.50",
+            "scale": "2.50"
           }
         ],
         "aliases": [
@@ -3742,9 +4690,9 @@
               "measure": "tokens",
               "per": 1000000
             },
-            "build": "0.50",
-            "ship": "0.50",
-            "scale": "0.50"
+            "build": "0.30",
+            "ship": "0.30",
+            "scale": "0.30"
           },
           {
             "metric": "input_tokens",
@@ -3914,6 +4862,138 @@
           "google/gemma-4-31b-it@livekit"
         ],
         "price_comments": "LiveKit serving provider: livekit. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing."
+      }
+    ],
+    "decision": [
+      {
+        "model_id": "openai/gpt-6-luna-decisions",
+        "model_label": "GPT-6 Luna (Decisions)",
+        "creator": "OpenAI",
+        "provider": "OpenAI",
+        "source_model_id": "openai/gpt-6-luna-decisions",
+        "serving_provider": "openai",
+        "rates": [
+          {
+            "metric": "cache_write_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.125",
+            "ship": "0.125",
+            "scale": "0.125"
+          },
+          {
+            "metric": "cached_input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.01",
+            "ship": "0.01",
+            "scale": "0.01"
+          },
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.00",
+            "ship": "0.00",
+            "scale": "0.00"
+          }
+        ],
+        "aliases": [
+          "openai/gpt-6-luna-decisions@openai"
+        ],
+        "price_comments": "LiveKit decision model, served by openai as gpt-6-luna. Billed by input tokens; LiveKit publishes a zero output rate."
+      },
+      {
+        "model_id": "microsoft/decision-1",
+        "model_label": "Microsoft Decision 1.1",
+        "creator": "Microsoft",
+        "provider": "Azure",
+        "source_model_id": "microsoft/decision-1",
+        "serving_provider": "azure",
+        "rates": [
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.042",
+            "ship": "0.042",
+            "scale": "0.042"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.00",
+            "ship": "0.00",
+            "scale": "0.00"
+          }
+        ],
+        "aliases": [
+          "microsoft/decision-1@azure"
+        ],
+        "price_comments": "LiveKit decision model, served by azure as decision-1-datazone. Billed by input tokens; LiveKit publishes a zero output rate."
+      },
+      {
+        "model_id": "google/gemini-decision-2",
+        "model_label": "Gemini Decision 2",
+        "creator": "Google",
+        "provider": "Google",
+        "source_model_id": "google/gemini-decision-2",
+        "serving_provider": "google",
+        "rates": [
+          {
+            "metric": "input_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.10",
+            "ship": "0.10",
+            "scale": "0.10"
+          },
+          {
+            "metric": "output_tokens",
+            "unit": {
+              "currency": "usd",
+              "measure": "tokens",
+              "per": 1000000
+            },
+            "build": "0.00",
+            "ship": "0.00",
+            "scale": "0.00"
+          }
+        ],
+        "aliases": [
+          "google/gemini-decision-2@google"
+        ],
+        "price_comments": "LiveKit decision model, served by google as gemini-decision-2. Billed by input tokens; LiveKit publishes a zero output rate."
       }
     ]
   }

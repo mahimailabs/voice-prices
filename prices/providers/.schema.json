@@ -429,7 +429,7 @@
               "$ref": "#/$defs/TieredPrices"
             }
           ],
-          "description": "price in USD per million output/completion tokens",
+          "description": "price in USD per million output/completion tokens.\n\nZero is allowed, unlike the other token rates, because some models publish a real zero output\nrate while charging for input: decision models answer with a choice and bill input only. A\nstored 0 prices output tokens at nothing; leaving the field out marks them unpriced.",
           "title": "Output Mtok"
         },
         "input_audio_mtok": {

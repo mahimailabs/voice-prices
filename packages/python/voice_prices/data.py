@@ -6123,15 +6123,46 @@ providers: list[Provider] = [
         pricing_tier='Build/Ship',
         models=[
             ModelInfo(
+                id='assemblyai/assemblyai-stt-3-7-realtime-agent',
+                match=ClauseEquals(equals='assemblyai/assemblyai-stt-3-7-realtime-agent'),
+                name='STT 3.7 Realtime Agent',
+                price_comments='Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.125')),
+            ),
+            ModelInfo(
+                id='assemblyai/assemblyai-tts-1',
+                match=ClauseEquals(equals='assemblyai/assemblyai-tts-1'),
+                name='AssemblyAI TTS 1',
+                price_comments='Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.015')),
+            ),
+            ModelInfo(
+                id='assemblyai/assemblyai-tts-1-1',
+                match=ClauseEquals(equals='assemblyai/assemblyai-tts-1-1'),
+                name='AssemblyAI TTS 1.1',
+                price_comments='Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.015')),
+            ),
+            ModelInfo(
                 id='assemblyai/universal-3-5-pro',
                 match=ClauseOr(
                     or_=[ClauseEquals(equals='assemblyai/universal-3-5-pro'), ClauseEquals(equals='universal-3-5-pro')]
                 ),
                 name='Universal-3.5 Pro Streaming',
-                price_comments='Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                price_comments='Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.125')),
             ),
             ModelInfo(
@@ -6141,27 +6172,29 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.125')),
             ),
             ModelInfo(
                 id='assemblyai/universal-streaming',
                 match=ClauseEquals(equals='assemblyai/universal-streaming'),
                 name='Universal-Streaming',
-                price_comments='Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                price_comments='Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.041667')),
             ),
             ModelInfo(
                 id='assemblyai/universal-streaming-multilingual',
                 match=ClauseEquals(equals='assemblyai/universal-streaming-multilingual'),
                 name='Universal-Streaming-Multilingual',
-                price_comments='Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                price_comments='Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.041667')),
             ),
             ModelInfo(
@@ -6171,7 +6204,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.009/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.15')),
             ),
             ModelInfo(
@@ -6181,19 +6214,8 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.003/minute and Scale $0.0023/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.05')),
-            ),
-            ModelInfo(
-                id='cartesia/sonic-2',
-                match=ClauseEquals(equals='cartesia/sonic-2'),
-                name='Sonic 2',
-                price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
                 id='cartesia/sonic-3',
@@ -6202,18 +6224,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.05')),
-            ),
-            ModelInfo(
-                id='cartesia/sonic-3-2025-10-27',
-                match=ClauseEquals(equals='cartesia/sonic-3-2025-10-27'),
-                name='Sonic 3 (2025-10-27)',
-                price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6223,7 +6234,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6233,7 +6244,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6243,7 +6254,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6253,7 +6264,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6263,7 +6274,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6273,7 +6284,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6283,7 +6294,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6293,18 +6304,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.05')),
-            ),
-            ModelInfo(
-                id='cartesia/sonic-turbo',
-                match=ClauseEquals(equals='cartesia/sonic-turbo'),
-                name='Sonic Turbo',
-                price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
@@ -6314,7 +6314,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $30 and Scale $27 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.03')),
             ),
             ModelInfo(
@@ -6333,7 +6333,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0065/minute and Scale $0.0057/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.108333')),
             ),
             ModelInfo(
@@ -6349,7 +6349,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0078/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.13')),
             ),
             ModelInfo(
@@ -6359,7 +6359,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $45 and Scale $40.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.045')),
             ),
             ModelInfo(
@@ -6369,7 +6369,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.096667')),
             ),
             ModelInfo(
@@ -6379,7 +6379,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.096667')),
             ),
             ModelInfo(
@@ -6389,7 +6389,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.096667')),
             ),
             ModelInfo(
@@ -6399,7 +6399,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.096667')),
             ),
             ModelInfo(
@@ -6409,7 +6409,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.08')),
             ),
             ModelInfo(
@@ -6419,7 +6419,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0077/minute and Scale $0.0065/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.128333')),
             ),
             ModelInfo(
@@ -6429,7 +6429,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.096667')),
             ),
             ModelInfo(
@@ -6439,43 +6439,35 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.08')),
             ),
             ModelInfo(
-                id='deepseek-ai/deepseek-v4-pro',
+                id='deepseek-ai/deepseek-v4.1-flash-1017',
                 match=ClauseOr(
                     or_=[
-                        ClauseEquals(equals='deepseek-ai/deepseek-v4-pro'),
-                        ClauseEquals(equals='deepseek-ai/deepseek-v4-pro@baseten'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017'),
+                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash-1017@baseten'),
                     ]
                 ),
-                name='DeepSeek-V4 Pro (Baseten)',
-                price_comments='LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-09-26. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.74'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('3.48')
-                ),
-            ),
-            ModelInfo(
-                id='deepseek-ai/deepseek-v4.1-flash',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash'),
-                        ClauseEquals(equals='deepseek-ai/deepseek-v4.1-flash@baseten'),
-                    ]
-                ),
-                name='DeepSeek-V4.1 Flash (Baseten)',
+                name='DeepSeek-V4.1 Flash 1017 (Baseten)',
                 price_comments='LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('1.2')
+                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.007'), output_mtok=Decimal('1.2')
                 ),
+            ),
+            ModelInfo(
+                id='fishaudio/drama-3',
+                match=ClauseEquals(equals='fishaudio/drama-3'),
+                name='Drama 3',
+                price_comments='Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.05')),
             ),
             ModelInfo(
                 id='fishaudio/s2-pro',
@@ -6484,7 +6476,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.015')),
             ),
             ModelInfo(
@@ -6494,75 +6486,42 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.015')),
             ),
             ModelInfo(
-                id='fishaudio/s2.1-pro-free',
-                match=ClauseOr(
-                    or_=[ClauseEquals(equals='fishaudio/s2.1-pro-free'), ClauseEquals(equals='s2.1-pro-free')]
-                ),
-                name='S2.1 Pro Free',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-09-25. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=True,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0')),
-            ),
-            ModelInfo(
-                id='google/gemini-2.5-flash',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='google/gemini-2.5-flash'),
-                        ClauseEquals(equals='google/gemini-2.5-flash@google'),
-                    ]
-                ),
-                name='Gemini 2.5 Flash (Google)',
-                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
+                id='fishaudio/s3-pro',
+                match=ClauseEquals(equals='fishaudio/s3-pro'),
+                name='S3 Pro',
+                price_comments='Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('2.5')
-                ),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.015')),
             ),
             ModelInfo(
-                id='google/gemini-2.5-flash-lite',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='google/gemini-2.5-flash-lite'),
-                        ClauseEquals(equals='google/gemini-2.5-flash-lite@google'),
-                    ]
-                ),
-                name='Gemini 2.5 Flash-Lite (Google)',
-                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
+                id='fishaudio/transcribe-stream-2',
+                match=ClauseEquals(equals='fishaudio/transcribe-stream-2'),
+                name='Fish Audio Transcribe Stream 2',
+                price_comments='Published Build/Ship $0.002/minute and Scale $0.002/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. Discounted promotion from 2026-12-14T00:00:00Z until 2027-01-01T08:00:00Z, then regular rates resume.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.4')
-                ),
-            ),
-            ModelInfo(
-                id='google/gemini-2.5-pro',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='google/gemini-2.5-pro'),
-                        ClauseEquals(equals='google/gemini-2.5-pro@google'),
-                    ]
-                ),
-                name='Gemini 2.5 Pro (Google)',
-                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-10. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('15')
-                ),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=[
+                    ConditionalPrice(prices=ModelPrice(input_audio_kseconds=Decimal('0.072222'))),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2026, 12, 14, 0, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_audio_kseconds=Decimal('0.033333')),
+                    ),
+                    ConditionalPrice(
+                        constraint=StartTimestampConstraint(
+                            start_timestamp=datetime.datetime(2027, 1, 1, 8, 0, tzinfo=datetime.timezone.utc)
+                        ),
+                        prices=ModelPrice(input_audio_kseconds=Decimal('0.072222')),
+                    ),
+                ],
             ),
             ModelInfo(
                 id='google/gemini-3-flash-preview',
@@ -6579,7 +6538,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('0.5'), cache_read_mtok=Decimal('0.05'), output_mtok=Decimal('3')),
             ),
             ModelInfo(
@@ -6594,7 +6553,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('1.5')
                 ),
@@ -6614,8 +6573,8 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.4'), output_mtok=Decimal('18')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('12')),
             ),
             ModelInfo(
                 id='google/gemini-3.5-flash',
@@ -6629,7 +6588,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('9')),
             ),
             ModelInfo(
@@ -6644,7 +6603,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.3'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('2.5')
                 ),
@@ -6656,25 +6615,8 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0095/minute and Scale $0.0095/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.158333')),
-            ),
-            ModelInfo(
-                id='google/gemini-3.6-flash',
-                match=ClauseOr(
-                    or_=[
-                        ClauseEquals(equals='google/gemini-3.6-flash'),
-                        ClauseEquals(equals='google/gemini-3.6-flash@google'),
-                    ]
-                ),
-                name='Gemini 3.6 Flash (Google)',
-                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('7.5')
-                ),
             ),
             ModelInfo(
                 id='google/gemini-3.7-flash',
@@ -6685,10 +6627,11 @@ providers: list[Provider] = [
                     ]
                 ),
                 name='Gemini 3.7 Flash (Google)',
-                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-28. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
                 ),
@@ -6705,10 +6648,119 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('3.75')
                 ),
+            ),
+            ModelInfo(
+                id='google/gemini-3.8-flash-lite-tts',
+                match=ClauseEquals(equals='google/gemini-3.8-flash-lite-tts'),
+                name='Gemini 3.8 Flash-Lite TTS',
+                price_comments='Published Build/Ship $16 and Scale $16 per million characters. Divide by 1000 for USD/1000 characters.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.016')),
+            ),
+            ModelInfo(
+                id='google/gemini-3.8-flash-tts',
+                match=ClauseEquals(equals='google/gemini-3.8-flash-tts'),
+                name='Gemini 3.8 Flash TTS',
+                price_comments='Published Build/Ship $24 and Scale $24 per million characters. Divide by 1000 for USD/1000 characters.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.024')),
+            ),
+            ModelInfo(
+                id='google/gemini-4-carbon',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-4-carbon'),
+                        ClauseEquals(equals='google/gemini-4-carbon@google'),
+                    ]
+                ),
+                name='Gemini 4 Carbon (Google)',
+                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
+            ),
+            ModelInfo(
+                id='google/gemini-4-hydrogen',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-4-hydrogen'),
+                        ClauseEquals(equals='google/gemini-4-hydrogen@google'),
+                    ]
+                ),
+                name='Gemini 4 Hydrogen (Google)',
+                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-4-neon',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-4-neon'),
+                        ClauseEquals(equals='google/gemini-4-neon@google'),
+                    ]
+                ),
+                name='Gemini 4 Neon (Google)',
+                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('3'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('15')),
+            ),
+            ModelInfo(
+                id='google/gemini-decision-2',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-decision-2'),
+                        ClauseEquals(equals='google/gemini-decision-2@google'),
+                    ]
+                ),
+                name='Gemini Decision 2',
+                price_comments='LiveKit decision model, served by google as gemini-decision-2. Billed by input tokens; LiveKit publishes a zero output rate.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0')),
+            ),
+            ModelInfo(
+                id='google/gemini-helium',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='google/gemini-helium'),
+                        ClauseEquals(equals='google/gemini-helium@google'),
+                    ]
+                ),
+                name='Gemini Helium (Google)',
+                price_comments='LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.5'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('7.5')
+                ),
+            ),
+            ModelInfo(
+                id='google/gemini-transcribe-live-1',
+                match=ClauseEquals(equals='google/gemini-transcribe-live-1'),
+                name='Gemini Transcribe Live 1',
+                price_comments='Published Build/Ship $0.0064/minute and Scale $0.0064/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.106667')),
             ),
             ModelInfo(
                 id='google/gemma-4-31b-it',
@@ -6722,7 +6774,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: livekit. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('1.2')
                 ),
@@ -6731,10 +6783,10 @@ providers: list[Provider] = [
                 id='gradium/default',
                 match=ClauseEquals(equals='gradium/default'),
                 name='Gradium TTS',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then regular rates resume.',
+                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=[
                     ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.048'))),
                     ConditionalPrice(
@@ -6752,24 +6804,24 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
-                id='inworld/inworld-tts-1.5-max',
-                match=ClauseEquals(equals='inworld/inworld-tts-1.5-max'),
-                name='Realtime TTS 1.5 Max',
-                price_comments='Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters.',
+                id='gradium/gradium-tts-beta',
+                match=ClauseEquals(equals='gradium/gradium-tts-beta'),
+                name='Gradium TTS Beta',
+                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.035')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.048')),
             ),
             ModelInfo(
-                id='inworld/inworld-tts-1.5-mini',
-                match=ClauseEquals(equals='inworld/inworld-tts-1.5-mini'),
-                name='Realtime TTS 1.5 Mini',
-                price_comments='Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000 characters.',
+                id='inworld/inworld-stt-1',
+                match=ClauseEquals(equals='inworld/inworld-stt-1'),
+                name='Inworld STT 1',
+                price_comments='Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.015')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.041667')),
             ),
             ModelInfo(
                 id='inworld/inworld-tts-2',
@@ -6778,7 +6830,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $25 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.025')),
             ),
             ModelInfo(
@@ -6788,8 +6840,90 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $15 and Scale $9 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.015')),
+            ),
+            ModelInfo(
+                id='meta/muse-ember-1.1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='meta/muse-ember-1.1'), ClauseEquals(equals='meta/muse-ember-1.1@meta')]
+                ),
+                name='Muse Ember 1.1 (Meta)',
+                price_comments='LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.07'), cache_read_mtok=Decimal('0.002'), output_mtok=Decimal('0.35')
+                ),
+            ),
+            ModelInfo(
+                id='meta/muse-spark-1.3',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='meta/muse-spark-1.3'), ClauseEquals(equals='meta/muse-spark-1.3@meta')]
+                ),
+                name='Muse Spark 1.3 (Meta)',
+                price_comments='LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.15'), output_mtok=Decimal('4.25')
+                ),
+            ),
+            ModelInfo(
+                id='meta/muse-voice-transcribe-1.0',
+                match=ClauseEquals(equals='meta/muse-voice-transcribe-1.0'),
+                name='Muse Voice Transcribe 1.0',
+                price_comments='Published Build/Ship $0.003/minute and Scale $0.003/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.05')),
+            ),
+            ModelInfo(
+                id='meta/muse-wonder-1.0',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='meta/muse-wonder-1.0'), ClauseEquals(equals='meta/muse-wonder-1.0@meta')]
+                ),
+                name='Muse Wonder 1.0 (Meta)',
+                price_comments='LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('4'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('20')),
+            ),
+            ModelInfo(
+                id='microsoft/decision-1',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='microsoft/decision-1'), ClauseEquals(equals='microsoft/decision-1@azure')]
+                ),
+                name='Microsoft Decision 1.1',
+                price_comments='LiveKit decision model, served by azure as decision-1-datazone. Billed by input tokens; LiveKit publishes a zero output rate.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('0.042'), output_mtok=Decimal('0')),
+            ),
+            ModelInfo(
+                id='microsoft/mai-transcribe-2-streaming',
+                match=ClauseEquals(equals='microsoft/mai-transcribe-2-streaming'),
+                name='MAI-Transcribe-2',
+                price_comments='Published Build/Ship $0.009/minute and Scale $0.009/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.15')),
+            ),
+            ModelInfo(
+                id='microsoft/mai-voice-2',
+                match=ClauseEquals(equals='microsoft/mai-voice-2'),
+                name='MAI-Voice-2',
+                price_comments='Published Build/Ship $22 and Scale $22 per million characters. Divide by 1000 for USD/1000 characters.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.022')),
             ),
             ModelInfo(
                 id='moonshotai/kimi-k2.6',
@@ -6797,15 +6931,14 @@ providers: list[Provider] = [
                     or_=[
                         ClauseEquals(equals='moonshotai/kimi-k2.6'),
                         ClauseEquals(equals='kimi-k2.6'),
-                        ClauseEquals(equals='moonshotai/kimi-k2.6@baseten'),
+                        ClauseEquals(equals='moonshotai/kimi-k2.6@vercel'),
                     ]
                 ),
-                name='Kimi K2.6 (Baseten)',
-                price_comments='LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-09-26. Source: https://docs.livekit.io/agents/models/inference/#models',
+                name='Kimi K2.6 (Vercel)',
+                price_comments='LiveKit serving provider: vercel. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('0.95'), output_mtok=Decimal('4')),
             ),
             ModelInfo(
@@ -6817,7 +6950,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('30')),
             ),
             ModelInfo(
@@ -6827,7 +6960,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('30')),
             ),
             ModelInfo(
@@ -6836,10 +6969,11 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-4.1'), ClauseEquals(equals='openai/gpt-4.1@azure')]
                 ),
                 name='GPT-4.1 (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('8')),
             ),
             ModelInfo(
@@ -6848,10 +6982,11 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-4.1-mini'), ClauseEquals(equals='openai/gpt-4.1-mini@azure')]
                 ),
                 name='GPT-4.1 mini (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('1.6')
                 ),
@@ -6860,10 +6995,11 @@ providers: list[Provider] = [
                 id='openai/gpt-4.1-mini@openai',
                 match=ClauseEquals(equals='openai/gpt-4.1-mini@openai'),
                 name='GPT-4.1 mini (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.4'), cache_read_mtok=Decimal('0.1'), output_mtok=Decimal('1.6')
                 ),
@@ -6874,10 +7010,11 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-4.1-nano'), ClauseEquals(equals='openai/gpt-4.1-nano@azure')]
                 ),
                 name='GPT-4.1 nano (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('0.4')
                 ),
@@ -6886,11 +7023,11 @@ providers: list[Provider] = [
                 id='openai/gpt-4.1-nano@openai',
                 match=ClauseEquals(equals='openai/gpt-4.1-nano@openai'),
                 name='GPT-4.1 nano (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2026-10-23. Source: https://docs.livekit.io/agents/models/inference/#models',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
                 deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.1'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('0.4')
                 ),
@@ -6899,20 +7036,22 @@ providers: list[Provider] = [
                 id='openai/gpt-4.1@openai',
                 match=ClauseEquals(equals='openai/gpt-4.1@openai'),
                 name='GPT-4.1 (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('8')),
             ),
             ModelInfo(
                 id='openai/gpt-4o',
                 match=ClauseOr(or_=[ClauseEquals(equals='openai/gpt-4o'), ClauseEquals(equals='openai/gpt-4o@azure')]),
                 name='GPT-4o (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('1.25'), output_mtok=Decimal('10')
                 ),
@@ -6923,10 +7062,11 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-4o-mini'), ClauseEquals(equals='openai/gpt-4o-mini@azure')]
                 ),
                 name='GPT-4o mini (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.6')
                 ),
@@ -6935,10 +7075,11 @@ providers: list[Provider] = [
                 id='openai/gpt-4o-mini@openai',
                 match=ClauseEquals(equals='openai/gpt-4o-mini@openai'),
                 name='GPT-4o mini (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.6')
                 ),
@@ -6947,10 +7088,11 @@ providers: list[Provider] = [
                 id='openai/gpt-4o@openai',
                 match=ClauseEquals(equals='openai/gpt-4o@openai'),
                 name='GPT-4o (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('1.25'), output_mtok=Decimal('10')
                 ),
@@ -6959,10 +7101,11 @@ providers: list[Provider] = [
                 id='openai/gpt-5',
                 match=ClauseOr(or_=[ClauseEquals(equals='openai/gpt-5'), ClauseEquals(equals='openai/gpt-5@azure')]),
                 name='GPT-5 (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-02-09. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('10')
                 ),
@@ -6973,24 +7116,13 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-5-mini'), ClauseEquals(equals='openai/gpt-5-mini@azure')]
                 ),
                 name='GPT-5 mini (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-07-13. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.03'), output_mtok=Decimal('2')
-                ),
-            ),
-            ModelInfo(
-                id='openai/gpt-5-mini@openai',
-                match=ClauseEquals(equals='openai/gpt-5-mini@openai'),
-                name='GPT-5 mini (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.25'), cache_read_mtok=Decimal('0.025'), output_mtok=Decimal('2')
                 ),
             ),
             ModelInfo(
@@ -6999,24 +7131,13 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-5-nano'), ClauseEquals(equals='openai/gpt-5-nano@azure')]
                 ),
                 name='GPT-5 nano (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-02-09. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.01'), output_mtok=Decimal('0.4')
-                ),
-            ),
-            ModelInfo(
-                id='openai/gpt-5-nano@openai',
-                match=ClauseEquals(equals='openai/gpt-5-nano@openai'),
-                name='GPT-5 nano (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(
-                    input_mtok=Decimal('0.05'), cache_read_mtok=Decimal('0.005'), output_mtok=Decimal('0.4')
                 ),
             ),
             ModelInfo(
@@ -7025,10 +7146,11 @@ providers: list[Provider] = [
                     or_=[ClauseEquals(equals='openai/gpt-5.1'), ClauseEquals(equals='openai/gpt-5.1@azure')]
                 ),
                 name='GPT-5.1 (Azure)',
-                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.13'), output_mtok=Decimal('10')
                 ),
@@ -7037,10 +7159,11 @@ providers: list[Provider] = [
                 id='openai/gpt-5.1@openai',
                 match=ClauseEquals(equals='openai/gpt-5.1@openai'),
                 name='GPT-5.1 (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.125'), output_mtok=Decimal('10')
                 ),
@@ -7054,7 +7177,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('1.75'), cache_read_mtok=Decimal('0.18'), output_mtok=Decimal('14')
                 ),
@@ -7066,7 +7189,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('1.75'), cache_read_mtok=Decimal('0.175'), output_mtok=Decimal('14')
                 ),
@@ -7080,19 +7203,33 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('22.5')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('15')
+                ),
             ),
             ModelInfo(
                 id='openai/gpt-5.4-mini',
                 match=ClauseOr(
-                    or_=[ClauseEquals(equals='openai/gpt-5.4-mini'), ClauseEquals(equals='openai/gpt-5.4-mini@openai')]
+                    or_=[ClauseEquals(equals='openai/gpt-5.4-mini'), ClauseEquals(equals='openai/gpt-5.4-mini@azure')]
                 ),
+                name='GPT-5.4 mini (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-5.4-mini@openai',
+                match=ClauseEquals(equals='openai/gpt-5.4-mini@openai'),
                 name='GPT-5.4 mini (OpenAI)',
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.75'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('4.5')
                 ),
@@ -7100,13 +7237,27 @@ providers: list[Provider] = [
             ModelInfo(
                 id='openai/gpt-5.4-nano',
                 match=ClauseOr(
-                    or_=[ClauseEquals(equals='openai/gpt-5.4-nano'), ClauseEquals(equals='openai/gpt-5.4-nano@openai')]
+                    or_=[ClauseEquals(equals='openai/gpt-5.4-nano'), ClauseEquals(equals='openai/gpt-5.4-nano@azure')]
                 ),
-                name='GPT-5.4 nano (OpenAI)',
-                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                name='GPT-5.4 nano (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('1.25')
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-5.4-nano@openai',
+                match=ClauseEquals(equals='openai/gpt-5.4-nano@openai'),
+                name='GPT-5.4 nano (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                deprecated=True,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.2'), cache_read_mtok=Decimal('0.02'), output_mtok=Decimal('1.25')
                 ),
@@ -7118,8 +7269,10 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('22.5')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2.5'), cache_read_mtok=Decimal('0.25'), output_mtok=Decimal('15')
+                ),
             ),
             ModelInfo(
                 id='openai/gpt-5.5',
@@ -7130,8 +7283,8 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('10'), cache_read_mtok=Decimal('1'), output_mtok=Decimal('45')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('30')),
             ),
             ModelInfo(
                 id='openai/gpt-5.5@openai',
@@ -7140,8 +7293,8 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('10'), cache_read_mtok=Decimal('1'), output_mtok=Decimal('45')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('5'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('30')),
             ),
             ModelInfo(
                 id='openai/gpt-5.6-luna',
@@ -7152,7 +7305,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.2'),
                     cache_write_mtok=Decimal('0.25'),
@@ -7167,7 +7320,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('0.2'),
                     cache_write_mtok=Decimal('0.25'),
@@ -7184,12 +7337,12 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
-                    input_mtok=Decimal('4'),
-                    cache_write_mtok=Decimal('5'),
-                    cache_read_mtok=Decimal('0.4'),
-                    output_mtok=Decimal('20'),
+                    input_mtok=Decimal('5'),
+                    cache_write_mtok=Decimal('6.25'),
+                    cache_read_mtok=Decimal('0.5'),
+                    output_mtok=Decimal('30'),
                 ),
             ),
             ModelInfo(
@@ -7199,12 +7352,12 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
-                    input_mtok=Decimal('4'),
-                    cache_write_mtok=Decimal('5'),
-                    cache_read_mtok=Decimal('0.4'),
-                    output_mtok=Decimal('20'),
+                    input_mtok=Decimal('5'),
+                    cache_write_mtok=Decimal('6.25'),
+                    cache_read_mtok=Decimal('0.5'),
+                    output_mtok=Decimal('30'),
                 ),
             ),
             ModelInfo(
@@ -7216,7 +7369,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('2'),
                     cache_write_mtok=Decimal('2.5'),
@@ -7231,7 +7384,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('2'),
                     cache_write_mtok=Decimal('2.5'),
@@ -7240,49 +7393,255 @@ providers: list[Provider] = [
                 ),
             ),
             ModelInfo(
-                id='openai/gpt-5@openai',
-                match=ClauseEquals(equals='openai/gpt-5@openai'),
-                name='GPT-5 (OpenAI)',
+                id='openai/gpt-6-luna',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='openai/gpt-6-luna'), ClauseEquals(equals='openai/gpt-6-luna@azure')]
+                ),
+                name='GPT-6 Luna (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'),
+                    cache_write_mtok=Decimal('0.125'),
+                    cache_read_mtok=Decimal('0.01'),
+                    output_mtok=Decimal('0.5'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6-luna-decisions',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai/gpt-6-luna-decisions'),
+                        ClauseEquals(equals='openai/gpt-6-luna-decisions@openai'),
+                    ]
+                ),
+                name='GPT-6 Luna (Decisions)',
+                price_comments='LiveKit decision model, served by openai as gpt-6-luna. Billed by input tokens; LiveKit publishes a zero output rate.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('0.1'),
+                    cache_write_mtok=Decimal('0.125'),
+                    cache_read_mtok=Decimal('0.01'),
+                    output_mtok=Decimal('0'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6-luna@openai',
+                match=ClauseEquals(equals='openai/gpt-6-luna@openai'),
+                name='GPT-6 Luna (OpenAI)',
                 price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
-                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.125'), output_mtok=Decimal('10')
+                    input_mtok=Decimal('0.1'),
+                    cache_write_mtok=Decimal('0.125'),
+                    cache_read_mtok=Decimal('0.01'),
+                    output_mtok=Decimal('0.5'),
                 ),
             ),
             ModelInfo(
-                id='openai/gpt-oss-120b',
+                id='openai/gpt-6-sol',
                 match=ClauseOr(
-                    or_=[ClauseEquals(equals='openai/gpt-oss-120b'), ClauseEquals(equals='openai/gpt-oss-120b@baseten')]
+                    or_=[ClauseEquals(equals='openai/gpt-6-sol'), ClauseEquals(equals='openai/gpt-6-sol@azure')]
                 ),
-                name='GPT OSS 120B (Baseten)',
-                price_comments='LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                name='GPT-6 Sol (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('0.1'), output_mtok=Decimal('0.5')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('10'),
+                ),
             ),
             ModelInfo(
-                id='openai/gpt-oss-120b@groq',
-                match=ClauseEquals(equals='openai/gpt-oss-120b@groq'),
-                name='GPT OSS 120B (Groq)',
-                price_comments='LiveKit serving provider: groq. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                id='openai/gpt-6-sol@openai',
+                match=ClauseEquals(equals='openai/gpt-6-sol@openai'),
+                name='GPT-6 Sol (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
-                    input_mtok=Decimal('0.15'), cache_read_mtok=Decimal('0.075'), output_mtok=Decimal('0.6')
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.2'),
+                    output_mtok=Decimal('10'),
                 ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.1-sol',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='openai/gpt-6.1-sol'), ClauseEquals(equals='openai/gpt-6.1-sol@azure')]
+                ),
+                name='GPT-6.1 Sol (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.1-sol@openai',
+                match=ClauseEquals(equals='openai/gpt-6.1-sol@openai'),
+                name='GPT-6.1 Sol (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.1-terra',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='openai/gpt-6.1-terra'), ClauseEquals(equals='openai/gpt-6.1-terra@azure')]
+                ),
+                name='GPT-6.1 Terra (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.1-terra@openai',
+                match=ClauseEquals(equals='openai/gpt-6.1-terra@openai'),
+                name='GPT-6.1 Terra (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1'),
+                    cache_write_mtok=Decimal('1.25'),
+                    cache_read_mtok=Decimal('0.05'),
+                    output_mtok=Decimal('5'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.2-astra',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='openai/gpt-6.2-astra'), ClauseEquals(equals='openai/gpt-6.2-astra@azure')]
+                ),
+                name='GPT-6.2 Astra (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($20.00/1M tokens).',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('8'),
+                    cache_write_mtok=Decimal('10'),
+                    cache_read_mtok=Decimal('0.4'),
+                    output_mtok=Decimal('40'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.2-astra@openai',
+                match=ClauseEquals(equals='openai/gpt-6.2-astra@openai'),
+                name='GPT-6.2 Astra (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($20.00/1M tokens).',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('8'),
+                    cache_write_mtok=Decimal('10'),
+                    cache_read_mtok=Decimal('0.4'),
+                    output_mtok=Decimal('40'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.2-sol',
+                match=ClauseOr(
+                    or_=[ClauseEquals(equals='openai/gpt-6.2-sol'), ClauseEquals(equals='openai/gpt-6.2-sol@azure')]
+                ),
+                name='GPT-6.2 Sol (Azure)',
+                price_comments='LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($5.00/1M tokens).',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.2-sol@openai',
+                match=ClauseEquals(equals='openai/gpt-6.2-sol@openai'),
+                name='GPT-6.2 Sol (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($5.00/1M tokens).',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('2'),
+                    cache_write_mtok=Decimal('2.5'),
+                    cache_read_mtok=Decimal('0.1'),
+                    output_mtok=Decimal('10'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-6.3-astra',
+                match=ClauseOr(
+                    or_=[
+                        ClauseEquals(equals='openai/gpt-6.3-astra'),
+                        ClauseEquals(equals='openai/gpt-6.3-astra@openai'),
+                    ]
+                ),
+                name='GPT-6.3 Astra (OpenAI)',
+                price_comments='LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing. Not priced here: extended-retention cache writes ($20.00/1M tokens).',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('8'),
+                    cache_write_mtok=Decimal('10'),
+                    cache_read_mtok=Decimal('0.4'),
+                    output_mtok=Decimal('40'),
+                ),
+            ),
+            ModelInfo(
+                id='openai/gpt-live-transcribe',
+                match=ClauseEquals(equals='openai/gpt-live-transcribe'),
+                name='GPT-Live Transcribe',
+                price_comments='Published Build/Ship $0.017/minute and Scale $0.017/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
+                pricing_source_url='https://livekit.com/pricing/inference',
+                free=False,
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.283333')),
             ),
             ModelInfo(
                 id='rime/coda',
                 match=ClauseEquals(equals='rime/coda'),
                 name='Coda',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume.',
+                price_comments='Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=[
                     ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.05'))),
                     ConditionalPrice(
@@ -7300,63 +7659,13 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
-                id='rime/mist',
-                match=ClauseEquals(equals='rime/mist'),
-                name='Mist',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=[
-                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.03'))),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0')),
-                    ),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0.03')),
-                    ),
-                ],
-            ),
-            ModelInfo(
-                id='rime/mistv2',
-                match=ClauseEquals(equals='rime/mistv2'),
-                name='Mist v2',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=[
-                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.03'))),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0')),
-                    ),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0.03')),
-                    ),
-                ],
-            ),
-            ModelInfo(
                 id='rime/mistv3',
                 match=ClauseEquals(equals='rime/mistv3'),
                 name='Mist v3',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume.',
+                price_comments='Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=[
                     ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.03'))),
                     ConditionalPrice(
@@ -7385,15 +7694,14 @@ providers: list[Provider] = [
                 prices=ModelPrice(telephony_kminutes=Decimal('4')),
             ),
             ModelInfo(
-                id='speechmatics/enhanced',
-                match=ClauseEquals(equals='speechmatics/enhanced'),
-                name='Speechmatics Enhanced',
-                price_comments='Published Build/Ship $0.0117/minute and Scale $0.0117/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2026-10-05. Source: https://docs.livekit.io/agents/models/inference/#models',
+                id='soniox/stt-rt-v6',
+                match=ClauseEquals(equals='soniox/stt-rt-v6'),
+                name='Soniox Real-Time STT v6',
+                price_comments='Published Build/Ship $0.0027/minute and Scale $0.0027/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_audio_kseconds=Decimal('0.195')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.045')),
             ),
             ModelInfo(
                 id='speechmatics/linden-1',
@@ -7402,19 +7710,18 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.005/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.083333')),
             ),
             ModelInfo(
-                id='speechmatics/standard',
-                match=ClauseEquals(equals='speechmatics/standard'),
-                name='Speechmatics Standard',
-                price_comments='Published Build/Ship $0.005/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2026-10-05. Source: https://docs.livekit.io/agents/models/inference/#models',
+                id='speechmatics/oak-1',
+                match=ClauseEquals(equals='speechmatics/oak-1'),
+                name='Speechmatics Oak-1',
+                price_comments='Published Build/Ship $0.003833333333/minute and Scale $0.003833333333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_audio_kseconds=Decimal('0.083333')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.063889')),
             ),
             ModelInfo(
                 id='us-local-inbound',
@@ -7450,8 +7757,10 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('6')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
+                ),
             ),
             ModelInfo(
                 id='xai/grok-4.20-0309-reasoning',
@@ -7465,8 +7774,10 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('6')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
+                ),
             ),
             ModelInfo(
                 id='xai/grok-4.20-multi-agent-0309',
@@ -7480,8 +7791,10 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('2'), output_mtok=Decimal('6')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(
+                    input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
+                ),
             ),
             ModelInfo(
                 id='xai/grok-4.3',
@@ -7490,7 +7803,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(
                     input_mtok=Decimal('1.25'), cache_read_mtok=Decimal('0.2'), output_mtok=Decimal('2.5')
                 ),
@@ -7502,8 +7815,8 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.3'), output_mtok=Decimal('6')),
             ),
             ModelInfo(
                 id='xai/grok-4.6',
@@ -7512,7 +7825,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
             ),
             ModelInfo(
@@ -7522,7 +7835,7 @@ providers: list[Provider] = [
                 price_comments='LiveKit serving provider: xai. @provider suffixes are catalog lookup selectors, not LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified selector for provider-specific billing.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_mtok=Decimal('2'), cache_read_mtok=Decimal('0.5'), output_mtok=Decimal('6')),
             ),
             ModelInfo(
@@ -7532,7 +7845,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.003333/minute and Scale $0.003333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.05555')),
             ),
             ModelInfo(
@@ -7542,7 +7855,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.003333/minute and Scale $0.003333/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.05555')),
             ),
             ModelInfo(
@@ -7552,7 +7865,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.015')),
             ),
         ],
@@ -7574,7 +7887,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.009/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.113333')),
             ),
             ModelInfo(
@@ -7584,19 +7897,8 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.003/minute and Scale $0.0023/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.038333')),
-            ),
-            ModelInfo(
-                id='cartesia/sonic-2',
-                match=ClauseEquals(equals='cartesia/sonic-2'),
-                name='Sonic 2',
-                price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
                 id='cartesia/sonic-3',
@@ -7605,18 +7907,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.0375')),
-            ),
-            ModelInfo(
-                id='cartesia/sonic-3-2025-10-27',
-                match=ClauseEquals(equals='cartesia/sonic-3-2025-10-27'),
-                name='Sonic 3 (2025-10-27)',
-                price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7626,7 +7917,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7636,7 +7927,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7646,7 +7937,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7656,7 +7947,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7666,7 +7957,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7676,7 +7967,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7686,7 +7977,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7696,18 +7987,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.0375')),
-            ),
-            ModelInfo(
-                id='cartesia/sonic-turbo',
-                match=ClauseEquals(equals='cartesia/sonic-turbo'),
-                name='Sonic Turbo',
-                price_comments='Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000 characters. LiveKit schedules retirement for 2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0375')),
             ),
             ModelInfo(
@@ -7717,7 +7997,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $30 and Scale $27 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.027')),
             ),
             ModelInfo(
@@ -7736,7 +8016,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0065/minute and Scale $0.0057/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.095')),
             ),
             ModelInfo(
@@ -7752,7 +8032,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0078/minute and Scale $0.0068/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.113333')),
             ),
             ModelInfo(
@@ -7762,7 +8042,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $45 and Scale $40.50 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.0405')),
             ),
             ModelInfo(
@@ -7772,7 +8052,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.078333')),
             ),
             ModelInfo(
@@ -7782,7 +8062,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.078333')),
             ),
             ModelInfo(
@@ -7792,7 +8072,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.078333')),
             ),
             ModelInfo(
@@ -7802,7 +8082,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.0047/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.078333')),
             ),
             ModelInfo(
@@ -7812,7 +8092,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.07')),
             ),
             ModelInfo(
@@ -7822,7 +8102,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0077/minute and Scale $0.0065/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.108333')),
             ),
             ModelInfo(
@@ -7832,7 +8112,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0058/minute and Scale $0.005/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.083333')),
             ),
             ModelInfo(
@@ -7842,17 +8122,17 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $0.0048/minute and Scale $0.0042/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_audio_kseconds=Decimal('0.07')),
             ),
             ModelInfo(
                 id='gradium/default',
                 match=ClauseEquals(equals='gradium/default'),
                 name='Gradium TTS',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then regular rates resume.',
+                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=[
                     ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.036'))),
                     ConditionalPrice(
@@ -7870,24 +8150,24 @@ providers: list[Provider] = [
                 ],
             ),
             ModelInfo(
-                id='inworld/inworld-tts-1.5-max',
-                match=ClauseEquals(equals='inworld/inworld-tts-1.5-max'),
-                name='Realtime TTS 1.5 Max',
-                price_comments='Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters.',
+                id='gradium/gradium-tts-beta',
+                match=ClauseEquals(equals='gradium/gradium-tts-beta'),
+                name='Gradium TTS Beta',
+                price_comments='Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000 characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until 2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.02')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_kchars=Decimal('0.036')),
             ),
             ModelInfo(
-                id='inworld/inworld-tts-1.5-mini',
-                match=ClauseEquals(equals='inworld/inworld-tts-1.5-mini'),
-                name='Realtime TTS 1.5 Mini',
-                price_comments='Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000 characters.',
+                id='inworld/inworld-stt-1',
+                match=ClauseEquals(equals='inworld/inworld-stt-1'),
+                name='Inworld STT 1',
+                price_comments='Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round to six decimals for USD/1000 seconds.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=ModelPrice(input_kchars=Decimal('0.008')),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
+                prices=ModelPrice(input_audio_kseconds=Decimal('0.027783')),
             ),
             ModelInfo(
                 id='inworld/inworld-tts-2',
@@ -7896,7 +8176,7 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $25 and Scale $15 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.015')),
             ),
             ModelInfo(
@@ -7906,67 +8186,17 @@ providers: list[Provider] = [
                 price_comments='Published Build/Ship $15 and Scale $9 per million characters. Divide by 1000 for USD/1000 characters.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=ModelPrice(input_kchars=Decimal('0.009')),
-            ),
-            ModelInfo(
-                id='rime/mist',
-                match=ClauseEquals(equals='rime/mist'),
-                name='Mist',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=[
-                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.02'))),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0')),
-                    ),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0.02')),
-                    ),
-                ],
-            ),
-            ModelInfo(
-                id='rime/mistv2',
-                match=ClauseEquals(equals='rime/mistv2'),
-                name='Mist v2',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume. LiveKit schedules retirement for 2026-10-01. Source: https://docs.livekit.io/agents/models/inference/#models',
-                pricing_source_url='https://livekit.com/pricing/inference',
-                free=False,
-                deprecated=True,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
-                prices=[
-                    ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.02'))),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 9, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0')),
-                    ),
-                    ConditionalPrice(
-                        constraint=StartTimestampConstraint(
-                            start_timestamp=datetime.datetime(2026, 10, 1, 7, 0, tzinfo=datetime.timezone.utc)
-                        ),
-                        prices=ModelPrice(input_kchars=Decimal('0.02')),
-                    ),
-                ],
             ),
             ModelInfo(
                 id='rime/mistv3',
                 match=ClauseEquals(equals='rime/mistv3'),
                 name='Mist v3',
-                price_comments='Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000 characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then regular rates resume.',
+                price_comments='Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000 characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in that window is priced at its promotional rate.',
                 pricing_source_url='https://livekit.com/pricing/inference',
                 free=False,
-                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 9, 23)),
+                provenance=Provenance(api_backed=True, last_verified=datetime.date(2026, 12, 24)),
                 prices=[
                     ConditionalPrice(prices=ModelPrice(input_kchars=Decimal('0.02'))),
                     ConditionalPrice(

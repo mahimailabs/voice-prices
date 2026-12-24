@@ -15,6 +15,43 @@ file only carries what a consumer needs to act on.
 
 ## Unreleased
 
+### Decision models (new category)
+
+- New `decision` category for models that decide the next step of a call (turn end, tool, step)
+  instead of writing the reply. LiveKit Inference sells three today: `openai/gpt-6-luna-decisions`
+  ($0.10/1M input), `google/gemini-decision-2` ($0.10) and `microsoft/decision-1` ($0.042). They
+  get their own Decisions tab on the docs site and prices.mahimai.ca.
+- `output_mtok` now accepts `0`. Decision models publish a real zero output rate, and a stored zero
+  prices output tokens at nothing; leaving the field out still marks them unpriced.
+
+### LiveKit Inference refresh (2026-12-24)
+
+- Added GPT-6 Luna, Sol, 6.1 Sol/Terra, 6.2 Sol/Astra and 6.3 Astra; Gemini 4 Carbon, Hydrogen,
+  Neon and Helium; Meta Muse Ember, Spark and Wonder; nine STT models (Gemini Transcribe Live 1,
+  GPT Live Transcribe, MAI Transcribe 2, Muse Voice Transcribe, Inworld STT 1, Fish Audio
+  Transcribe Stream 2, Soniox stt-rt-v6, Speechmatics Oak 1, AssemblyAI 3.7 Realtime Agent) and
+  eight TTS models (AssemblyAI TTS 1 and 1.1, Fish Audio Drama 3 and S3 Pro, Gemini 3.8 Flash and
+  Flash Lite TTS, Gradium TTS Beta, MAI Voice 2).
+- **Rate corrections** on LiveKit, per 1M tokens as input / cached input / output:
+  - `google/gemini-3.1-pro-preview`: $2 / $0.20 / $12 (was $4 / $0.40 / $18).
+  - `openai/gpt-5.4` and `@openai`: $2.50 / $0.25 / $15 (was $5 / $0.50 / $22.50).
+  - `openai/gpt-5.5` and `@openai`: $5 / $0.50 / $30 (was $10 / $1 / $45).
+  - `openai/gpt-5.6-sol` and `@openai`: $5 / $0.50 / $30, cache write $6.25 (was $4 / $0.40 / $20,
+    cache write $5).
+  - `xai/grok-4.20-0309-reasoning`, `-non-reasoning` and `grok-4.20-multi-agent-0309`: $1.25 /
+    $0.20 / $2.50 (was $2 / none / $6).
+  - `xai/grok-4.5`: cached input $0.30 (was $0.50).
+- **Behaviour change:** rows LiveKit has retired no longer resolve under `provider_id='livekit'`,
+  including Gemini 2.5, Gemini 3.6 Flash, DeepSeek V4 Pro and V4.1 Flash, GPT-OSS 120B, the
+  `openai/gpt-5*@openai` routes, Cartesia Sonic 2 and Turbo, Fish Audio S2.1 Pro Free, Inworld TTS
+  1.5 Max and Mini, Rime Mist and Mist v2, and Speechmatics Standard and Enhanced.
+- The importer now handles discounted (non-zero) promotions and notes announced future
+  promotions without guessing their rate. Extended-retention cache writes on GPT-6.2/6.3 Astra and
+  6.2 Sol are named in `price_comments` but not priced (no field for them yet).
+- Ended promotions are kept on each refresh, so usage dated inside a past window (Gradium,
+  Rime Coda and Mist v3 in September 2026) is still priced at the promotional rate. Promotions are
+  now classified by the exact start and end instant, not the calendar date.
+
 ### Direct vs LiveKit comparison
 
 - The comparison now pairs LiveKit's `assemblyai/universal-3-5-pro` (the realtime tier) with

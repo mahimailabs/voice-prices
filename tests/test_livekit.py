@@ -19,6 +19,7 @@ from ruamel.yaml import YAML
 
 from prices.livekit_gen import (
     LLM_METRIC_FIELD,
+    UNMODELLED_LLM_METRICS,
     build_provider,
     generate,
     render_yaml,
@@ -237,7 +238,8 @@ def test_kimi_k26_livekit_price(provider_id: str):
     assert result.output_price == Decimal('4')
     assert result.total_price == Decimal('4.95')
     assert result.model_price.cache_read_mtok is None
-    assert result.model.deprecated is True
+    # LiveKit lifted the September deprecation; the 2026-12-24 feed lists Kimi K2.6 as active.
+    assert not result.model.deprecated
 
 
 @pytest.mark.parametrize('provider_id', ['livekit', 'livekit-scale'])
@@ -247,13 +249,13 @@ def test_kimi_k26_livekit_price(provider_id: str):
     [
         ('moonshotai', 'kimi-k2.6', Usage(input_tokens=1_000_000), '0.95', '0.95'),
         ('google', 'gemini-3-flash', Usage(input_tokens=1_000_000, output_tokens=1_000_000), '3.5', '3.5'),
-        ('google', 'gemini-3.1-pro', Usage(input_tokens=1_000_000, output_tokens=1_000_000), '22', '22'),
+        # LiveKit cut Gemini 3.1 Pro to $2 in / $12 out by the 2026-12-24 refresh.
+        ('google', 'gemini-3.1-pro', Usage(input_tokens=1_000_000, output_tokens=1_000_000), '14', '14'),
         ('assemblyai', 'universal-3-5-pro', Usage(audio_input_seconds=Decimal(60)), '0.0075', '0.0075'),
         ('deepgram', 'flux-general', Usage(audio_input_seconds=Decimal(1000)), '0.108333', '0.095'),
         ('deepgram', 'flux-general:multi', Usage(audio_input_seconds=Decimal(1000)), '0.13', '0.113333'),
         ('fishaudio', 's2-pro', Usage(characters=1_000_000), '15', '15'),
         ('fishaudio', 's2.1-pro', Usage(characters=1_000_000), '15', '15'),
-        ('fishaudio', 's2.1-pro-free', Usage(characters=1_000_000), '0', '0'),
     ],
 )
 def test_requested_livekit_names_and_rates(
@@ -263,10 +265,10 @@ def test_requested_livekit_names_and_rates(
     result = calc_price(usage, model_ref=ref, provider_id=provider_id)
     assert result.total_price == Decimal(scale_cost if provider_id == 'livekit-scale' else base_cost)
     assert result.unpriced_usage == ()
-    assert result.model.free is (model == 's2.1-pro-free')
+    assert result.model.free is False
 
 
-@pytest.mark.parametrize('model, cache_rate', [('gemini-3-flash', '0.05'), ('gemini-3.1-pro', '0.4')])
+@pytest.mark.parametrize('model, cache_rate', [('gemini-3-flash', '0.05'), ('gemini-3.1-pro', '0.2')])
 def test_gemini_alias_preserves_cached_input_rate(model: str, cache_rate: str):
     result = calc_price(
         Usage(input_tokens=1_000_000, cache_read_tokens=1_000_000), model_ref=model, provider_id='livekit'
@@ -283,7 +285,6 @@ def test_gemini_alias_preserves_cached_input_rate(model: str, cache_rate: str):
         'zai/glm-5.1',
         'deepgram/aura',
         'cartesia/sonic',
-        'inworld/inworld-stt-1',
         'inworld/inworld-tts-1',
         'inworld/inworld-tts-1-max',
         'inworld/inworld-tts-1.5',
@@ -320,15 +321,18 @@ def test_reviewed_source_rows_regenerate_aliases_and_free_status():
                         assert bundled.is_match(alias)
 
 
-def test_fish_free_is_explicit_and_excluded_only_from_slim():
+def test_free_livekit_rows_are_explicit_and_excluded_only_from_slim():
+    # Fish Audio's S2.1 Pro Free row retired in LiveKit's 2026-12-24 feed, so the rule is checked
+    # over whatever free rows exist rather than pinned to one model.
     root = Path(__file__).resolve().parents[1] / 'prices'
-    for filename, present in [('data.json', True), ('data_slim.json', False)]:
-        provider = next(p for p in json.loads((root / filename).read_text()) if p['id'] == 'livekit')
-        models = {m['id']: m for m in provider['models']}
-        assert ('fishaudio/s2.1-pro-free' in models) is present
-        assert 'fishaudio/s2.1-pro' in models
-        if present:
-            assert models['fishaudio/s2.1-pro-free']['free'] is True
+    full = next(p for p in json.loads((root / 'data.json').read_text()) if p['id'] == 'livekit')
+    slim = next(p for p in json.loads((root / 'data_slim.json').read_text()) if p['id'] == 'livekit')
+    slim_ids = {m['id'] for m in slim['models']}
+    for model in full['models']:
+        if model.get('free'):
+            assert model['id'] not in slim_ids
+    assert 'fishaudio/s2.1-pro' in slim_ids
+    assert 'fishaudio/s2.1-pro-free' not in {m['id'] for m in full['models']}
 
 
 @pytest.mark.parametrize('checked_day, included', [(25, True), (26, False), (27, False)])
@@ -356,7 +360,7 @@ def test_calc_price_livekit_stt():
 
 
 def test_calc_price_livekit_tts():
-    price = calc_price(Usage(characters=1000), model_ref='cartesia/sonic-2', provider_id='livekit')
+    price = calc_price(Usage(characters=1000), model_ref='cartesia/sonic-3', provider_id='livekit')
     assert price.total_price == Decimal('0.05')
 
 
@@ -408,24 +412,26 @@ def test_full_page_coverage_and_each_published_rate():
 
     source = Path(__file__).resolve().parents[1] / 'prices/sources/livekit_pricing.json'
     inference = json.loads(source.read_text())['inference']
-    assert {kind: len(rows) for kind, rows in inference.items()} == {'llm': 58, 'stt': 22, 'tts': 27}
-    assert len({row['source_model_id'] for rows in inference.values() for row in rows}) == 90
+    assert {kind: len(rows) for kind, rows in inference.items()} == {'llm': 70, 'stt': 29, 'tts': 27, 'decision': 3}
+    assert len({row['source_model_id'] for rows in inference.values() for row in rows}) == 108
     for kind, rows in inference.items():
         for row in rows:
             for tier, provider_id in [('build', 'livekit'), ('scale', 'livekit-scale')]:
                 ref = row['model_id']
-                if kind == 'llm':
+                if kind in ('llm', 'decision'):
                     ref = row['source_model_id'] + '@' + row['serving_provider']
                 result = calc_price(
                     Usage(),
                     model_ref=ref,
                     provider_id=provider_id,
-                    genai_request_timestamp=datetime(2026, 9, 23, tzinfo=timezone.utc),
+                    genai_request_timestamp=datetime(2026, 12, 24, tzinfo=timezone.utc),
                 )
                 assert result.model.id == row['model_id']
                 for rate in row['rates']:
                     expected = Decimal(rate[tier])
-                    if kind == 'llm':
+                    if kind in ('llm', 'decision'):
+                        if rate['metric'] in UNMODELLED_LLM_METRICS:
+                            continue
                         field = LLM_METRIC_FIELD[rate['metric']]
                     elif kind == 'stt':
                         field, expected = 'input_audio_kseconds', stt_rate(expected)
@@ -434,33 +440,130 @@ def test_full_page_coverage_and_each_published_rate():
                     assert getattr(result.model_price, field) == expected, (ref, tier, field)
 
 
-@pytest.mark.parametrize('provider_id,regular', [('livekit', '48'), ('livekit-scale', '36')])
+def test_decision_models_price_input_and_a_real_zero_output():
+    # A decision model bills input tokens only. Output is a published zero, so it must price at
+    # nothing rather than show up as unpriced usage.
+    for ref, input_rate in [
+        ('openai/gpt-6-luna-decisions', '0.1'),
+        ('google/gemini-decision-2', '0.1'),
+        ('microsoft/decision-1', '0.042'),
+    ]:
+        for provider_id in ('livekit', 'livekit-scale'):
+            result = calc_price(
+                Usage(input_tokens=1_000_000, output_tokens=1_000), model_ref=ref, provider_id=provider_id
+            )
+            assert result.total_price == Decimal(input_rate)
+            assert result.unpriced_usage == ()
+
+
+@pytest.mark.parametrize('provider_id', ['livekit', 'livekit-scale'])
 @pytest.mark.parametrize(
-    'moment,free',
+    'moment,promo',
     [
-        ('2026-09-09T06:59:59+00:00', False),
-        ('2026-09-09T07:00:00+00:00', True),
-        ('2026-10-08T06:59:59+00:00', True),
-        ('2026-10-08T07:00:00+00:00', False),
-        ('2026-10-08T03:00:00-04:00', False),
-        ('2026-09-09T06:59:59', False),
-        ('2026-09-09T07:00:00', True),
-        ('2026-10-08T06:59:59', True),
-        ('2026-10-08T07:00:00', False),
+        ('2026-12-13T23:59:59+00:00', False),
+        ('2026-12-14T00:00:00+00:00', True),
+        ('2027-01-01T07:59:59+00:00', True),
+        ('2027-01-01T08:00:00+00:00', False),
+        ('2027-01-01T03:00:00-05:00', False),
+        ('2026-12-14T00:00:00', True),
+        ('2027-01-01T08:00:00', False),
     ],
 )
-def test_promotion_exact_boundaries(provider_id: str, regular: str, moment: str, free: bool):
+def test_promotion_exact_boundaries(provider_id: str, moment: str, promo: bool):
+    # Fish Audio Transcribe Stream 2 runs at $0.002/min until 2027-01-01 08:00 UTC, then its regular
+    # $0.004333/min. Same on Scale, so livekit-scale falls back to livekit.
     from datetime import datetime
 
     result = calc_price(
-        Usage(characters=1_000_000),
+        Usage(audio_input_seconds=Decimal(1000)),
+        model_ref='fishaudio/transcribe-stream-2',
+        provider_id=provider_id,
+        genai_request_timestamp=datetime.fromisoformat(moment),
+    )
+    assert result.total_price == (Decimal('0.033333') if promo else Decimal('0.072222'))
+    assert result.unpriced_usage == ()
+    assert result.model.free is False  # A temporary promotion must remain in the slim catalog.
+
+
+@pytest.mark.parametrize(
+    'provider_id,moment,expected',
+    [
+        ('livekit', '2026-09-08T23:59:59+00:00', '0.048'),
+        ('livekit', '2026-09-23T00:00:00+00:00', '0'),
+        ('livekit', '2026-10-08T07:00:00+00:00', '0.048'),
+        ('livekit-scale', '2026-09-23T00:00:00+00:00', '0'),
+        ('livekit-scale', '2026-12-24T00:00:00+00:00', '0.036'),
+    ],
+)
+def test_ended_promotion_still_prices_usage_inside_its_window(provider_id: str, moment: str, expected: str):
+    # Gradium's zero-price window (2026-09-09 to 2026-10-08) is gone from LiveKit's page but usage
+    # dated inside it was billed at $0, so historical pricing keeps it.
+    from datetime import datetime
+
+    result = calc_price(
+        Usage(characters=1000),
         model_ref='gradium/default',
         provider_id=provider_id,
         genai_request_timestamp=datetime.fromisoformat(moment),
     )
-    assert result.total_price == (Decimal(0) if free else Decimal(regular))
-    assert result.unpriced_usage == ()
-    assert result.model.free is False  # A temporary promotion must remain in the slim catalog.
+    assert result.total_price == Decimal(expected)
+
+
+def _feed_entry(promotions: list[dict[str, Any]], amount: str = '1') -> dict[str, Any]:
+    rate = {
+        'metric': 'character_usage',
+        'unit': {'currency': 'usd', 'measure': 'characters', 'per': 1_000_000},
+        'unit_price': {tier: {'amount': amount} for tier in ('build', 'ship', 'scale')},
+    }
+    return {
+        'model_id': 'acme/tts',
+        'model_label': 'Acme TTS',
+        'model_creator_label': 'Acme',
+        'provider_id': 'acme',
+        'provider_label': 'Acme',
+        'pricing_current': {'rates': [rate]},
+        'promotions': [
+            {**p, 'regular_rates': [{**rate, 'unit_price': {t: {'amount': '2'} for t in ('build', 'ship', 'scale')}}]}
+            for p in promotions
+        ],
+    }
+
+
+def test_promotions_are_classified_by_instant_and_carried_forward_once_ended():
+    from datetime import datetime, timezone
+
+    from prices.livekit_source import normalize
+
+    window = {'starts_at': '2026-06-04T12:00:00Z', 'ends_at': '2026-06-05T12:00:00Z'}
+    data = {'sttModels': [], 'llmModels': [], 'ttsModels': [_feed_entry([window])]}
+    before = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 11, tzinfo=timezone.utc))['inference']['tts'][0]
+    assert 'promotion' not in before  # Starts later that day: not live yet.
+    during = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 12, tzinfo=timezone.utc))
+    assert during['inference']['tts'][0]['promotion']['ends_at'] == window['ends_at']
+    # The page drops the window once it ends; the next refresh keeps it as a past promotion.
+    ended = {'sttModels': [], 'llmModels': [], 'ttsModels': [_feed_entry([], '2')]}
+    after = normalize(ended, during, date(2026, 6, 6))['inference']['tts'][0]
+    assert 'promotion' not in after
+    assert after['past_promotions'] == [{**window, 'rates': during['inference']['tts'][0]['rates']}]
+    again = normalize(ended, {'inference': {'tts': [after]}}, date(2026, 6, 7))['inference']['tts'][0]
+    assert again['past_promotions'] == after['past_promotions']
+
+
+def test_retirement_note_keeps_unpriced_metric_warning():
+    rate = {'unit': {'currency': 'usd', 'measure': 'tokens', 'per': 1_000_000}, 'build': '1', 'ship': '1', 'scale': '1'}
+    entry = {
+        'model_id': 'acme/llm',
+        'model_label': 'Acme',
+        'aliases': [],
+        'rates': [{**rate, 'metric': 'input_tokens'}, {**rate, 'metric': 'cache_write_extended_tokens'}],
+        'price_comments': 'Base note.',
+        'is_deprecated': True,
+        'retirement_date': '2099-01-01',
+    }
+    provider = build_provider({'llm': [entry]}, scale=False, checked_date=CHECKED)
+    comment = provider['models'][0]['price_comments']
+    assert 'Not priced here: extended-retention cache writes' in comment
+    assert 'LiveKit schedules retirement for 2099-01-01' in comment
 
 
 def test_source_parser_and_normalizer_keep_routes_and_filter_retired():
@@ -507,11 +610,11 @@ def test_generator_preserves_manual_telephony_and_is_idempotent(tmp_path: Path):
     for name in ('livekit.yml', 'livekit_scale.yml'):
         (tmp_path / name).write_text((root / 'providers' / name).read_text())
     before = {p.name: p.read_text() for p in tmp_path.iterdir()}
-    generate(source, tmp_path, checked_date=date(2026, 9, 23))
+    generate(source, tmp_path, checked_date=date.fromisoformat(json.loads(source.read_text())['checked_date']))
     assert {p.name: p.read_text() for p in tmp_path.iterdir()} == before
 
 
-@pytest.mark.parametrize('route,expected', [('azure', '0.13'), ('openai', '0.125')])
+@pytest.mark.parametrize('route,expected', [('azure', '0.13')])
 def test_gpt5_route_specific_cached_cost(route: str, expected: str):
     result = calc_price(
         Usage(input_tokens=1_000_000, cache_read_tokens=1_000_000),

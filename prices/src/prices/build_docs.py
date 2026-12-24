@@ -34,10 +34,10 @@ REMOVAL_FORM_URL = 'https://forms.gle/f2QwXAFkwdzmSgy7A'
 ADD_PROVIDER_URL = f'{REPO_URL}/issues/new?template=add-provider.yml'
 PROVIDER_YAML_URL = f'{REPO_URL}/blob/main/prices/providers'
 
-Modality = Literal['stt', 'llm', 'tts', 's2s', 'vad', 'agent', 'telephony']
+Modality = Literal['stt', 'llm', 'tts', 's2s', 'vad', 'agent', 'telephony', 'decision']
 
 #: Tab order on the docs site. Voice first, deliberately: this is a voice pricing project.
-CATEGORIES: tuple[Modality, ...] = ('stt', 'llm', 'tts', 's2s', 'vad', 'agent', 'telephony')
+CATEGORIES: tuple[Modality, ...] = ('stt', 'llm', 'tts', 's2s', 'vad', 'agent', 'telephony', 'decision')
 
 # Fields on a price block that are not per-unit rates and must not be treated as one.
 _NON_RATE_FIELDS = {'voice_multipliers'}
@@ -60,6 +60,12 @@ MODALITY_OVERRIDES: dict[tuple[str, str], Modality] = {
     ('soniox', 'tts-rt'): 'tts',
     ('ai_coustics', 'quail-vad-2.0-xxs-16khz'): 'vad',
     ('ai_coustics', 'quail-vf-vad-2.0-s-16khz'): 'vad',
+    # Decision models bill input tokens exactly like an LLM (output is published at zero), so the
+    # priced fields cannot tell them apart. They make a turn or tool decision rather than write a
+    # reply. LiveKit flags them `is_decision_model`; tests pin this list to that flag.
+    ('livekit', 'google/gemini-decision-2'): 'decision',
+    ('livekit', 'microsoft/decision-1'): 'decision',
+    ('livekit', 'openai/gpt-6-luna-decisions'): 'decision',
 }
 
 # Sidebar grouping. Gateways resell other vendors' models; HuggingFace Inference is one provider
@@ -88,6 +94,11 @@ CATEGORY_COLUMNS: dict[Modality, tuple[Column, ...]] = {
     'vad': (Column('$ / min', 'per_min', 'usd'),),
     'agent': (Column('$ / min', 'per_min', 'usd'),),
     'telephony': (Column('$ / min', 'per_min', 'usd'),),
+    'decision': (
+        Column('Input $ / Mtok', 'input_mtok', 'usd'),
+        Column('Output $ / Mtok', 'output_mtok', 'usd'),
+        Column('Cached input $ / Mtok', 'cache_read_mtok', 'usd'),
+    ),
     'llm': (
         Column('Input $ / Mtok', 'input_mtok', 'usd'),
         Column('Output $ / Mtok', 'output_mtok', 'usd'),
@@ -190,6 +201,17 @@ CATEGORY_META: dict[Modality, CategoryMeta] = {
         'are both in the model id because both change the rate, and not in the same direction: '
         'receiving on toll-free costs more than dialling out, while local is the other way round. '
         'Rates are per country; the id carries the country.',
+    ),
+    'decision': CategoryMeta(
+        title='Decision model pricing',
+        tab='Decisions',
+        icon='git-branch',
+        unit='Priced from `input_mtok`, US dollars per 1,000,000 input tokens. Output is published at '
+        'zero, because a decision model answers with a choice rather than a reply.',
+        note='A decision model reads the conversation and decides what happens next (whether the user '
+        'finished their turn, which tool or step to take) instead of writing the answer, which an '
+        '[LLM](/llm/all-models) does. They are sold through LiveKit Inference today; see '
+        '[LiveKit decisions](https://docs.livekit.io/agents/logic/decisions/).',
     ),
     'vad': CategoryMeta(
         title='Voice activity detection pricing',
@@ -912,6 +934,7 @@ def render_comparison(category: Modality, rows: list[ComparisonRow]) -> str:
         's2s': '$ / Mtok',
         'agent': '$ / min',
         'telephony': '$ / min',
+        'decision': 'input $ / Mtok',
     }[category]
     headers = ['Model', 'Name', f'Direct ({unit})', f'LiveKit ({unit})', f'Scale ({unit})', 'vs direct']
     body = [

@@ -19,7 +19,7 @@ models:
     match:
       equals: cartesia/ink-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -33,7 +33,7 @@ models:
     match:
       equals: cartesia/ink-whisper
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -42,28 +42,12 @@ models:
       six decimals for USD/1000 seconds.
     prices:
       input_audio_kseconds: 0.038333
-  - id: cartesia/sonic-2
-    name: Sonic 2
-    match:
-      equals: cartesia/sonic-2
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-10-20. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_kchars: 0.0375
   - id: cartesia/sonic-3
     name: Sonic 3
     match:
       equals: cartesia/sonic-3
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -72,28 +56,12 @@ models:
       characters.
     prices:
       input_kchars: 0.0375
-  - id: cartesia/sonic-3-2025-10-27
-    name: Sonic 3 (2025-10-27)
-    match:
-      equals: cartesia/sonic-3-2025-10-27
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-10-20. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_kchars: 0.0375
   - id: cartesia/sonic-3-2026-01-12
     name: Sonic 3 (2026-01-12)
     match:
       equals: cartesia/sonic-3-2026-01-12
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -107,7 +75,7 @@ models:
     match:
       equals: cartesia/sonic-3-latest
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -121,7 +89,7 @@ models:
     match:
       equals: cartesia/sonic-3.5
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -135,7 +103,7 @@ models:
     match:
       equals: cartesia/sonic-3.5-2026-05-04
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -149,7 +117,7 @@ models:
     match:
       equals: cartesia/sonic-3.6
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -163,7 +131,7 @@ models:
     match:
       equals: cartesia/sonic-3.6-2026-08-27
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -177,7 +145,7 @@ models:
     match:
       equals: cartesia/sonic-latest
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -191,7 +159,7 @@ models:
     match:
       equals: cartesia/sonic-preview
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -200,28 +168,12 @@ models:
       characters.
     prices:
       input_kchars: 0.0375
-  - id: cartesia/sonic-turbo
-    name: Sonic Turbo
-    match:
-      equals: cartesia/sonic-turbo
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-10-20. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_kchars: 0.0375
   - id: deepgram/aura-2
     name: Aura-2
     match:
       equals: deepgram/aura-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -241,7 +193,7 @@ models:
         - equals: deepgram/flux-general:en
         - equals: flux-general:en
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -258,7 +210,7 @@ models:
         - equals: deepgram/flux-general:multi
         - equals: flux-general:multi
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -272,7 +224,7 @@ models:
     match:
       equals: deepgram/flux-tts
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -286,7 +238,7 @@ models:
     match:
       equals: deepgram/nova-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -300,7 +252,7 @@ models:
     match:
       equals: deepgram/nova-2-conversationalai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -314,7 +266,7 @@ models:
     match:
       equals: deepgram/nova-2-medical
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -328,7 +280,7 @@ models:
     match:
       equals: deepgram/nova-2-phonecall
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -342,7 +294,7 @@ models:
     match:
       equals: deepgram/nova-3
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -356,7 +308,7 @@ models:
     match:
       equals: deepgram/nova-3-medical
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -370,7 +322,7 @@ models:
     match:
       equals: deepgram/nova-3-multi
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -384,7 +336,7 @@ models:
     match:
       equals: deepgram/nova-3-pharma
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -398,14 +350,16 @@ models:
     match:
       equals: gradium/default
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then
-      regular rates resume.
+      Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000
+      characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until
+      2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion
+      from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its
+      promotional rate.
     prices:
       - prices:
           input_kchars: 0.036
@@ -417,40 +371,41 @@ models:
           start_timestamp: '2026-10-08T07:00:00+00:00'
         prices:
           input_kchars: 0.036
-  - id: inworld/inworld-tts-1.5-max
-    name: Realtime TTS 1.5 Max
+  - id: gradium/gradium-tts-beta
+    name: Gradium TTS Beta
     match:
-      equals: inworld/inworld-tts-1.5-max
+      equals: gradium/gradium-tts-beta
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000
-      characters.
+      Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000
+      characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until
+      2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.
     prices:
-      input_kchars: 0.02
-  - id: inworld/inworld-tts-1.5-mini
-    name: Realtime TTS 1.5 Mini
+      input_kchars: 0.036
+  - id: inworld/inworld-stt-1
+    name: Inworld STT 1
     match:
-      equals: inworld/inworld-tts-1.5-mini
+      equals: inworld/inworld-stt-1
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000
-      characters.
+      Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round
+      to six decimals for USD/1000 seconds.
     prices:
-      input_kchars: 0.008
+      input_audio_kseconds: 0.027783
   - id: inworld/inworld-tts-2
     name: Realtime TTS 2.0
     match:
       equals: inworld/inworld-tts-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -464,7 +419,7 @@ models:
     match:
       equals: inworld/inworld-tts-2-flash
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -473,71 +428,19 @@ models:
       characters.
     prices:
       input_kchars: 0.009
-  - id: rime/mist
-    name: Mist
-    match:
-      equals: rime/mist
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume. LiveKit schedules retirement for 2026-10-01. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      - prices:
-          input_kchars: 0.02
-      - constraint:
-          start_timestamp: '2026-09-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0
-      - constraint:
-          start_timestamp: '2026-10-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0.02
-  - id: rime/mistv2
-    name: Mist v2
-    match:
-      equals: rime/mistv2
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume. LiveKit schedules retirement for 2026-10-01. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      - prices:
-          input_kchars: 0.02
-      - constraint:
-          start_timestamp: '2026-09-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0
-      - constraint:
-          start_timestamp: '2026-10-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0.02
   - id: rime/mistv3
     name: Mist v3
     match:
       equals: rime/mistv3
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume.
+      Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000
+      characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in
+      that window is priced at its promotional rate.
     prices:
       - prices:
           input_kchars: 0.02

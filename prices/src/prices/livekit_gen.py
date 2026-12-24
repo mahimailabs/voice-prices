@@ -45,6 +45,12 @@ LLM_METRIC_FIELD = {
     'cache_write_tokens': 'cache_write_mtok',
 }
 
+# Metrics LiveKit publishes that this catalog has no field for. They are left out of the price
+# block (never folded into another rate) and named in the model's price_comments instead.
+UNMODELLED_LLM_METRICS = {
+    'cache_write_extended_tokens': 'extended-retention cache writes',
+}
+
 # Render order for the priced fields; only the ones a model actually sets are emitted.
 _PRICE_FIELD_ORDER = (
     'input_mtok',
@@ -89,7 +95,13 @@ def scale_differs(entry: dict[str, Any]) -> bool:
     rates = cast('list[dict[str, Any]]', entry['rates'])
     if entry.get('promotion'):
         rates = [*rates, *entry['promotion']['regular_rates']]
+    for window in cast('list[dict[str, Any]]', entry.get('past_promotions', [])):
+        rates = [*rates, *window['rates']]
     return any(Decimal(str(r['build'])) != Decimal(str(r['scale'])) for r in rates)
+
+
+def _timestamp(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace('Z', '+00:00'))
 
 
 def _model_prices(entry: dict[str, Any], modality: str, tier: str) -> dict[str, Decimal]:
@@ -111,6 +123,8 @@ def _model_prices(entry: dict[str, Any], modality: str, tier: str) -> dict[str, 
     prices: dict[str, Decimal] = {}
     for rate in rates:
         metric = str(rate['metric'])
+        if metric in UNMODELLED_LLM_METRICS:
+            continue
         field = LLM_METRIC_FIELD.get(metric)
         if field is None:
             raise ValueError(
@@ -125,7 +139,7 @@ def _build_models(
     inference: dict[str, Any], tier: str, *, only_scale_differs: bool, checked_date: date
 ) -> list[dict[str, Any]]:
     models: list[dict[str, Any]] = []
-    for modality in ('stt', 'tts', 'llm'):
+    for modality in ('stt', 'tts', 'llm', 'decision'):
         for entry in cast('list[dict[str, Any]]', inference.get(modality, [])):
             # The pricing feed also flags models that are still callable until a future
             # retirement. Annotate retirement_date from LiveKit's model availability docs.
@@ -160,30 +174,45 @@ def _build_models(
             )
             if entry.get('price_comments'):
                 models[-1]['price_comments'] = entry['price_comments']
-            if entry.get('promotion'):
-                promotion = entry['promotion']
-                regular = _model_prices({**entry, 'rates': promotion['regular_rates']}, modality, tier)
-                models[-1]['prices'] = [
-                    {'prices': regular},
-                    {
-                        'constraint': {
-                            'start_timestamp': datetime.fromisoformat(promotion['starts_at'].replace('Z', '+00:00'))
-                        },
-                        'prices': prices,
-                    },
-                    {
-                        'constraint': {
-                            'start_timestamp': datetime.fromisoformat(promotion['ends_at'].replace('Z', '+00:00'))
-                        },
-                        'prices': regular,
-                    },
-                ]
+            unmodelled = [
+                f'{UNMODELLED_LLM_METRICS[str(r["metric"])]} (${r[tier]}/1M tokens)'
+                for r in cast('list[dict[str, Any]]', entry['rates'])
+                if str(r['metric']) in UNMODELLED_LLM_METRICS
+            ]
+            if unmodelled:
+                models[-1]['price_comments'] = (
+                    models[-1].get('price_comments', '') + ' Not priced here: ' + ', '.join(unmodelled) + '.'
+                ).strip()
+            promotion = entry.get('promotion')
+            # Each promotion window, past or live, prices usage inside it at its promotional rate;
+            # outside every window the regular rate applies.
+            windows = [
+                (
+                    window['starts_at'],
+                    window['ends_at'],
+                    _model_prices({**entry, 'rates': window['rates']}, modality, tier),
+                )
+                for window in cast('list[dict[str, Any]]', entry.get('past_promotions', []))
+            ]
+            if promotion:
+                windows.append((promotion['starts_at'], promotion['ends_at'], prices))
+            if windows:
+                regular = (
+                    _model_prices({**entry, 'rates': promotion['regular_rates']}, modality, tier)
+                    if promotion
+                    else prices
+                )
+                schedule: list[dict[str, Any]] = [{'prices': regular}]
+                for starts_at, ends_at, promo_prices in sorted(windows, key=lambda w: w[0]):
+                    schedule.append({'constraint': {'start_timestamp': _timestamp(starts_at)}, 'prices': promo_prices})
+                    schedule.append({'constraint': {'start_timestamp': _timestamp(ends_at)}, 'prices': regular})
+                models[-1]['prices'] = schedule
             elif prices and all(rate == 0 for rate in prices.values()):
                 models[-1]['free'] = True
             if entry.get('is_deprecated'):
                 models[-1]['deprecated'] = True
                 models[-1]['price_comments'] = (
-                    (entry.get('price_comments', '') + ' ' if entry.get('price_comments') else '')
+                    (models[-1]['price_comments'] + ' ' if models[-1].get('price_comments') else '')
                     + f'LiveKit schedules retirement for {retirement_date}. '
                     'Source: https://docs.livekit.io/agents/models/inference/#models'
                 )

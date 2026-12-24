@@ -19,14 +19,12 @@ price_comments: >-
   models and LiveKit Cloud platform per-minute rates are out of scope. Source: LiveKit pricing
   page structured data; regenerate with make livekit-get.
 models:
-  - id: assemblyai/universal-3-5-pro
-    name: Universal-3.5 Pro Streaming
+  - id: assemblyai/assemblyai-stt-3-7-realtime-agent
+    name: STT 3.7 Realtime Agent
     match:
-      or:
-        - equals: assemblyai/universal-3-5-pro
-        - equals: universal-3-5-pro
+      equals: assemblyai/assemblyai-stt-3-7-realtime-agent
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -35,12 +33,58 @@ models:
       to six decimals for USD/1000 seconds.
     prices:
       input_audio_kseconds: 0.125
+  - id: assemblyai/assemblyai-tts-1
+    name: AssemblyAI TTS 1
+    match:
+      equals: assemblyai/assemblyai-tts-1
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000
+      characters.
+    prices:
+      input_kchars: 0.015
+  - id: assemblyai/assemblyai-tts-1-1
+    name: AssemblyAI TTS 1.1
+    match:
+      equals: assemblyai/assemblyai-tts-1-1
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000
+      characters.
+    prices:
+      input_kchars: 0.015
+  - id: assemblyai/universal-3-5-pro
+    name: Universal-3.5 Pro Streaming
+    match:
+      or:
+        - equals: assemblyai/universal-3-5-pro
+        - equals: universal-3-5-pro
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    deprecated: true
+    price_comments: >-
+      Published Build/Ship $0.0075/minute and Scale $0.0075/minute. Multiply by 1000/60 and round
+      to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source:
+      https://docs.livekit.io/agents/models/inference/#models
+    prices:
+      input_audio_kseconds: 0.125
   - id: assemblyai/universal-3-6-pro
     name: Universal-3.6 Pro Streaming
     match:
       equals: assemblyai/universal-3-6-pro
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -54,13 +98,15 @@ models:
     match:
       equals: assemblyai/universal-streaming
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round
-      to six decimals for USD/1000 seconds.
+      to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_audio_kseconds: 0.041667
   - id: assemblyai/universal-streaming-multilingual
@@ -68,13 +114,15 @@ models:
     match:
       equals: assemblyai/universal-streaming-multilingual
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       Published Build/Ship $0.0025/minute and Scale $0.0025/minute. Multiply by 1000/60 and round
-      to six decimals for USD/1000 seconds.
+      to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2027-02-01. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_audio_kseconds: 0.041667
   - id: cartesia/ink-2
@@ -82,7 +130,7 @@ models:
     match:
       equals: cartesia/ink-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -96,7 +144,7 @@ models:
     match:
       equals: cartesia/ink-whisper
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -105,28 +153,12 @@ models:
       six decimals for USD/1000 seconds.
     prices:
       input_audio_kseconds: 0.05
-  - id: cartesia/sonic-2
-    name: Sonic 2
-    match:
-      equals: cartesia/sonic-2
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-10-20. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_kchars: 0.05
   - id: cartesia/sonic-3
     name: Sonic 3
     match:
       equals: cartesia/sonic-3
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -135,28 +167,12 @@ models:
       characters.
     prices:
       input_kchars: 0.05
-  - id: cartesia/sonic-3-2025-10-27
-    name: Sonic 3 (2025-10-27)
-    match:
-      equals: cartesia/sonic-3-2025-10-27
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-10-20. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_kchars: 0.05
   - id: cartesia/sonic-3-2026-01-12
     name: Sonic 3 (2026-01-12)
     match:
       equals: cartesia/sonic-3-2026-01-12
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -170,7 +186,7 @@ models:
     match:
       equals: cartesia/sonic-3-latest
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -184,7 +200,7 @@ models:
     match:
       equals: cartesia/sonic-3.5
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -198,7 +214,7 @@ models:
     match:
       equals: cartesia/sonic-3.5-2026-05-04
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -212,7 +228,7 @@ models:
     match:
       equals: cartesia/sonic-3.6
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -226,7 +242,7 @@ models:
     match:
       equals: cartesia/sonic-3.6-2026-08-27
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -240,7 +256,7 @@ models:
     match:
       equals: cartesia/sonic-latest
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -254,7 +270,7 @@ models:
     match:
       equals: cartesia/sonic-preview
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -263,28 +279,12 @@ models:
       characters.
     prices:
       input_kchars: 0.05
-  - id: cartesia/sonic-turbo
-    name: Sonic Turbo
-    match:
-      equals: cartesia/sonic-turbo
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $50 and Scale $37.50 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-10-20. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_kchars: 0.05
   - id: deepgram/aura-2
     name: Aura-2
     match:
       equals: deepgram/aura-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -304,7 +304,7 @@ models:
         - equals: deepgram/flux-general:en
         - equals: flux-general:en
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -321,7 +321,7 @@ models:
         - equals: deepgram/flux-general:multi
         - equals: flux-general:multi
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -335,7 +335,7 @@ models:
     match:
       equals: deepgram/flux-tts
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -349,7 +349,7 @@ models:
     match:
       equals: deepgram/nova-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -363,7 +363,7 @@ models:
     match:
       equals: deepgram/nova-2-conversationalai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -377,7 +377,7 @@ models:
     match:
       equals: deepgram/nova-2-medical
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -391,7 +391,7 @@ models:
     match:
       equals: deepgram/nova-2-phonecall
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -405,7 +405,7 @@ models:
     match:
       equals: deepgram/nova-3
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -419,7 +419,7 @@ models:
     match:
       equals: deepgram/nova-3-medical
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -433,7 +433,7 @@ models:
     match:
       equals: deepgram/nova-3-multi
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -447,7 +447,7 @@ models:
     match:
       equals: deepgram/nova-3-pharma
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -456,35 +456,14 @@ models:
       to six decimals for USD/1000 seconds.
     prices:
       input_audio_kseconds: 0.08
-  - id: deepseek-ai/deepseek-v4-pro
-    name: DeepSeek-V4 Pro (Baseten)
+  - id: deepseek-ai/deepseek-v4.1-flash-1017
+    name: DeepSeek-V4.1 Flash 1017 (Baseten)
     match:
       or:
-        - equals: deepseek-ai/deepseek-v4-pro
-        - equals: deepseek-ai/deepseek-v4-pro@baseten
+        - equals: deepseek-ai/deepseek-v4.1-flash-1017
+        - equals: deepseek-ai/deepseek-v4.1-flash-1017@baseten
     collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing. LiveKit schedules retirement for
-      2026-09-26. Source: https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_mtok: 1.74
-      output_mtok: 3.48
-      cache_read_mtok: 0.15
-  - id: deepseek-ai/deepseek-v4.1-flash
-    name: DeepSeek-V4.1 Flash (Baseten)
-    match:
-      or:
-        - equals: deepseek-ai/deepseek-v4.1-flash
-        - equals: deepseek-ai/deepseek-v4.1-flash@baseten
-    collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -495,7 +474,21 @@ models:
     prices:
       input_mtok: 0.3
       output_mtok: 1.2
-      cache_read_mtok: 0.03
+      cache_read_mtok: 0.007
+  - id: fishaudio/drama-3
+    name: Drama 3
+    match:
+      equals: fishaudio/drama-3
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000
+      characters.
+    prices:
+      input_kchars: 0.05
   - id: fishaudio/s2-pro
     name: S2 Pro
     match:
@@ -503,7 +496,7 @@ models:
         - equals: fishaudio/s2-pro
         - equals: s2-pro
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -519,7 +512,7 @@ models:
         - equals: fishaudio/s2.1-pro
         - equals: s2.1-pro
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -528,88 +521,44 @@ models:
       characters.
     prices:
       input_kchars: 0.015
-  - id: fishaudio/s2.1-pro-free
-    name: S2.1 Pro Free
+  - id: fishaudio/s3-pro
+    name: S3 Pro
     match:
-      or:
-        - equals: fishaudio/s2.1-pro-free
-        - equals: s2.1-pro-free
+      equals: fishaudio/s3-pro
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
-    deprecated: true
-    free: true
     price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. LiveKit schedules retirement for 2026-09-25. Source:
-      https://docs.livekit.io/agents/models/inference/#models
+      Published Build/Ship $15 and Scale $15 per million characters. Divide by 1000 for USD/1000
+      characters.
     prices:
-      input_kchars: 0
-  - id: google/gemini-2.5-flash
-    name: Gemini 2.5 Flash (Google)
+      input_kchars: 0.015
+  - id: fishaudio/transcribe-stream-2
+    name: Fish Audio Transcribe Stream 2
     match:
-      or:
-        - equals: google/gemini-2.5-flash
-        - equals: google/gemini-2.5-flash@google
+      equals: fishaudio/transcribe-stream-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
-    deprecated: true
     price_comments: >-
-      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing. LiveKit schedules retirement for
-      2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models
+      Published Build/Ship $0.002/minute and Scale $0.002/minute. Multiply by 1000/60 and round to
+      six decimals for USD/1000 seconds. Discounted promotion from 2026-12-14T00:00:00Z until
+      2027-01-01T08:00:00Z, then regular rates resume.
     prices:
-      input_mtok: 0.3
-      output_mtok: 2.5
-      cache_read_mtok: 0.03
-  - id: google/gemini-2.5-flash-lite
-    name: Gemini 2.5 Flash-Lite (Google)
-    match:
-      or:
-        - equals: google/gemini-2.5-flash-lite
-        - equals: google/gemini-2.5-flash-lite@google
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing. LiveKit schedules retirement for
-      2026-10-20. Source: https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_mtok: 0.1
-      output_mtok: 0.4
-      cache_read_mtok: 0.01
-  - id: google/gemini-2.5-pro
-    name: Gemini 2.5 Pro (Google)
-    match:
-      or:
-        - equals: google/gemini-2.5-pro
-        - equals: google/gemini-2.5-pro@google
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing. LiveKit schedules retirement for
-      2026-10-10. Source: https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      input_mtok: 2.5
-      output_mtok: 15
-      cache_read_mtok: 0.25
+      - prices:
+          input_audio_kseconds: 0.072222
+      - constraint:
+          start_timestamp: '2026-12-14T00:00:00+00:00'
+        prices:
+          input_audio_kseconds: 0.033333
+      - constraint:
+          start_timestamp: '2027-01-01T08:00:00+00:00'
+        prices:
+          input_audio_kseconds: 0.072222
   - id: google/gemini-3-flash-preview
     name: Gemini 3 Flash (Google)
     match:
@@ -620,7 +569,7 @@ models:
         - equals: gemini-3-flash-preview
         - equals: google/gemini-3-flash-preview@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -639,7 +588,7 @@ models:
         - equals: google/gemini-3.1-flash-lite
         - equals: google/gemini-3.1-flash-lite@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -661,7 +610,7 @@ models:
         - equals: gemini-3.1-pro-preview
         - equals: google/gemini-3.1-pro-preview@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -670,9 +619,9 @@ models:
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
       qualified selector for provider-specific billing.
     prices:
-      input_mtok: 4
-      output_mtok: 18
-      cache_read_mtok: 0.4
+      input_mtok: 2
+      output_mtok: 12
+      cache_read_mtok: 0.2
   - id: google/gemini-3.5-flash
     name: Gemini 3.5 Flash (Google)
     match:
@@ -680,7 +629,7 @@ models:
         - equals: google/gemini-3.5-flash
         - equals: google/gemini-3.5-flash@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -699,7 +648,7 @@ models:
         - equals: google/gemini-3.5-flash-lite
         - equals: google/gemini-3.5-flash-lite@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -716,7 +665,7 @@ models:
     match:
       equals: google/gemini-3.5-transcribe-live
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -725,25 +674,6 @@ models:
       to six decimals for USD/1000 seconds.
     prices:
       input_audio_kseconds: 0.158333
-  - id: google/gemini-3.6-flash
-    name: Gemini 3.6 Flash (Google)
-    match:
-      or:
-        - equals: google/gemini-3.6-flash
-        - equals: google/gemini-3.6-flash@google
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    price_comments: >-
-      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
-    prices:
-      input_mtok: 1.5
-      output_mtok: 7.5
-      cache_read_mtok: 0.15
   - id: google/gemini-3.7-flash
     name: Gemini 3.7 Flash (Google)
     match:
@@ -751,14 +681,16 @@ models:
         - equals: google/gemini-3.7-flash
         - equals: google/gemini-3.7-flash@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-01-28. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.75
       output_mtok: 3.75
@@ -770,7 +702,7 @@ models:
         - equals: google/gemini-3.8-flash
         - equals: google/gemini-3.8-flash@google
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -782,6 +714,141 @@ models:
       input_mtok: 0.75
       output_mtok: 3.75
       cache_read_mtok: 0.075
+  - id: google/gemini-3.8-flash-lite-tts
+    name: Gemini 3.8 Flash-Lite TTS
+    match:
+      equals: google/gemini-3.8-flash-lite-tts
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $16 and Scale $16 per million characters. Divide by 1000 for USD/1000
+      characters.
+    prices:
+      input_kchars: 0.016
+  - id: google/gemini-3.8-flash-tts
+    name: Gemini 3.8 Flash TTS
+    match:
+      equals: google/gemini-3.8-flash-tts
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $24 and Scale $24 per million characters. Divide by 1000 for USD/1000
+      characters.
+    prices:
+      input_kchars: 0.024
+  - id: google/gemini-4-carbon
+    name: Gemini 4 Carbon (Google)
+    match:
+      or:
+        - equals: google/gemini-4-carbon
+        - equals: google/gemini-4-carbon@google
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 4
+      output_mtok: 20
+      cache_read_mtok: 0.2
+  - id: google/gemini-4-hydrogen
+    name: Gemini 4 Hydrogen (Google)
+    match:
+      or:
+        - equals: google/gemini-4-hydrogen
+        - equals: google/gemini-4-hydrogen@google
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 1.5
+      output_mtok: 7.5
+      cache_read_mtok: 0.075
+  - id: google/gemini-4-neon
+    name: Gemini 4 Neon (Google)
+    match:
+      or:
+        - equals: google/gemini-4-neon
+        - equals: google/gemini-4-neon@google
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 3
+      output_mtok: 15
+      cache_read_mtok: 0.15
+  - id: google/gemini-decision-2
+    name: Gemini Decision 2
+    match:
+      or:
+        - equals: google/gemini-decision-2
+        - equals: google/gemini-decision-2@google
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit decision model, served by google as gemini-decision-2. Billed by input tokens;
+      LiveKit publishes a zero output rate.
+    prices:
+      input_mtok: 0.1
+      output_mtok: 0
+  - id: google/gemini-helium
+    name: Gemini Helium (Google)
+    match:
+      or:
+        - equals: google/gemini-helium
+        - equals: google/gemini-helium@google
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: google. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 1.5
+      output_mtok: 7.5
+      cache_read_mtok: 0.075
+  - id: google/gemini-transcribe-live-1
+    name: Gemini Transcribe Live 1
+    match:
+      equals: google/gemini-transcribe-live-1
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $0.0064/minute and Scale $0.0064/minute. Multiply by 1000/60 and round
+      to six decimals for USD/1000 seconds.
+    prices:
+      input_audio_kseconds: 0.106667
   - id: google/gemma-4-31b-it
     name: Gemma 4 31B (LiveKit)
     match:
@@ -789,7 +856,7 @@ models:
         - equals: google/gemma-4-31b-it
         - equals: google/gemma-4-31b-it@livekit
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -806,14 +873,16 @@ models:
     match:
       equals: gradium/default
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z, then
-      regular rates resume.
+      Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000
+      characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until
+      2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept. Past promotion
+      from 2026-09-09T07:00:00Z until 2026-10-08T07:00:00Z; usage in that window is priced at its
+      promotional rate.
     prices:
       - prices:
           input_kchars: 0.048
@@ -825,40 +894,41 @@ models:
           start_timestamp: '2026-10-08T07:00:00+00:00'
         prices:
           input_kchars: 0.048
-  - id: inworld/inworld-tts-1.5-max
-    name: Realtime TTS 1.5 Max
+  - id: gradium/gradium-tts-beta
+    name: Gradium TTS Beta
     match:
-      equals: inworld/inworld-tts-1.5-max
+      equals: gradium/gradium-tts-beta
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $35 and Scale $20 per million characters. Divide by 1000 for USD/1000
-      characters.
+      Published Build/Ship $48 and Scale $36 per million characters. Divide by 1000 for USD/1000
+      characters. LiveKit announces a promotion from 2027-01-01T08:00:00Z until
+      2027-02-01T08:00:00Z without publishing its rate; the regular rate is kept.
     prices:
-      input_kchars: 0.035
-  - id: inworld/inworld-tts-1.5-mini
-    name: Realtime TTS 1.5 Mini
+      input_kchars: 0.048
+  - id: inworld/inworld-stt-1
+    name: Inworld STT 1
     match:
-      equals: inworld/inworld-tts-1.5-mini
+      equals: inworld/inworld-stt-1
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $15 and Scale $8 per million characters. Divide by 1000 for USD/1000
-      characters.
+      Published Build/Ship $0.0025/minute and Scale $0.001667/minute. Multiply by 1000/60 and round
+      to six decimals for USD/1000 seconds.
     prices:
-      input_kchars: 0.015
+      input_audio_kseconds: 0.041667
   - id: inworld/inworld-tts-2
     name: Realtime TTS 2.0
     match:
       equals: inworld/inworld-tts-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -872,7 +942,7 @@ models:
     match:
       equals: inworld/inworld-tts-2-flash
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -881,24 +951,138 @@ models:
       characters.
     prices:
       input_kchars: 0.015
+  - id: meta/muse-ember-1.1
+    name: Muse Ember 1.1 (Meta)
+    match:
+      or:
+        - equals: meta/muse-ember-1.1
+        - equals: meta/muse-ember-1.1@meta
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 0.07
+      output_mtok: 0.35
+      cache_read_mtok: 0.002
+  - id: meta/muse-spark-1.3
+    name: Muse Spark 1.3 (Meta)
+    match:
+      or:
+        - equals: meta/muse-spark-1.3
+        - equals: meta/muse-spark-1.3@meta
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 1.25
+      output_mtok: 4.25
+      cache_read_mtok: 0.15
+  - id: meta/muse-voice-transcribe-1.0
+    name: Muse Voice Transcribe 1.0
+    match:
+      equals: meta/muse-voice-transcribe-1.0
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $0.003/minute and Scale $0.003/minute. Multiply by 1000/60 and round to
+      six decimals for USD/1000 seconds.
+    prices:
+      input_audio_kseconds: 0.05
+  - id: meta/muse-wonder-1.0
+    name: Muse Wonder 1.0 (Meta)
+    match:
+      or:
+        - equals: meta/muse-wonder-1.0
+        - equals: meta/muse-wonder-1.0@meta
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: meta. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 4
+      output_mtok: 20
+      cache_read_mtok: 0.2
+  - id: microsoft/decision-1
+    name: Microsoft Decision 1.1
+    match:
+      or:
+        - equals: microsoft/decision-1
+        - equals: microsoft/decision-1@azure
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit decision model, served by azure as decision-1-datazone. Billed by input tokens;
+      LiveKit publishes a zero output rate.
+    prices:
+      input_mtok: 0.042
+      output_mtok: 0
+  - id: microsoft/mai-transcribe-2-streaming
+    name: MAI-Transcribe-2
+    match:
+      equals: microsoft/mai-transcribe-2-streaming
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $0.009/minute and Scale $0.009/minute. Multiply by 1000/60 and round to
+      six decimals for USD/1000 seconds.
+    prices:
+      input_audio_kseconds: 0.15
+  - id: microsoft/mai-voice-2
+    name: MAI-Voice-2
+    match:
+      equals: microsoft/mai-voice-2
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $22 and Scale $22 per million characters. Divide by 1000 for USD/1000
+      characters.
+    prices:
+      input_kchars: 0.022
   - id: moonshotai/kimi-k2.6
-    name: Kimi K2.6 (Baseten)
+    name: Kimi K2.6 (Vercel)
     match:
       or:
         - equals: moonshotai/kimi-k2.6
         - equals: kimi-k2.6
-        - equals: moonshotai/kimi-k2.6@baseten
+        - equals: moonshotai/kimi-k2.6@vercel
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
-    deprecated: true
     price_comments: >-
-      LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not
+      LiveKit serving provider: vercel. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing. LiveKit schedules retirement for
-      2026-09-26. Source: https://docs.livekit.io/agents/models/inference/#models
+      qualified selector for provider-specific billing.
     prices:
       input_mtok: 0.95
       output_mtok: 4
@@ -909,7 +1093,7 @@ models:
         - equals: openai/chat-latest
         - equals: openai/chat-latest@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -926,7 +1110,7 @@ models:
     match:
       equals: openai/chat-latest@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -945,14 +1129,16 @@ models:
         - equals: openai/gpt-4.1
         - equals: openai/gpt-4.1@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 2
       output_mtok: 8
@@ -964,14 +1150,16 @@ models:
         - equals: openai/gpt-4.1-mini
         - equals: openai/gpt-4.1-mini@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.4
       output_mtok: 1.6
@@ -981,14 +1169,16 @@ models:
     match:
       equals: openai/gpt-4.1-mini@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.4
       output_mtok: 1.6
@@ -1000,14 +1190,16 @@ models:
         - equals: openai/gpt-4.1-nano
         - equals: openai/gpt-4.1-nano@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.1
       output_mtok: 0.4
@@ -1017,7 +1209,7 @@ models:
     match:
       equals: openai/gpt-4.1-nano@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1026,7 +1218,7 @@ models:
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
       qualified selector for provider-specific billing. LiveKit schedules retirement for
-      2026-10-23. Source: https://docs.livekit.io/agents/models/inference/#models
+      2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.1
       output_mtok: 0.4
@@ -1036,14 +1228,16 @@ models:
     match:
       equals: openai/gpt-4.1@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 2
       output_mtok: 8
@@ -1055,14 +1249,16 @@ models:
         - equals: openai/gpt-4o
         - equals: openai/gpt-4o@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 2.5
       output_mtok: 10
@@ -1074,14 +1270,16 @@ models:
         - equals: openai/gpt-4o-mini
         - equals: openai/gpt-4o-mini@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-14. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
@@ -1091,14 +1289,16 @@ models:
     match:
       equals: openai/gpt-4o-mini@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.15
       output_mtok: 0.6
@@ -1108,14 +1308,16 @@ models:
     match:
       equals: openai/gpt-4o@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-01-14. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 2.5
       output_mtok: 10
@@ -1127,14 +1329,16 @@ models:
         - equals: openai/gpt-5
         - equals: openai/gpt-5@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-02-09. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 1.25
       output_mtok: 10
@@ -1146,35 +1350,20 @@ models:
         - equals: openai/gpt-5-mini
         - equals: openai/gpt-5-mini@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-07-13. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.25
       output_mtok: 2
       cache_read_mtok: 0.03
-  - id: openai/gpt-5-mini@openai
-    name: GPT-5 mini (OpenAI)
-    match:
-      equals: openai/gpt-5-mini@openai
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    price_comments: >-
-      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
-    prices:
-      input_mtok: 0.25
-      output_mtok: 2
-      cache_read_mtok: 0.025
   - id: openai/gpt-5-nano
     name: GPT-5 nano (Azure)
     match:
@@ -1182,35 +1371,20 @@ models:
         - equals: openai/gpt-5-nano
         - equals: openai/gpt-5-nano@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-02-09. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.05
       output_mtok: 0.4
       cache_read_mtok: 0.01
-  - id: openai/gpt-5-nano@openai
-    name: GPT-5 nano (OpenAI)
-    match:
-      equals: openai/gpt-5-nano@openai
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    price_comments: >-
-      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
-    prices:
-      input_mtok: 0.05
-      output_mtok: 0.4
-      cache_read_mtok: 0.005
   - id: openai/gpt-5.1
     name: GPT-5.1 (Azure)
     match:
@@ -1218,14 +1392,16 @@ models:
         - equals: openai/gpt-5.1
         - equals: openai/gpt-5.1@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source:
+      https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 1.25
       output_mtok: 10
@@ -1235,14 +1411,16 @@ models:
     match:
       equals: openai/gpt-5.1@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 1.25
       output_mtok: 10
@@ -1254,7 +1432,7 @@ models:
         - equals: openai/gpt-5.2
         - equals: openai/gpt-5.2@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1271,7 +1449,7 @@ models:
     match:
       equals: openai/gpt-5.2@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1290,7 +1468,7 @@ models:
         - equals: openai/gpt-5.4
         - equals: openai/gpt-5.4@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1299,17 +1477,34 @@ models:
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
       selector for provider-specific billing.
     prices:
-      input_mtok: 5
-      output_mtok: 22.5
-      cache_read_mtok: 0.5
+      input_mtok: 2.5
+      output_mtok: 15
+      cache_read_mtok: 0.25
   - id: openai/gpt-5.4-mini
-    name: GPT-5.4 mini (OpenAI)
+    name: GPT-5.4 mini (Azure)
     match:
       or:
         - equals: openai/gpt-5.4-mini
-        - equals: openai/gpt-5.4-mini@openai
+        - equals: openai/gpt-5.4-mini@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 0.75
+      output_mtok: 4.5
+      cache_read_mtok: 0.075
+  - id: openai/gpt-5.4-mini@openai
+    name: GPT-5.4 mini (OpenAI)
+    match:
+      equals: openai/gpt-5.4-mini@openai
+    collapse: false
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1322,20 +1517,41 @@ models:
       output_mtok: 4.5
       cache_read_mtok: 0.075
   - id: openai/gpt-5.4-nano
-    name: GPT-5.4 nano (OpenAI)
+    name: GPT-5.4 nano (Azure)
     match:
       or:
         - equals: openai/gpt-5.4-nano
-        - equals: openai/gpt-5.4-nano@openai
+        - equals: openai/gpt-5.4-nano@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
+    deprecated: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing. LiveKit schedules retirement for 2027-04-01. Source:
+      https://docs.livekit.io/agents/models/inference/#models
+    prices:
+      input_mtok: 0.2
+      output_mtok: 1.25
+      cache_read_mtok: 0.02
+  - id: openai/gpt-5.4-nano@openai
+    name: GPT-5.4 nano (OpenAI)
+    match:
+      equals: openai/gpt-5.4-nano@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    deprecated: true
     price_comments: >-
       LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
+      qualified selector for provider-specific billing. LiveKit schedules retirement for
+      2027-04-01. Source: https://docs.livekit.io/agents/models/inference/#models
     prices:
       input_mtok: 0.2
       output_mtok: 1.25
@@ -1345,7 +1561,43 @@ models:
     match:
       equals: openai/gpt-5.4@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 2.5
+      output_mtok: 15
+      cache_read_mtok: 0.25
+  - id: openai/gpt-5.5
+    name: GPT-5.5 (Azure)
+    match:
+      or:
+        - equals: openai/gpt-5.5
+        - equals: openai/gpt-5.5@azure
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 5
+      output_mtok: 30
+      cache_read_mtok: 0.5
+  - id: openai/gpt-5.5@openai
+    name: GPT-5.5 (OpenAI)
+    match:
+      equals: openai/gpt-5.5@openai
+    collapse: false
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1355,44 +1607,8 @@ models:
       qualified selector for provider-specific billing.
     prices:
       input_mtok: 5
-      output_mtok: 22.5
+      output_mtok: 30
       cache_read_mtok: 0.5
-  - id: openai/gpt-5.5
-    name: GPT-5.5 (Azure)
-    match:
-      or:
-        - equals: openai/gpt-5.5
-        - equals: openai/gpt-5.5@azure
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    price_comments: >-
-      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
-      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
-      selector for provider-specific billing.
-    prices:
-      input_mtok: 10
-      output_mtok: 45
-      cache_read_mtok: 1
-  - id: openai/gpt-5.5@openai
-    name: GPT-5.5 (OpenAI)
-    match:
-      equals: openai/gpt-5.5@openai
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    price_comments: >-
-      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
-    prices:
-      input_mtok: 10
-      output_mtok: 45
-      cache_read_mtok: 1
   - id: openai/gpt-5.6-luna
     name: GPT-5.6 Luna (Azure)
     match:
@@ -1400,7 +1616,7 @@ models:
         - equals: openai/gpt-5.6-luna
         - equals: openai/gpt-5.6-luna@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1418,7 +1634,7 @@ models:
     match:
       equals: openai/gpt-5.6-luna@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1438,7 +1654,7 @@ models:
         - equals: openai/gpt-5.6-sol
         - equals: openai/gpt-5.6-sol@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1447,16 +1663,16 @@ models:
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
       selector for provider-specific billing.
     prices:
-      input_mtok: 4
-      output_mtok: 20
-      cache_read_mtok: 0.4
-      cache_write_mtok: 5
+      input_mtok: 5
+      output_mtok: 30
+      cache_read_mtok: 0.5
+      cache_write_mtok: 6.25
   - id: openai/gpt-5.6-sol@openai
     name: GPT-5.6 Sol (OpenAI)
     match:
       equals: openai/gpt-5.6-sol@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1465,10 +1681,10 @@ models:
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
       qualified selector for provider-specific billing.
     prices:
-      input_mtok: 4
-      output_mtok: 20
-      cache_read_mtok: 0.4
-      cache_write_mtok: 5
+      input_mtok: 5
+      output_mtok: 30
+      cache_read_mtok: 0.5
+      cache_write_mtok: 6.25
   - id: openai/gpt-5.6-terra
     name: GPT-5.6 Terra (Azure)
     match:
@@ -1476,7 +1692,7 @@ models:
         - equals: openai/gpt-5.6-terra
         - equals: openai/gpt-5.6-terra@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1494,7 +1710,7 @@ models:
     match:
       equals: openai/gpt-5.6-terra@openai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1507,12 +1723,51 @@ models:
       output_mtok: 12
       cache_read_mtok: 0.2
       cache_write_mtok: 2.5
-  - id: openai/gpt-5@openai
-    name: GPT-5 (OpenAI)
+  - id: openai/gpt-6-luna
+    name: GPT-6 Luna (Azure)
     match:
-      equals: openai/gpt-5@openai
+      or:
+        - equals: openai/gpt-6-luna
+        - equals: openai/gpt-6-luna@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 0.1
+      output_mtok: 0.5
+      cache_read_mtok: 0.01
+      cache_write_mtok: 0.125
+  - id: openai/gpt-6-luna-decisions
+    name: GPT-6 Luna (Decisions)
+    match:
+      or:
+        - equals: openai/gpt-6-luna-decisions
+        - equals: openai/gpt-6-luna-decisions@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit decision model, served by openai as gpt-6-luna. Billed by input tokens; LiveKit
+      publishes a zero output rate.
+    prices:
+      input_mtok: 0.1
+      output_mtok: 0
+      cache_read_mtok: 0.01
+      cache_write_mtok: 0.125
+  - id: openai/gpt-6-luna@openai
+    name: GPT-6 Luna (OpenAI)
+    match:
+      equals: openai/gpt-6-luna@openai
+    collapse: false
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1521,57 +1776,252 @@ models:
       LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
       qualified selector for provider-specific billing.
     prices:
-      input_mtok: 1.25
-      output_mtok: 10
-      cache_read_mtok: 0.125
-  - id: openai/gpt-oss-120b
-    name: GPT OSS 120B (Baseten)
-    match:
-      or:
-        - equals: openai/gpt-oss-120b
-        - equals: openai/gpt-oss-120b@baseten
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    price_comments: >-
-      LiveKit serving provider: baseten. @provider suffixes are catalog lookup selectors, not
-      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
-      qualified selector for provider-specific billing.
-    prices:
       input_mtok: 0.1
       output_mtok: 0.5
-  - id: openai/gpt-oss-120b@groq
-    name: GPT OSS 120B (Groq)
+      cache_read_mtok: 0.01
+      cache_write_mtok: 0.125
+  - id: openai/gpt-6-sol
+    name: GPT-6 Sol (Azure)
     match:
-      equals: openai/gpt-oss-120b@groq
+      or:
+        - equals: openai/gpt-6-sol
+        - equals: openai/gpt-6-sol@azure
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      LiveKit serving provider: groq. @provider suffixes are catalog lookup selectors, not LiveKit
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
       selector for provider-specific billing.
     prices:
-      input_mtok: 0.15
-      output_mtok: 0.6
-      cache_read_mtok: 0.075
+      input_mtok: 2
+      output_mtok: 10
+      cache_read_mtok: 0.2
+      cache_write_mtok: 2.5
+  - id: openai/gpt-6-sol@openai
+    name: GPT-6 Sol (OpenAI)
+    match:
+      equals: openai/gpt-6-sol@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+      cache_read_mtok: 0.2
+      cache_write_mtok: 2.5
+  - id: openai/gpt-6.1-sol
+    name: GPT-6.1 Sol (Azure)
+    match:
+      or:
+        - equals: openai/gpt-6.1-sol
+        - equals: openai/gpt-6.1-sol@azure
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+      cache_read_mtok: 0.1
+      cache_write_mtok: 2.5
+  - id: openai/gpt-6.1-sol@openai
+    name: GPT-6.1 Sol (OpenAI)
+    match:
+      equals: openai/gpt-6.1-sol@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+      cache_read_mtok: 0.1
+      cache_write_mtok: 2.5
+  - id: openai/gpt-6.1-terra
+    name: GPT-6.1 Terra (Azure)
+    match:
+      or:
+        - equals: openai/gpt-6.1-terra
+        - equals: openai/gpt-6.1-terra@azure
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing.
+    prices:
+      input_mtok: 1
+      output_mtok: 5
+      cache_read_mtok: 0.05
+      cache_write_mtok: 1.25
+  - id: openai/gpt-6.1-terra@openai
+    name: GPT-6.1 Terra (OpenAI)
+    match:
+      equals: openai/gpt-6.1-terra@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing.
+    prices:
+      input_mtok: 1
+      output_mtok: 5
+      cache_read_mtok: 0.05
+      cache_write_mtok: 1.25
+  - id: openai/gpt-6.2-astra
+    name: GPT-6.2 Astra (Azure)
+    match:
+      or:
+        - equals: openai/gpt-6.2-astra
+        - equals: openai/gpt-6.2-astra@azure
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing. Not priced here: extended-retention cache writes
+      ($20.00/1M tokens).
+    prices:
+      input_mtok: 8
+      output_mtok: 40
+      cache_read_mtok: 0.4
+      cache_write_mtok: 10
+  - id: openai/gpt-6.2-astra@openai
+    name: GPT-6.2 Astra (OpenAI)
+    match:
+      equals: openai/gpt-6.2-astra@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing. Not priced here: extended-retention cache
+      writes ($20.00/1M tokens).
+    prices:
+      input_mtok: 8
+      output_mtok: 40
+      cache_read_mtok: 0.4
+      cache_write_mtok: 10
+  - id: openai/gpt-6.2-sol
+    name: GPT-6.2 Sol (Azure)
+    match:
+      or:
+        - equals: openai/gpt-6.2-sol
+        - equals: openai/gpt-6.2-sol@azure
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: azure. @provider suffixes are catalog lookup selectors, not LiveKit
+      SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
+      selector for provider-specific billing. Not priced here: extended-retention cache writes
+      ($5.00/1M tokens).
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+      cache_read_mtok: 0.1
+      cache_write_mtok: 2.5
+  - id: openai/gpt-6.2-sol@openai
+    name: GPT-6.2 Sol (OpenAI)
+    match:
+      equals: openai/gpt-6.2-sol@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing. Not priced here: extended-retention cache
+      writes ($5.00/1M tokens).
+    prices:
+      input_mtok: 2
+      output_mtok: 10
+      cache_read_mtok: 0.1
+      cache_write_mtok: 2.5
+  - id: openai/gpt-6.3-astra
+    name: GPT-6.3 Astra (OpenAI)
+    match:
+      or:
+        - equals: openai/gpt-6.3-astra
+        - equals: openai/gpt-6.3-astra@openai
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      LiveKit serving provider: openai. @provider suffixes are catalog lookup selectors, not
+      LiveKit SDK model IDs. The unqualified ID uses the first listed serving provider; pass a
+      qualified selector for provider-specific billing. Not priced here: extended-retention cache
+      writes ($20.00/1M tokens).
+    prices:
+      input_mtok: 8
+      output_mtok: 40
+      cache_read_mtok: 0.4
+      cache_write_mtok: 10
+  - id: openai/gpt-live-transcribe
+    name: GPT-Live Transcribe
+    match:
+      equals: openai/gpt-live-transcribe
+    collapse: false
+    prices_checked: 2026-12-24
+    pricing_source_url: https://livekit.com/pricing/inference
+    provenance:
+      api_backed: true
+    price_comments: >-
+      Published Build/Ship $0.017/minute and Scale $0.017/minute. Multiply by 1000/60 and round to
+      six decimals for USD/1000 seconds.
+    prices:
+      input_audio_kseconds: 0.283333
   - id: rime/coda
     name: Coda
     match:
       equals: rime/coda
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume.
+      Published Build/Ship $50 and Scale $50 per million characters. Divide by 1000 for USD/1000
+      characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in
+      that window is priced at its promotional rate.
     prices:
       - prices:
           input_kchars: 0.05
@@ -1583,71 +2033,19 @@ models:
           start_timestamp: '2026-10-01T07:00:00+00:00'
         prices:
           input_kchars: 0.05
-  - id: rime/mist
-    name: Mist
-    match:
-      equals: rime/mist
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume. LiveKit schedules retirement for 2026-10-01. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      - prices:
-          input_kchars: 0.03
-      - constraint:
-          start_timestamp: '2026-09-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0
-      - constraint:
-          start_timestamp: '2026-10-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0.03
-  - id: rime/mistv2
-    name: Mist v2
-    match:
-      equals: rime/mistv2
-    collapse: false
-    prices_checked: 2026-09-23
-    pricing_source_url: https://livekit.com/pricing/inference
-    provenance:
-      api_backed: true
-    deprecated: true
-    price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume. LiveKit schedules retirement for 2026-10-01. Source:
-      https://docs.livekit.io/agents/models/inference/#models
-    prices:
-      - prices:
-          input_kchars: 0.03
-      - constraint:
-          start_timestamp: '2026-09-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0
-      - constraint:
-          start_timestamp: '2026-10-01T07:00:00+00:00'
-        prices:
-          input_kchars: 0.03
   - id: rime/mistv3
     name: Mist v3
     match:
       equals: rime/mistv3
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
     price_comments: >-
-      Published Build/Ship $0 and Scale $0 per million characters. Divide by 1000 for USD/1000
-      characters. Zero-price promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z, then
-      regular rates resume.
+      Published Build/Ship $30 and Scale $20 per million characters. Divide by 1000 for USD/1000
+      characters. Past promotion from 2026-09-01T07:00:00Z until 2026-10-01T07:00:00Z; usage in
+      that window is priced at its promotional rate.
     prices:
       - prices:
           input_kchars: 0.03
@@ -1678,28 +2076,26 @@ models:
     prices:
       telephony_kminutes: 4
 
-  - id: speechmatics/enhanced
-    name: Speechmatics Enhanced
+  - id: soniox/stt-rt-v6
+    name: Soniox Real-Time STT v6
     match:
-      equals: speechmatics/enhanced
+      equals: soniox/stt-rt-v6
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
-    deprecated: true
     price_comments: >-
-      Published Build/Ship $0.0117/minute and Scale $0.0117/minute. Multiply by 1000/60 and round
-      to six decimals for USD/1000 seconds. LiveKit schedules retirement for 2026-10-05. Source:
-      https://docs.livekit.io/agents/models/inference/#models
+      Published Build/Ship $0.0027/minute and Scale $0.0027/minute. Multiply by 1000/60 and round
+      to six decimals for USD/1000 seconds.
     prices:
-      input_audio_kseconds: 0.195
+      input_audio_kseconds: 0.045
   - id: speechmatics/linden-1
     name: Speechmatics Linden-1
     match:
       equals: speechmatics/linden-1
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1708,22 +2104,20 @@ models:
       six decimals for USD/1000 seconds.
     prices:
       input_audio_kseconds: 0.083333
-  - id: speechmatics/standard
-    name: Speechmatics Standard
+  - id: speechmatics/oak-1
+    name: Speechmatics Oak-1
     match:
-      equals: speechmatics/standard
+      equals: speechmatics/oak-1
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
-    deprecated: true
     price_comments: >-
-      Published Build/Ship $0.005/minute and Scale $0.005/minute. Multiply by 1000/60 and round to
-      six decimals for USD/1000 seconds. LiveKit schedules retirement for 2026-10-05. Source:
-      https://docs.livekit.io/agents/models/inference/#models
+      Published Build/Ship $0.003833333333/minute and Scale $0.003833333333/minute. Multiply by
+      1000/60 and round to six decimals for USD/1000 seconds.
     prices:
-      input_audio_kseconds: 0.083333
+      input_audio_kseconds: 0.063889
   - id: us-local-inbound
     name: US local (inbound)
     description: >-
@@ -1766,7 +2160,7 @@ models:
         - equals: xai/grok-4.20-0309-non-reasoning
         - equals: xai/grok-4.20-0309-non-reasoning@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1775,8 +2169,9 @@ models:
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
       selector for provider-specific billing.
     prices:
-      input_mtok: 2
-      output_mtok: 6
+      input_mtok: 1.25
+      output_mtok: 2.5
+      cache_read_mtok: 0.2
   - id: xai/grok-4.20-0309-reasoning
     name: Grok 4.20 Reasoning (xAI)
     match:
@@ -1784,7 +2179,7 @@ models:
         - equals: xai/grok-4.20-0309-reasoning
         - equals: xai/grok-4.20-0309-reasoning@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1793,8 +2188,9 @@ models:
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
       selector for provider-specific billing.
     prices:
-      input_mtok: 2
-      output_mtok: 6
+      input_mtok: 1.25
+      output_mtok: 2.5
+      cache_read_mtok: 0.2
   - id: xai/grok-4.20-multi-agent-0309
     name: Grok 4.20 Multi-Agent (xAI)
     match:
@@ -1802,7 +2198,7 @@ models:
         - equals: xai/grok-4.20-multi-agent-0309
         - equals: xai/grok-4.20-multi-agent-0309@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1811,8 +2207,9 @@ models:
       SDK model IDs. The unqualified ID uses the first listed serving provider; pass a qualified
       selector for provider-specific billing.
     prices:
-      input_mtok: 2
-      output_mtok: 6
+      input_mtok: 1.25
+      output_mtok: 2.5
+      cache_read_mtok: 0.2
   - id: xai/grok-4.3
     name: Grok 4.3 (xAI)
     match:
@@ -1820,7 +2217,7 @@ models:
         - equals: xai/grok-4.3
         - equals: xai/grok-4.3@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1839,7 +2236,7 @@ models:
         - equals: xai/grok-4.5
         - equals: xai/grok-4.5@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1850,7 +2247,7 @@ models:
     prices:
       input_mtok: 2
       output_mtok: 6
-      cache_read_mtok: 0.5
+      cache_read_mtok: 0.3
   - id: xai/grok-4.6
     name: Grok 4.6 (xAI)
     match:
@@ -1858,7 +2255,7 @@ models:
         - equals: xai/grok-4.6
         - equals: xai/grok-4.6@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1877,7 +2274,7 @@ models:
         - equals: xai/grok-4.7
         - equals: xai/grok-4.7@xai
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1894,7 +2291,7 @@ models:
     match:
       equals: xai/stt-1
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1908,7 +2305,7 @@ models:
     match:
       equals: xai/stt-2
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true
@@ -1922,7 +2319,7 @@ models:
     match:
       equals: xai/tts-1
     collapse: false
-    prices_checked: 2026-09-23
+    prices_checked: 2026-12-24
     pricing_source_url: https://livekit.com/pricing/inference
     provenance:
       api_backed: true

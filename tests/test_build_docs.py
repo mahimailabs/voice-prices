@@ -138,7 +138,26 @@ def test_modality_overrides_are_exactly_these():
         ('soniox', 'tts-rt'): 'tts',
         ('ai_coustics', 'quail-vad-2.0-xxs-16khz'): 'vad',
         ('ai_coustics', 'quail-vf-vad-2.0-s-16khz'): 'vad',
+        ('livekit', 'google/gemini-decision-2'): 'decision',
+        ('livekit', 'microsoft/decision-1'): 'decision',
+        ('livekit', 'openai/gpt-6-luna-decisions'): 'decision',
     }
+
+
+def test_decision_overrides_match_livekits_decision_flag():
+    # LiveKit flags decision models in its feed; the snapshot files them under `decision`. Every
+    # listed one must land on the Decisions tab, and nothing else may, or a refresh that adds a
+    # decision model would silently file it as an LLM.
+    payload = json.loads((Path(__file__).parent.parent / 'prices/sources/livekit_pricing.json').read_text())
+    flagged = {('livekit', row['model_id']) for row in payload['inference']['decision']}
+    overridden = {ref for ref, modality in MODALITY_OVERRIDES.items() if modality == 'decision'}
+    assert flagged == overridden
+
+
+def test_decision_models_price_input_and_a_real_zero_output():
+    flat = {'input_mtok': 0.1, 'output_mtok': 0.0}
+    assert detect_modality(flat) == 'llm'
+    assert detect_modality(flat, ('livekit', 'openai/gpt-6-luna-decisions')) == 'decision'
 
 
 def test_every_override_target_exists_in_the_real_catalog():
@@ -309,7 +328,7 @@ def test_real_catalog_has_at_least_one_api_backed_model():
     # The count is pinned too, not just the provider set: without it this passes even if every
     # marker but one per provider disappeared, and the coverage line on the overview would quietly
     # collapse from 15 to 2 with nothing failing.
-    assert len(backed) == 158, f'expected 158 api-backed models, found {len(backed)}: {sorted(backed)}'
+    assert len(backed) == 175, f'expected 175 api-backed models, found {len(backed)}: {sorted(backed)}'
 
 
 def test_markers_flag_tiered_daily_and_voices():
@@ -611,7 +630,7 @@ def test_category_tab_groups_a_large_sidebar_and_leaves_a_small_one_flat():
     assert all(isinstance(page, str) for page in cast('list[Any]', vad['pages']))
 
 
-def test_build_navigation_has_the_eight_tabs_in_order():
+def test_build_navigation_has_the_nine_tabs_in_order():
     nav = build_navigation(build_catalog(_real_data()))
     assert [tab['tab'] for tab in nav['tabs']] == [
         'Overview',
@@ -622,6 +641,7 @@ def test_build_navigation_has_the_eight_tabs_in_order():
         'VAD',
         'Agents',
         'Telephony',
+        'Decisions',
         'Add Yours',
     ]
 
@@ -636,6 +656,7 @@ LUCIDE_ICONS = {
     'bot',
     'brain',
     'clock',
+    'git-branch',
     'git-pull-request',
     'mic',
     'phone',
@@ -941,8 +962,9 @@ def test_scheduled_docs_use_regular_rate_regardless_of_promotion_dates(start: st
 def test_promotion_docs_explain_regular_rates_and_link_to_dates():
     data = _real_data()
     catalog = build_catalog(data)
-    entry = next(p for p in catalog['tts'] if p['id'] == 'livekit')
-    page = render_provider_page('tts', entry)
+    # Fish Audio Transcribe Stream 2 carries the only live LiveKit promotion in the 2026-12-24 feed.
+    entry = next(p for p in catalog['stt'] if p['id'] == 'livekit')
+    page = render_provider_page('stt', entry)
     assert 'The regular rate is shown' in page
     assert 'see the promotion dates below' not in page
     assert '[provider YAML files](https://github.com/mahimailabs/voice-prices/blob/main/prices/providers)' in page
