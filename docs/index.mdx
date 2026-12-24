@@ -14,11 +14,11 @@ A voice agent runs three meters at once. An STT model bills per minute of audio,
 This project puts them in one place, in the units vendors quote, with the date each rate was last checked.
 
 {/* generated:catalog-counts start */}
-**50 providers, 1,342 priced models.** 87 speech-to-text, 83 text-to-speech, 8 speech-to-speech, 2 voice activity detection, 3 bundled voice agent, and 1,141 LLM.
+**51 providers, 1,353 priced models.** 92 speech-to-text, 89 text-to-speech, 8 speech-to-speech, 2 voice activity detection, 3 bundled voice agent, and 1,141 LLM.
 {/* generated:catalog-counts end */}
 
 {/* generated:api-coverage start */}
-**175 of 1,342 priced models** are published by their vendor at a machine-readable endpoint, so this catalog re-reads and compares them automatically. The providers are Cerebras, LiveKit Inference, LiveKit Inference (Scale) and Telnyx. Every other rate is read off a pricing page by a person. [Serving an endpoint](/pricing-feed) is the single most useful thing a provider can do here.
+**175 of 1,353 priced models** are published by their vendor at a machine-readable endpoint, so this catalog re-reads and compares them automatically. The providers are Cerebras, LiveKit Inference, LiveKit Inference (Scale) and Telnyx. Every other rate is read off a pricing page by a person. [Serving an endpoint](/pricing-feed) is the single most useful thing a provider can do here.
 {/* generated:api-coverage end */}
 
 ## Direct versus gateway
@@ -28,9 +28,9 @@ The same model costs different amounts depending on how you reach it. Voice Pric
 {/* generated:livekit-summary start */}
 | Category | Models compared | Median vs direct | Range |
 | --- | ---: | ---: | ---: |
-| [STT](/stt/all-models) | 13 | +0% | -1% to +60% |
+| [STT](/stt/all-models) | 14 | +0% | -1% to +117% |
 | [LLM](/llm/all-models) | 30 | +0% | +0% to +0% |
-| [TTS](/tts/all-models) | 9 | +0% | +0% to +0% |
+| [TTS](/tts/all-models) | 13 | +0% | +0% to +0% |
 {/* generated:livekit-summary end */}
 
 This is not an argument against gateways. LLM rates pass through unchanged, which is why the median LLM difference is zero, and the discounted Scale tier is cheaper than Build/Ship on every model that has one. Gateways buy you one integration, one bill, and failover. The point is that the number should be visible when you choose.

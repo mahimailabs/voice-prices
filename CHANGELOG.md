@@ -15,6 +15,20 @@ file only carries what a consumer needs to act on.
 
 ## Unreleased
 
+### Fish Audio direct (new provider)
+
+- New `fishaudio` provider for calls made with your own Fish Audio API key (the LiveKit
+  `livekit-plugins-fishaudio` plugin, which reports its provider as `FishAudio`). Text-to-speech:
+  `s3-pro`, `s2.1-pro`, `s2-pro` and `s1` at $15 per 1M UTF-8 bytes, `drama-3` at $50 and
+  `s3-pro-free` at $0. Speech-to-text: `transcribe-stream-2`, `transcribe-stream-1`,
+  `transcribe-2-pro`, `transcribe-1-pro` and `transcribe-1`, with the launch prices ending on
+  2027-01-01T08:00Z already scheduled.
+- Fish Audio bills text by UTF-8 byte, not by character. The rate is stored per 1,000 characters
+  at one byte each, which is exact for ASCII text; pass the byte length as `characters` to price
+  other scripts exactly.
+- Resolve with `provider_id='fishaudio'` (or `'FishAudio'`, as the plugin reports it). The ids are
+  too short to claim from a bare `model_ref`, so there is no provider-less match.
+
 ### Decision models (new category)
 
 - New `decision` category for models that decide the next step of a call (turn end, tool, step)
