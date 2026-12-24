@@ -217,6 +217,14 @@
         ]
       },
       {
+        "tab": "Decisions",
+        "icon": "git-branch",
+        "pages": [
+          "decision/all-models",
+          "decision/livekit"
+        ]
+      },
+      {
         "tab": "Add Yours",
         "icon": "git-pull-request",
         "pages": [

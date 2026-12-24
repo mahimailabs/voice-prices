@@ -2,7 +2,7 @@
 // prices/data.json through the same catalog builder the Mintlify pages use.
 import raw from '../data/catalog.json';
 
-export type Category = 'stt' | 'llm' | 'tts' | 's2s' | 'vad' | 'agent' | 'telephony';
+export type Category = 'stt' | 'llm' | 'tts' | 's2s' | 'vad' | 'agent' | 'telephony' | 'decision';
 export type Status = 'verified' | 'imported' | 'seed';
 
 export type Model = {
@@ -56,7 +56,7 @@ export const REMOVAL_FORM = data.removalForm;
 export const ADD_PROVIDER = data.addProvider;
 export const PYPI = 'https://pypi.org/project/voice-prices/';
 
-export const CATEGORIES: Category[] = ['stt', 'llm', 'tts', 's2s', 'vad', 'agent', 'telephony'];
+export const CATEGORIES: Category[] = ['stt', 'llm', 'tts', 's2s', 'vad', 'agent', 'telephony', 'decision'];
 
 export type CategoryMeta = {
   tab: string;
@@ -127,6 +127,14 @@ export const META: Record<Category, CategoryMeta> = {
     unitNote: 'Stored as US dollars per 1,000 connected call minutes and shown per minute.',
     note: 'A line you pay on top, not instead. Direction, number type and country are in the model id because each changes the rate.',
   },
+  decision: {
+    tab: 'Decisions',
+    title: 'Decision models',
+    unit: '$ / 1M tokens',
+    blurb: 'Models that decide the next step of a call, per million input tokens.',
+    unitNote: 'Stored and shown as US dollars per 1,000,000 tokens. Output is published at zero.',
+    note: 'A decision model reads the conversation and picks what happens next (turn end, tool, step) instead of writing the reply. Sold through LiveKit Inference today.',
+  },
 };
 
 export const catalogOf = (c: Category) => data.categories[c];
@@ -163,6 +171,7 @@ export const primaryKey: Record<Category, string> = {
   vad: 'per_min',
   agent: 'per_min',
   telephony: 'per_min',
+  decision: 'input_mtok',
 };
 
 /** Rates span $0.0000042 to $600 per unit. Four significant figures hides float noise

@@ -479,8 +479,22 @@ class ModelPrice(_Model):
     cache_read_mtok: DollarPrice | TieredPrices | None = None
     """price in USD per million tokens read from the cache"""
 
-    output_mtok: DollarPrice | TieredPrices | None = None
-    """price in USD per million output/completion tokens"""
+    output_mtok: (
+        Annotated[
+            Decimal,
+            Ge(0),
+            WithJsonSchema({'type': 'number'}),
+            PlainSerializer(serialize_decimal, return_type=float | int, when_used='json'),
+        ]
+        | TieredPrices
+        | None
+    ) = None
+    """price in USD per million output/completion tokens.
+
+    Zero is allowed, unlike the other token rates, because some models publish a real zero output
+    rate while charging for input: decision models answer with a choice and bill input only. A
+    stored 0 prices output tokens at nothing; leaving the field out marks them unpriced.
+    """
 
     input_audio_mtok: DollarPrice | TieredPrices | None = None
     """price in USD per million audio input tokens"""

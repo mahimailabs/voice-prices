@@ -40,17 +40,16 @@ A voice agent runs several meters at once (STT, an LLM, and TTS, or a single spe
 
 [comment]: <> (gateway-start)
 
-It is not an argument against gateways. Of the 52 models where both a direct and a gateway rate exist, **44 are priced at or below going direct**, and on the discounted Scale tier 22 come in below the vendor's own price. The point is to make the number visible, whichever way it falls.
+It is not an argument against gateways. Of the 41 models where both a direct and a gateway rate exist, **40 are priced at or below going direct**, and on the discounted Scale tier 16 come in below the vendor's own price. The point is to make the number visible, whichever way it falls.
 
 | Model | Direct | LiveKit (Build/Ship) | LiveKit Scale | vs direct |
 |---|---|---|---|---|
 | `cartesia/sonic-3` (TTS, per 1M chars) | $50 | $50 | $37.5 | **same**, and Scale is under direct |
 | `deepgram/nova-3` (STT, per min) | $0.0048 | $0.0048 | $0.0042 | **same**, and Scale is under direct |
 | `openai/gpt-5` (LLM, per 1M input tokens) | $1.25 | $1.25 | n/a | **same**, pass-through |
-| `openai/gpt-5.4` (LLM, per 1M input tokens) | $2.5 | $5 | n/a | **+100.0%** |
-| `deepseek-ai/deepseek-v4-pro` (LLM, per 1M input tokens) | $0.435 | $1.74 | n/a | **+300.0%** |
+| `openai/gpt-5.4` (LLM, per 1M input tokens) | $2.5 | $2.5 | n/a | **same**, pass-through |
 
-Most LLM rates pass straight through (18 of the 23 comparable models are identical to the penny). The exception is worth knowing: the frontier models are not passed through. DeepSeek-V4 Pro (Baseten), Gemini 2.5 Pro (Google), Gemini 3.1 Pro (Google), GPT-5.4 (Azure) and GPT-5.5 (Azure) are each priced at double the direct rate or more.
+Most LLM rates pass straight through (19 of the 19 comparable models are identical to the penny).
 
 [comment]: <> (gateway-end)
 
@@ -95,7 +94,7 @@ Every provider in the catalog, and which categories it prices:
 
 [comment]: <> (providers-start)
 
-**50 providers, 1,325 priced models.** 79 STT, 1,129 LLM, 89 TTS, 8 S2S, 2 VAD, 3 Agents, 15 Telephony.
+**50 providers, 1,342 priced models.** 87 STT, 1,141 LLM, 83 TTS, 8 S2S, 2 VAD, 3 Agents, 15 Telephony, 3 Decisions.
 
 | Provider | Models | Categories |
 | --- | ---: | --- |
@@ -129,8 +128,8 @@ Every provider in the catalog, and which categories it prices:
 | [HuggingFace (together)](prices/providers/huggingface_together.yml) | 23 | LLM |
 | [Hume](prices/providers/hume.yml) | 1 | TTS |
 | [Inworld](prices/providers/inworld.yml) | 4 | STT, TTS |
-| [LiveKit Inference](prices/providers/livekit.yml) | 110 | STT, LLM, TTS, Telephony |
-| [LiveKit Inference (Scale)](prices/providers/livekit_scale.yml) | 35 | STT, TTS, Telephony |
+| [LiveKit Inference](prices/providers/livekit.yml) | 132 | STT, LLM, TTS, Telephony, Decisions |
+| [LiveKit Inference (Scale)](prices/providers/livekit_scale.yml) | 30 | STT, TTS, Telephony |
 | [LMNT](prices/providers/lmnt.yml) | 1 | TTS |
 | [Mistral](prices/providers/mistral.yml) | 18 | LLM |
 | [MoonshotAi](prices/providers/moonshotai.yml) | 9 | LLM |

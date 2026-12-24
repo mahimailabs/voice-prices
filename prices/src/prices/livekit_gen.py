@@ -45,6 +45,12 @@ LLM_METRIC_FIELD = {
     'cache_write_tokens': 'cache_write_mtok',
 }
 
+# Metrics LiveKit publishes that this catalog has no field for. They are left out of the price
+# block (never folded into another rate) and named in the model's price_comments instead.
+UNMODELLED_LLM_METRICS = {
+    'cache_write_extended_tokens': 'extended-retention cache writes',
+}
+
 # Render order for the priced fields; only the ones a model actually sets are emitted.
 _PRICE_FIELD_ORDER = (
     'input_mtok',
@@ -111,6 +117,8 @@ def _model_prices(entry: dict[str, Any], modality: str, tier: str) -> dict[str, 
     prices: dict[str, Decimal] = {}
     for rate in rates:
         metric = str(rate['metric'])
+        if metric in UNMODELLED_LLM_METRICS:
+            continue
         field = LLM_METRIC_FIELD.get(metric)
         if field is None:
             raise ValueError(
@@ -125,7 +133,7 @@ def _build_models(
     inference: dict[str, Any], tier: str, *, only_scale_differs: bool, checked_date: date
 ) -> list[dict[str, Any]]:
     models: list[dict[str, Any]] = []
-    for modality in ('stt', 'tts', 'llm'):
+    for modality in ('stt', 'tts', 'llm', 'decision'):
         for entry in cast('list[dict[str, Any]]', inference.get(modality, [])):
             # The pricing feed also flags models that are still callable until a future
             # retirement. Annotate retirement_date from LiveKit's model availability docs.
@@ -160,6 +168,15 @@ def _build_models(
             )
             if entry.get('price_comments'):
                 models[-1]['price_comments'] = entry['price_comments']
+            unmodelled = [
+                f'{UNMODELLED_LLM_METRICS[str(r["metric"])]} (${r[tier]}/1M tokens)'
+                for r in cast('list[dict[str, Any]]', entry['rates'])
+                if str(r['metric']) in UNMODELLED_LLM_METRICS
+            ]
+            if unmodelled:
+                models[-1]['price_comments'] = (
+                    models[-1].get('price_comments', '') + ' Not priced here: ' + ', '.join(unmodelled) + '.'
+                ).strip()
             if entry.get('promotion'):
                 promotion = entry['promotion']
                 regular = _model_prices({**entry, 'rates': promotion['regular_rates']}, modality, tier)

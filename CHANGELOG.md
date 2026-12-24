@@ -15,6 +15,33 @@ file only carries what a consumer needs to act on.
 
 ## Unreleased
 
+### Decision models (new category)
+
+- New `decision` category for models that decide the next step of a call (turn end, tool, step)
+  instead of writing the reply. LiveKit Inference sells three today: `openai/gpt-6-luna-decisions`
+  ($0.10/1M input), `google/gemini-decision-2` ($0.10) and `microsoft/decision-1` ($0.042). They
+  get their own Decisions tab on the docs site and prices.mahimai.ca.
+- `output_mtok` now accepts `0`. Decision models publish a real zero output rate, and a stored zero
+  prices output tokens at nothing; leaving the field out still marks them unpriced.
+
+### LiveKit Inference refresh (2026-12-24)
+
+- Added GPT-6 Luna, Sol, 6.1 Sol/Terra, 6.2 Sol/Astra and 6.3 Astra; Gemini 4 Carbon, Hydrogen,
+  Neon and Helium; Meta Muse Ember, Spark and Wonder; nine STT models (Gemini Transcribe Live 1,
+  GPT Live Transcribe, MAI Transcribe 2, Muse Voice Transcribe, Inworld STT 1, Fish Audio
+  Transcribe Stream 2, Soniox stt-rt-v6, Speechmatics Oak 1, AssemblyAI 3.7 Realtime Agent) and
+  eight TTS models (AssemblyAI TTS 1 and 1.1, Fish Audio Drama 3 and S3 Pro, Gemini 3.8 Flash and
+  Flash Lite TTS, Gradium TTS Beta, MAI Voice 2).
+- **Rate correction:** `google/gemini-3.1-pro-preview` on LiveKit is now $2 in / $0.20 cached /
+  $12 out (was $4 / $0.40 / $18).
+- **Behaviour change:** rows LiveKit has retired no longer resolve under `provider_id='livekit'`,
+  including Gemini 2.5, Gemini 3.6 Flash, DeepSeek V4 Pro and V4.1 Flash, GPT-OSS 120B, the
+  `openai/gpt-5*@openai` routes, Cartesia Sonic 2 and Turbo, Fish Audio S2.1 Pro Free, Inworld TTS
+  1.5 Max and Mini, Rime Mist and Mist v2, and Speechmatics Standard and Enhanced.
+- The importer now handles discounted (non-zero) promotions and notes announced future
+  promotions without guessing their rate. Extended-retention cache writes on GPT-6.2/6.3 Astra and
+  6.2 Sol are named in `price_comments` but not priced (no field for them yet).
+
 ### Direct vs LiveKit comparison
 
 - The comparison now pairs LiveKit's `assemblyai/universal-3-5-pro` (the realtime tier) with
