@@ -1,8 +1,8 @@
 {
  "repo": "https://github.com/mahimailabs/voice-prices",
  "gatewaySummary": {
-  "compared": 41,
-  "atOrBelow": 40,
+  "compared": 46,
+  "atOrBelow": 44,
   "scaleBelow": 16,
   "llmCompared": 19,
   "llmIdentical": 19
@@ -362,6 +362,84 @@
        "verified": "2026-08-21",
        "source": "https://elevenlabs.io/pricing/api",
        "comments": "Source rate $0.39 per hour, the Scribe v2 Realtime card, labelled \"Price per hour\". Converted to $/k seconds: 0.39 / 3600 * 1000 = 0.1083333 recurring, stored as 0.108333. 77% above the pre-recorded Scribe v2, which is a steeper realtime premium than most of this catalog: Deepgram charges about 12% more for streaming Nova-3 than prerecorded. Same surcharge exclusions as scribe_v2."
+      }
+     ]
+    },
+    {
+     "id": "fishaudio",
+     "slug": "fishaudio",
+     "name": "Fish Audio",
+     "group": "direct",
+     "pricingTier": "Pay-as-you-go",
+     "pricingUrls": [
+      "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits"
+     ],
+     "yaml": "fishaudio.yml",
+     "stalenessDays": 60,
+     "models": [
+      {
+       "id": "transcribe-1",
+       "name": "Transcribe 1",
+       "values": {
+        "per_min": 0.006
+       },
+       "markers": [
+        "scheduled"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $0.36 per audio hour through December 31, 2026 (0.36 / 3600 * 1000 = 0.1). From 2027-01-01T08:00:00Z the model is retired and requests are \"served and billed as transcribe-2-pro\", so the rate becomes that model's list price of $0.16 per audio hour (0.044444)."
+      },
+      {
+       "id": "transcribe-1-pro",
+       "name": "Transcribe 1 Pro",
+       "values": {
+        "per_min": 0.006
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $0.36 per audio hour, unchanged from January 1, 2027. Converted to USD per 1,000 seconds: 0.36 / 3600 * 1000 = 0.1."
+      },
+      {
+       "id": "transcribe-2-pro",
+       "name": "Transcribe 2 Pro",
+       "values": {
+        "per_min": 0.0010000200000000001
+       },
+       "markers": [
+        "scheduled"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Launch price $0.06 per audio hour through December 31, 2026, then the list price of $0.16 per audio hour from 2027-01-01T08:00:00Z (January 1, 00:00 PT). Converted to USD per 1,000 seconds: 0.06 / 3600 * 1000 = 0.016667 and 0.16 / 3600 * 1000 = 0.044444."
+      },
+      {
+       "id": "transcribe-stream-1",
+       "name": "Transcribe Stream 1 (real-time)",
+       "values": {
+        "per_min": 0.006
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $0.36 per session hour, unchanged from January 1, 2027. Converted to USD per 1,000 seconds: 0.36 / 3600 * 1000 = 0.1."
+      },
+      {
+       "id": "transcribe-stream-2",
+       "name": "Transcribe Stream 2 (real-time)",
+       "values": {
+        "per_min": 0.00199998
+       },
+       "markers": [
+        "scheduled"
+       ],
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Launch price $0.12 per session hour through December 31, 2026, then the list price of $0.26 per session hour from 2027-01-01T08:00:00Z (January 1, 00:00 PT). Converted to USD per 1,000 seconds: 0.12 / 3600 * 1000 = 0.033333 and 0.26 / 3600 * 1000 = 0.072222. Billed on session duration. The Pro speaker diarization add-on (+$0.06 per session hour) is a separate line item and is not included."
       }
      ]
     },
@@ -1566,11 +1644,11 @@
     {
      "id": "fishaudio/transcribe-stream-2",
      "name": "Fish Audio Transcribe Stream 2",
-     "direct": null,
+     "direct": 0.002,
      "livekit": 0.004333,
      "scale": null,
-     "delta": null,
-     "direct_ref": null
+     "delta": 116.7,
+     "direct_ref": "fishaudio/transcribe-stream-2"
     },
     {
      "id": "google/gemini-3.5-transcribe-live",
@@ -13087,6 +13165,75 @@
      ]
     },
     {
+     "id": "fishaudio",
+     "slug": "fishaudio",
+     "name": "Fish Audio",
+     "group": "direct",
+     "pricingTier": "Pay-as-you-go",
+     "pricingUrls": [
+      "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits"
+     ],
+     "yaml": "fishaudio.yml",
+     "stalenessDays": 60,
+     "models": [
+      {
+       "id": "drama-3",
+       "name": "Drama 3",
+       "values": {
+        "per_mchars": 50.0
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $50.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored as input_kchars at one byte per character. A launch promotion price of $10.00 per million bytes ended on 2026-12-15T08:00:00Z. It is not modelled as a past window because the page does not state when it began, so usage before that date is overpriced here."
+      },
+      {
+       "id": "s1",
+       "name": "S1",
+       "values": {
+        "per_mchars": 15.0
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored as input_kchars at one byte per character. Listed as \"deprecated, retiring December 31, 2026\". Kept so usage logged before the retirement can still be costed."
+      },
+      {
+       "id": "s2-pro",
+       "name": "S2 Pro",
+       "values": {
+        "per_mchars": 15.0
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored as input_kchars at one byte per character."
+      },
+      {
+       "id": "s2.1-pro",
+       "name": "S2.1 Pro",
+       "values": {
+        "per_mchars": 15.0
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored as input_kchars at one byte per character."
+      },
+      {
+       "id": "s3-pro",
+       "name": "S3 Pro",
+       "values": {
+        "per_mchars": 15.0
+       },
+       "status": "verified",
+       "verified": "2026-12-24",
+       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+       "comments": "Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored as input_kchars at one byte per character. See the provider price_comments for non-ASCII text."
+      }
+     ]
+    },
+    {
      "id": "google",
      "slug": "google",
      "name": "Google",
@@ -14321,38 +14468,38 @@
     {
      "id": "fishaudio/drama-3",
      "name": "Drama 3",
-     "direct": null,
+     "direct": 50.0,
      "livekit": 50.0,
      "scale": null,
-     "delta": null,
-     "direct_ref": null
+     "delta": 0.0,
+     "direct_ref": "fishaudio/drama-3"
     },
     {
      "id": "fishaudio/s2-pro",
      "name": "S2 Pro",
-     "direct": null,
+     "direct": 15.0,
      "livekit": 15.0,
      "scale": null,
-     "delta": null,
-     "direct_ref": null
+     "delta": 0.0,
+     "direct_ref": "fishaudio/s2-pro"
     },
     {
      "id": "fishaudio/s2.1-pro",
      "name": "S2.1 Pro",
-     "direct": null,
+     "direct": 15.0,
      "livekit": 15.0,
      "scale": null,
-     "delta": null,
-     "direct_ref": null
+     "delta": 0.0,
+     "direct_ref": "fishaudio/s2.1-pro"
     },
     {
      "id": "fishaudio/s3-pro",
      "name": "S3 Pro",
-     "direct": null,
+     "direct": 15.0,
      "livekit": 15.0,
      "scale": null,
-     "delta": null,
-     "direct_ref": null
+     "delta": 0.0,
+     "direct_ref": "fishaudio/s3-pro"
     },
     {
      "id": "google/gemini-3.8-flash-lite-tts",

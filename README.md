@@ -40,7 +40,7 @@ A voice agent runs several meters at once (STT, an LLM, and TTS, or a single spe
 
 [comment]: <> (gateway-start)
 
-It is not an argument against gateways. Of the 41 models where both a direct and a gateway rate exist, **40 are priced at or below going direct**, and on the discounted Scale tier 16 come in below the vendor's own price. The point is to make the number visible, whichever way it falls.
+It is not an argument against gateways. Of the 46 models where both a direct and a gateway rate exist, **44 are priced at or below going direct**, and on the discounted Scale tier 16 come in below the vendor's own price. The point is to make the number visible, whichever way it falls.
 
 | Model | Direct | LiveKit (Build/Ship) | LiveKit Scale | vs direct |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ Every provider in the catalog, and which categories it prices:
 
 [comment]: <> (providers-start)
 
-**50 providers, 1,342 priced models.** 87 STT, 1,141 LLM, 83 TTS, 8 S2S, 2 VAD, 3 Agents, 15 Telephony, 3 Decisions.
+**51 providers, 1,352 priced models.** 92 STT, 1,141 LLM, 88 TTS, 8 S2S, 2 VAD, 3 Agents, 15 Telephony, 3 Decisions.
 
 | Provider | Models | Categories |
 | --- | ---: | --- |
@@ -112,6 +112,7 @@ Every provider in the catalog, and which categories it prices:
 | [Deepseek](prices/providers/deepseek.yml) | 4 | LLM |
 | [ElevenLabs](prices/providers/elevenlabs.yml) | 8 | STT, TTS |
 | [Fireworks](prices/providers/fireworks.yml) | 13 | LLM |
+| [Fish Audio](prices/providers/fishaudio.yml) | 10 | STT, TTS |
 | [Gladia](prices/providers/gladia.yml) | 2 | STT |
 | [Google](prices/providers/google.yml) | 38 | STT, LLM, TTS, S2S |
 | [Groq](prices/providers/groq.yml) | 33 | STT, LLM, TTS |

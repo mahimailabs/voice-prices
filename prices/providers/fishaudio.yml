@@ -1,0 +1,209 @@
+# yaml-language-server: $schema=.schema.json
+name: Fish Audio
+id: fishaudio
+pricing_urls:
+  - https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+
+api_pattern: 'https://api\.fish\.audio'
+
+provider_match:
+  or:
+    - contains: fishaudio
+    - contains: fish audio
+    - contains: fish.audio
+
+# No model_match: `s1`, `s2-pro` and `s3-pro` are too short and generic to claim for Fish Audio
+# from a bare model_ref. Resolve with provider_id='fishaudio'. The LiveKit plugin reports its
+# provider as "FishAudio", which the provider_match above covers.
+
+price_comments: >-
+  Pay-as-you-go API pricing; the paid plans change concurrency limits, not these rates.
+  Text-to-speech is billed per million UTF-8 BYTES of input text, not per character. This
+  catalog has no per-byte field, so the rate is stored as `input_kchars` at one byte per
+  character. That is exact for ASCII text. Accented Latin, Greek, Cyrillic, Arabic and Hebrew
+  letters take 2 bytes and Chinese, Japanese and Korean characters take 3, so a caller counting
+  characters underprices that text; pass the UTF-8 byte length as `characters` for an exact
+  cost.
+  Speech-to-text is billed per hour and stored as `input_audio_kseconds` (rate / 3600 * 1000).
+  Not modelled: the Duplex API (`live-3`, $1.00 per session hour), Fish Realtime
+  (`realtime-1-mini`, token-billed), Voice Design (`voice-design-1`, $0.01 per request), and
+  the Pro diarization add-on for `transcribe-stream-2` (+$0.06 per session hour).
+
+pricing_tier: Pay-as-you-go
+
+models:
+  - id: drama-3
+    name: Drama 3
+    description: >-
+      Fish Audio's expressive text-to-speech model, priced above the Pro line.
+    match:
+      equals: drama-3
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $50.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored
+      as input_kchars at one byte per character.
+      A launch promotion price of $10.00 per million bytes ended on 2026-12-15T08:00:00Z. It is
+      not modelled as a past window because the page does not state when it began, so usage
+      before that date is overpriced here.
+    prices:
+      input_kchars: 0.05
+
+  - id: s1
+    name: S1
+    description: >-
+      Fish Audio's older text-to-speech model. Deprecated, retiring December 31, 2026.
+    match:
+      equals: s1
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored
+      as input_kchars at one byte per character.
+      Listed as "deprecated, retiring December 31, 2026". Kept so usage logged before the
+      retirement can still be costed.
+    prices:
+      input_kchars: 0.015
+
+  - id: s2-pro
+    name: S2 Pro
+    match:
+      equals: s2-pro
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored
+      as input_kchars at one byte per character.
+    prices:
+      input_kchars: 0.015
+
+  - id: s2.1-pro
+    name: S2.1 Pro
+    match:
+      equals: s2.1-pro
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored
+      as input_kchars at one byte per character.
+    prices:
+      input_kchars: 0.015
+
+  - id: s3-pro
+    name: S3 Pro
+    description: >-
+      Fish Audio's recommended text-to-speech model and the LiveKit plugin default.
+    match:
+      equals: s3-pro
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored
+      as input_kchars at one byte per character. See the provider price_comments for non-ASCII
+      text.
+    prices:
+      input_kchars: 0.015
+
+  - id: s3-pro-free
+    free: true
+    name: S3 Pro (free)
+    description: >-
+      The same S3 Pro model at no charge under fair-use limits, for testing and development.
+      Selected with `model: s3-pro-free`.
+    match:
+      equals: s3-pro-free
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $0.00 per million UTF-8 bytes. Fish Audio describes it as the same model as
+      `s3-pro` at $0 under fair-use limits; `latency: low` is accepted but runs at balanced
+      latency.
+    prices: {}
+
+  - id: transcribe-1
+    name: Transcribe 1
+    description: >-
+      Fish Audio's older speech-to-text model. Retired on January 1, 2027, after which requests
+      are served and billed as `transcribe-2-pro`.
+    match:
+      equals: transcribe-1
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $0.36 per audio hour through December 31, 2026 (0.36 / 3600 * 1000 = 0.1).
+      From 2027-01-01T08:00:00Z the model is retired and requests are "served and billed as
+      transcribe-2-pro", so the rate becomes that model's list price of $0.16 per audio hour
+      (0.044444).
+    prices:
+      - prices:
+          input_audio_kseconds: 0.1
+      - constraint:
+          start_timestamp: '2027-01-01T08:00:00+00:00'
+        prices:
+          input_audio_kseconds: 0.044444
+
+  - id: transcribe-1-pro
+    name: Transcribe 1 Pro
+    match:
+      equals: transcribe-1-pro
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $0.36 per audio hour, unchanged from January 1, 2027. Converted to USD per
+      1,000 seconds: 0.36 / 3600 * 1000 = 0.1.
+    prices:
+      input_audio_kseconds: 0.1
+
+  - id: transcribe-2-pro
+    name: Transcribe 2 Pro
+    description: >-
+      Fish Audio's recommended speech-to-text model for pre-recorded audio.
+    match:
+      equals: transcribe-2-pro
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Launch price $0.06 per audio hour through December 31, 2026, then the list price of $0.16
+      per audio hour from 2027-01-01T08:00:00Z (January 1, 00:00 PT). Converted to USD per 1,000
+      seconds: 0.06 / 3600 * 1000 = 0.016667 and 0.16 / 3600 * 1000 = 0.044444.
+    prices:
+      - prices:
+          input_audio_kseconds: 0.016667
+      - constraint:
+          start_timestamp: '2027-01-01T08:00:00+00:00'
+        prices:
+          input_audio_kseconds: 0.044444
+
+  - id: transcribe-stream-1
+    name: Transcribe Stream 1 (real-time)
+    match:
+      equals: transcribe-stream-1
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Source rate $0.36 per session hour, unchanged from January 1, 2027. Converted to USD per
+      1,000 seconds: 0.36 / 3600 * 1000 = 0.1.
+    prices:
+      input_audio_kseconds: 0.1
+
+  - id: transcribe-stream-2
+    name: Transcribe Stream 2 (real-time)
+    description: >-
+      Fish Audio's recommended real-time speech-to-text model, the variant a voice agent runs.
+    match:
+      equals: transcribe-stream-2
+    prices_checked: 2026-12-24
+    pricing_source_url: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+    price_comments: >-
+      Launch price $0.12 per session hour through December 31, 2026, then the list price of
+      $0.26 per session hour from 2027-01-01T08:00:00Z (January 1, 00:00 PT). Converted to USD
+      per 1,000 seconds: 0.12 / 3600 * 1000 = 0.033333 and 0.26 / 3600 * 1000 = 0.072222.
+      Billed on session duration. The Pro speaker diarization add-on (+$0.06 per session hour)
+      is a separate line item and is not included.
+    prices:
+      - prices:
+          input_audio_kseconds: 0.033333
+      - constraint:
+          start_timestamp: '2027-01-01T08:00:00+00:00'
+        prices:
+          input_audio_kseconds: 0.072222

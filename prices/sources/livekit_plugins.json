@@ -204,8 +204,7 @@
       "provides": [
         "tts"
       ],
-      "status": "not_investigated",
-      "note": "fish.audio/pricing renders no rates, only a funding announcement."
+      "provider_id": "fishaudio"
     },
     {
       "package": "livekit-plugins-gladia",
