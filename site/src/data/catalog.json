@@ -13230,17 +13230,6 @@
        "verified": "2026-12-24",
        "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
        "comments": "Source rate $15.00 per million UTF-8 bytes. Divide by 1000 for USD per 1,000 bytes, stored as input_kchars at one byte per character. See the provider price_comments for non-ASCII text."
-      },
-      {
-       "id": "s3-pro-free",
-       "name": "S3 Pro (free)",
-       "values": {
-        "per_mchars": 0.0
-       },
-       "status": "verified",
-       "verified": "2026-12-24",
-       "source": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
-       "comments": "Source rate $0.00 per million UTF-8 bytes. Fish Audio describes it as the same model as `s3-pro` at $0 under fair-use limits; `latency: low` is accepted but runs at balanced latency."
       }
      ]
     },

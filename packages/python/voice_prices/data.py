@@ -2619,9 +2619,9 @@ providers: list[Provider] = [
                 description='The same S3 Pro model at no charge under fair-use limits, for testing and development. Selected with `model: s3-pro-free`.',
                 price_comments='Source rate $0.00 per million UTF-8 bytes. Fish Audio describes it as the same model as `s3-pro` at $0 under fair-use limits; `latency: low` is accepted but runs at balanced latency.',
                 pricing_source_url='https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits',
-                free=False,
+                free=True,
                 provenance=Provenance(last_verified=datetime.date(2026, 12, 24)),
-                prices=ModelPrice(input_kchars=Decimal('0')),
+                prices=ModelPrice(),
             ),
             ModelInfo(
                 id='transcribe-1',

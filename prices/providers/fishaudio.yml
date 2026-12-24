@@ -105,6 +105,7 @@ models:
       input_kchars: 0.015
 
   - id: s3-pro-free
+    free: true
     name: S3 Pro (free)
     description: >-
       The same S3 Pro model at no charge under fair-use limits, for testing and development.
@@ -117,8 +118,7 @@ models:
       Source rate $0.00 per million UTF-8 bytes. Fish Audio describes it as the same model as
       `s3-pro` at $0 under fair-use limits; `latency: low` is accepted but runs at balanced
       latency.
-    prices:
-      input_kchars: 0
+    prices: {}
 
   - id: transcribe-1
     name: Transcribe 1
