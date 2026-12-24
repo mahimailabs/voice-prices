@@ -32,8 +32,15 @@ file only carries what a consumer needs to act on.
   Transcribe Stream 2, Soniox stt-rt-v6, Speechmatics Oak 1, AssemblyAI 3.7 Realtime Agent) and
   eight TTS models (AssemblyAI TTS 1 and 1.1, Fish Audio Drama 3 and S3 Pro, Gemini 3.8 Flash and
   Flash Lite TTS, Gradium TTS Beta, MAI Voice 2).
-- **Rate correction:** `google/gemini-3.1-pro-preview` on LiveKit is now $2 in / $0.20 cached /
-  $12 out (was $4 / $0.40 / $18).
+- **Rate corrections** on LiveKit, per 1M tokens as input / cached input / output:
+  - `google/gemini-3.1-pro-preview`: $2 / $0.20 / $12 (was $4 / $0.40 / $18).
+  - `openai/gpt-5.4` and `@openai`: $2.50 / $0.25 / $15 (was $5 / $0.50 / $22.50).
+  - `openai/gpt-5.5` and `@openai`: $5 / $0.50 / $30 (was $10 / $1 / $45).
+  - `openai/gpt-5.6-sol` and `@openai`: $5 / $0.50 / $30, cache write $6.25 (was $4 / $0.40 / $20,
+    cache write $5).
+  - `xai/grok-4.20-0309-reasoning`, `-non-reasoning` and `grok-4.20-multi-agent-0309`: $1.25 /
+    $0.20 / $2.50 (was $2 / none / $6).
+  - `xai/grok-4.5`: cached input $0.30 (was $0.50).
 - **Behaviour change:** rows LiveKit has retired no longer resolve under `provider_id='livekit'`,
   including Gemini 2.5, Gemini 3.6 Flash, DeepSeek V4 Pro and V4.1 Flash, GPT-OSS 120B, the
   `openai/gpt-5*@openai` routes, Cartesia Sonic 2 and Turbo, Fish Audio S2.1 Pro Free, Inworld TTS
