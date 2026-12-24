@@ -530,15 +530,15 @@ def _feed_entry(promotions: list[dict[str, Any]], amount: str = '1') -> dict[str
 
 
 def test_promotions_are_classified_by_instant_and_carried_forward_once_ended():
-    from datetime import UTC, datetime
+    from datetime import datetime, timezone
 
     from prices.livekit_source import normalize
 
     window = {'starts_at': '2026-06-04T12:00:00Z', 'ends_at': '2026-06-05T12:00:00Z'}
     data = {'sttModels': [], 'llmModels': [], 'ttsModels': [_feed_entry([window])]}
-    before = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 11, tzinfo=UTC))['inference']['tts'][0]
+    before = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 11, tzinfo=timezone.utc))['inference']['tts'][0]
     assert 'promotion' not in before  # Starts later that day: not live yet.
-    during = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 12, tzinfo=UTC))
+    during = normalize(data, {}, CHECKED, datetime(2026, 6, 4, 12, tzinfo=timezone.utc))
     assert during['inference']['tts'][0]['promotion']['ends_at'] == window['ends_at']
     # The page drops the window once it ends; the next refresh keeps it as a past promotion.
     ended = {'sttModels': [], 'llmModels': [], 'ttsModels': [_feed_entry([], '2')]}

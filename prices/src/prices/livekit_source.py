@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import UTC, date, datetime, time
+from datetime import date, datetime, time, timezone
 from decimal import Decimal
 from typing import Any
 from urllib.request import Request, urlopen
@@ -91,7 +91,7 @@ def normalize(
     ``now`` is the refresh instant used to classify promotions; it defaults to the start of
     ``checked`` in UTC.
     """
-    now = now or datetime.combine(checked, time(), tzinfo=UTC)
+    now = now or datetime.combine(checked, time(), tzinfo=timezone.utc)
     previous_rows = {e['model_id']: e for rows in previous.get('inference', {}).values() for e in rows}
     inference: dict[str, list[dict[str, Any]]] = {}
     for kind in ('stt', 'tts', 'llm', 'decision'):
@@ -194,4 +194,4 @@ def refresh(previous: dict[str, Any], checked: date) -> dict[str, Any]:
     """Fetch the official page; ordinary generation remains offline and reproducible."""
     request = Request(PRICING_URL, headers={'User-Agent': 'voice-prices LiveKit pricing importer'})
     with urlopen(request, timeout=30) as response:
-        return normalize(page_data(response.read().decode()), previous, checked, datetime.now(UTC))
+        return normalize(page_data(response.read().decode()), previous, checked, datetime.now(timezone.utc))
